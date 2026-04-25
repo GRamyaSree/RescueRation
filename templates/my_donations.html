@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ full_name }}'s Past Donations</title>
+  <style>
+
+    /* Shared Variables */
+    :root {
+      --white: #ffffff;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+      --shadow-deep: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Dark Brown - Human */
+    .human-theme {
+      --main-dark: #4e342e;
+      --main-light: #d7ccc8;
+      --accent: #a1887f;
+      --highlight: #ffcc80;
+      --background: #efebe9;
+    }
+
+    /* Dark Orange - Animal */
+    .animal-theme {
+      --main-dark: #bf360c;
+      --main-light: #ffe0b2;
+      --accent: #ff7043;
+      --highlight: #ffb74d;
+      --background: #fff3e0;
+    }
+
+    /* Dark Blue - Bachelor */
+    .bachelor-theme {
+      --main-dark: #0d47a1;
+      --main-light: #bbdefb;
+      --accent: #64b5f6;
+      --highlight: #4fc3f7;
+      --background: #e3f2fd;
+    }
+
+    /* Dark Green - Volunteer */
+    .volunteer-theme {
+      --main-dark: #1b5e20;
+      --main-light: #c8e6c9;
+      --accent: #81c784;
+      --highlight: #66bb6a;
+      --background: #e8f5e9;
+    }
+
+    /* Dark Pink - Admin */
+    .admin-theme {
+      --main-dark: #880e4f;
+      --main-light: #f8bbd0;
+      --accent: #ec407a;
+      --highlight: #fd699a;
+      --background: #fce4ec;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--background, #f9f9fb);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--main-dark);
+      margin-bottom: 10px;
+      margin-top:-1rem;
+    }
+
+    table {
+  width: 95%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background: var(--white);
+  box-shadow: 0 4px 12px var(--shadow-light);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--main-dark);
+      color: var(--white);
+      white-space: nowrap;       /* Prevents line breaks */
+      overflow: hidden;          /* Hides overflow if content is too wide */
+      text-overflow: ellipsis;   /* Adds "..." if text overflows */
+    }
+
+    td {
+      color: #555;
+    }
+
+    tr:nth-child(even) {
+      background-color: var(--main-light);
+    }
+
+    tr:hover {
+      background-color: var(--highlight);
+      transition: background-color 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 15px;
+        background: var(--main-light);
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0 2px 6px var(--shadow-light);
+      }
+
+      td {
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 16px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        color: #777;
+        font-weight: bold;
+        text-align: left;
+      }
+    }
+
+   .table-wrapper {
+  max-height: 80vh;
+  overflow-y: auto;
+  overflow-x: auto; /* Hide horizontal scrollbar */
+}
+
+table {
+  width: 100%;
+  table-layout: auto; /* Flexible column widths */
+  border-collapse: collapse;
+  background-color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-light);
+  overflow: hidden;
+}
+
+th.notes-col, td[data-label="Notes"] {
+  min-width: 200px; /* Adjust this as needed */
+  white-space: pre-wrap; /* Allows line breaks in long notes */
+  word-wrap: break-word;
+}
+
+/* Keep thead visible on mobile */
+@media (max-width: 768px) {
+  thead {
+    display: table-header-group;
+  }
+}
+
+.no-donations-msg {
+  text-align: center;
+  color: var(--main-dark);
+  font-size: 1.2em;
+  margin-top: 40px;
+  background-color: var(--background);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+  </style>
+</head>
+<body class="{{ donation_target }}-theme">
+
+
+    <h2>{{ full_name }}'s Past Donations</h2>
+
+    {% if donations %}
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Target</th>
+              <th>Food Type</th>
+              <th>Description</th>
+              <th>Quantity</th>
+              <th>Vegetarian</th>
+              <th>Food Origin</th>
+              <th>Prep Date</th>
+              <th>Expiry Date</th>
+              <th>Pickup Time</th>
+              <th>Refrigerated</th>
+              <th>Cold Transport</th>
+              <th>City</th>
+              <th>State</th>
+              <th>Created At</th>
+              <th class="notes-col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for donation in donations %}
+            <tr>
+              <td data-label="ID">{{ donation.id }}</td>
+              <td data-label="Target">{{ donation.donation_target }}</td>
+              <td data-label="Food Type">{{ donation.food_type }}</td>
+              <td data-label="Description">
+                {% if donation.food_name %}
+                  {{ donation.food_name }} -
+                {% endif %}
+                {{ donation.description }}
+              </td>
+              <td data-label="Quantity">{{ donation.quantity }} {{ donation.unit }}</td>
+              <td data-label="Vegetarian">{{ 'Yes' if donation.is_vegetarian else 'No' }}</td>
+              <td data-label="Food Origin">
+                {{ donation.food_origin }}
+                {% if donation.food_origin == 'Other' and donation.food_origin_other %}
+                  ({{ donation.food_origin_other }})
+                {% endif %}
+              </td>
+              <td data-label="Prep Date">{{ donation.prep_date.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td data-label="Expiry Date">{{ donation.expiry_date.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td data-label="Pickup Time">{{ donation.pickup_time.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td data-label="Refrigerated">{{ 'Yes' if donation.refrigerated else 'No' }}</td>
+              <td data-label="Cold Transport">{{ 'Yes' if donation.needs_transport_refrigeration else 'No' }}</td>
+              <td data-label="City">{{ donation.city }}</td>
+              <td data-label="State">{{ donation.state }}</td>
+              <td data-label="Created At">{{ donation.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td data-label="Notes">{{ donation.notes or '-' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="no-donations-msg">
+        No donations found.
+      </p>
+    {% endif %}
+    
+<!-- </div> -->
+</body>
+</html>

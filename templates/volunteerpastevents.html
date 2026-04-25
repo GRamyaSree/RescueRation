@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upcoming Events - Volunteer Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        :root {
+            --green-dark: #1b5e20;
+            --green-light: #c8e6c9;
+            --green-accent: #81c784;
+            --background: #e8f5e9;
+            --highlight: #66bb6a;
+            --white: #ffffff;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-deep: rgba(0, 0, 0, 0.18);
+        }
+
+        body {
+            background-color: var(--background);
+            padding: 30px 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+            color: var(--green-dark);
+        }
+
+        .event-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .event-card {
+            background-color: var(--white);
+            border: 1px solid var(--green-light);
+            border-left: 8px solid var(--highlight);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px var(--shadow-light);
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow-deep);
+        }
+
+        .card-header {
+            background-color: var(--green-dark);
+            color: var(--white);
+            border-radius: 12px 12px 0 0;
+            padding: 15px 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body p {
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .card-body p strong {
+            color: var(--green-dark);
+        }
+
+        .no-events {
+    max-width: 600px;
+    margin: 80px auto;
+    text-align: center;
+    font-size: 1.3rem;
+    color: #4a5e4a;
+    background: linear-gradient(135deg, #e0f2e9, #c8e6c9);
+    padding: 35px 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(27, 94, 32, 0.15);
+    border: 1.5px solid #81c784;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing: 0.5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+    cursor: default;
+}
+
+.no-events:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 28px rgba(27, 94, 32, 0.3);
+    color: #2e7d32;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container event-container">
+        <!-- <h2>Your Upcoming Events</h2> -->
+        {% if upcoming_events %}
+            {% for event in upcoming_events %}
+                <div class="card event-card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">{{ event.title }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Type:</strong> {{ event.type }}</p>
+                        <p><strong>Date:</strong> {{ event.date.strftime('%B %d, %Y') }}</p>
+                        <p><strong>Time:</strong> {{ event.time.strftime('%I:%M %p') }}</p>
+                        <p><strong>Location:</strong> {{ event.location }}</p>
+                        <p><strong>Contact:</strong> {{ event.contact }}</p>
+                        <p><strong>Notes:</strong> {{ event.notes }}</p>
+                        <p><strong>Description:</strong> {{ event.description }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+        <div class="no-events">
+            <h4>No Events Found</h4>
+            <p>You haven't participated in any events yet.<br>Register and get involved!</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
+
+

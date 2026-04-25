@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RescueRation | Donor Dashboard</title>
+  <style>
+    :root {
+  --brown-dark: #4e342e;
+  --brown-light: #d7ccc8;
+  --beige: #efebe9;
+  --accent: #a1887f;
+  --white: #ffffff;
+  --highlight: #ffcc80;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background: var(--beige);
+  color: var(--brown-dark);
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: #3e2723;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  color: var(--white);
+  box-shadow: 2px 0 15px var(--shadow-deep);
+  /* border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px; */
+  overflow-y: auto;              /* enables vertical scroll */
+  max-height: 100vh;             /* restricts to viewport height */
+  scrollbar-width: thin;         /* for Firefox */
+  scrollbar-color: var(--highlight) var(--brown-dark);
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #3e2723;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: var(--highlight);
+  border-radius: 10px;
+}
+
+.sidebar h2 {
+  font-size: 1.6rem;
+  margin-bottom: 3rem;
+  text-align: center;
+  color: #ffcc80;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px var(--shadow-light);
+}
+
+.menu-section {
+  margin-bottom: 2.5rem;
+}
+
+.menu-section ul {
+  list-style: none;
+}
+
+.menu-section ul li {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 0.3rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.menu-section ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+
+.menu-section ul li:hover {
+  background: var(--highlight);
+  color: var(--brown-dark);
+  transform: translateX(6px);
+  font-weight: 600;
+  box-shadow: 0 2px 10px var(--shadow-deep);
+}
+
+.dropdown {
+  display: none;
+  padding-left: 1rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.dashboard-toggle:hover + .dropdown,
+.dropdown:hover {
+  display: block;
+}
+
+.dropdown li {
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-left: 2px solid var(--highlight);
+  margin: 0.2rem 0;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+.dropdown li:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+
+/* Header */
+
+/* Header */
+.header {
+  width: 100%;
+  background: linear-gradient(180deg, var(--brown-dark), #3e2723);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 4px 12px var(--shadow-light);
+  color: var(--white);
+}
+
+/* Title with subtle icon */
+.header h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--white);
+}
+
+/* Clean username */
+.username {
+  font-weight: 500;
+  color: var(--highlight);
+  font-size: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-section h1 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--white);
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--highlight);
+  margin-top: 0.2rem;
+  font-style: italic;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  color: var(--highlight);
+  font-weight: 500;
+}
+
+.user-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--beige);
+}
+
+
+.placeholder {
+  /* background: var(--brown-light);*/
+  padding: 1rem; 
+  /* border-radius: 20px;
+  box-shadow: 0 6px 20px var(--shadow-deep);  */
+  text-align : center;
+  transition: all 0.3s ease-in-out;
+  /* border: 2px dashed var(--accent); */
+}
+
+.placeholder h2 {
+  color: var(--brown-dark);
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  text-shadow: 1px 1px 0 var(--white);
+}
+
+.placeholder p {
+  color: #5d4037;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: auto;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content-section {
+  display: none;
+}
+#default-dashboard {
+  display: block;
+}
+
+.feature-toggle.active {
+  background: var(--highlight);
+  color: var(--brown-dark);
+  font-weight: 700;
+  box-shadow: 0 2px 10px var(--shadow-deep);
+  transform: translateX(6px);
+}
+
+#donor-menu-title {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#donor-menu-title:hover {
+  color: var(--highlight);
+  text-decoration: underline;
+}
+
+
+.user-section {
+  position: relative;        /* Important for positioning the dropdown inside */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user-icon {
+  font-size: 24px;
+}
+
+.username {
+  font-size: 20px;
+  margin: 0;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 80%;                 /* Appear directly below the user-section */
+  left: 0;                   /* Align with left edge of user icon */
+  /* background-color: #fff3e0; */
+  min-width: 80px;
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); */
+  border-radius: 8px;
+  padding: 8px 0;
+  z-index: 1000;
+  margin-top: 8px;           /* Slight gap below the icon */
+}
+
+.dropdown-item {
+  width: 100%;
+  background-color: #ffcc80;       /* Soft blue-gray background */
+  border: none;
+  padding: 12px 18px;
+  font-family: 'Poppins' sans-serif;
+  font-size: 15px;     /* ← Increase or adjust size here */
+  text-align: center;
+  color: #4e342e;                  /* Dark slate text */
+  cursor: pointer;
+  font-weight: 900;                /* Bold text */
+  border-radius: 6px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+/* 
+.dropdown-item:hover {
+  background-color: #dbe9f4;       /* Light hover tint */
+  /* transform: translateX(3px);      /* Subtle motion */
+/* } */ 
+
+
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2 id="donor-menu-title">Donor Menu</h2>
+
+    <div class="menu-section">
+        <ul>
+            <li class="dashboard-toggle"><i data-lucide="layout-dashboard"></i>Dashboard ▼</li>
+            <ul class="dropdown">
+              <li class="feature-toggle" data-feature="past-donations"><i data-lucide="archive"></i>Past Donations</li>
+              <li class="feature-toggle" data-feature="impact-gallery"><i data-lucide="image"></i>Impact Gallery</li>
+              <!-- <li class="feature-toggle" data-feature="ratings"><i data-lucide="star"></i>NGO & Donor Rating</li> -->
+              <li class="feature-toggle" data-feature="certificates"><i data-lucide="award"></i> My Certificates</li>
+            </ul>
+            <li class="feature-toggle" data-feature="donate-now"><i data-lucide="hand-heart"></i> Donate Now</li>
+            <li class="feature-toggle" data-feature="food-alerts"><i data-lucide="alert-circle"></i>Emergency Food Alerts</li>
+            <li class="feature-toggle" data-feature="recipe-generator"><i data-lucide="chef-hat"></i> AI Recipe Generator</li>
+            <li class="feature-toggle" data-feature="nutrition-analysis"><i data-lucide="bar-chart-3"></i> Nutrition Analysis</li>
+            <li class="feature-toggle" data-feature="carbon-tracker"><i data-lucide="leaf"></i> Food Waste Tracker</li>
+            <li class="feature-toggle" data-feature="awareness-tips"><i data-lucide="book-open"></i>Awareness & Tips</li>
+            <li class="feature-toggle" data-feature="food-hero"><i data-lucide="medal"></i>Monthly 'Food Hero'</li>
+            <li class="feature-toggle" data-feature="leader-board"><i data-lucide="trophy"></i> Leader Board</li>
+            <li class="feature-toggle" data-feature="food-heatmap"><i data-lucide="map-pin"></i> Food Shortage Heatmap</li>
+            <li class="feature-toggle" data-feature="chat-bot"><i data-lucide="bot"></i>Chat with ResQnova</li>
+            <!-- <li class="feature-toggle" data-feature="global-impact"><i data-lucide="globe"></i>Global Impact Wall</li> -->
+          </ul>
+          
+      </div>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+        <div class="title-section">
+          <h1><i data-lucide="handshake"></i> Donor Dashboard</h1>
+          <p class="subtitle">Making an impact, one meal at a time</p>
+        </div>
+        <div class="user-section">
+          <div class="user-info" onclick="toggleDropdown()">
+            <i data-lucide="user-circle" class="user-icon"></i>
+            <span class="username">{{ username }}</span>
+          </div>
+        
+          <!-- Dropdown menu -->
+          <div id="userDropdown" class="dropdown-menu" style="display: none;">
+            <form action="{{ url_for('logout') }}" method="get">
+              <button type="submit" class="dropdown-item">Logout</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+      <div id="default-dashboard" class="content-section" style="display: block;">
+        <div class="placeholder">
+          <h2>Where Food Waste Really Happens ?</h2>
+          <iframe src="/wastestats" width="100%" height="600px" style="border:none;"></iframe>
+        </div>
+      </div>
+      <div id="past-donations" class="content-section placeholder">
+        <h2>Past Donations</h2>
+        <iframe src="/my_donations" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="impact-gallery" class="content-section placeholder">
+        <h2>Impact Gallery</h2>
+         <iframe src="/impactgallery" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="ratings" class="content-section placeholder">
+        <h2>NGO & Donor Rating</h2>
+        <p>Check ratings and reviews of NGOs and fellow donors.</p>
+      </div>
+      
+      <div id="certificates" class="content-section placeholder">
+        <h2>My Certificates</h2>
+        <iframe src="/certificate" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="donate-now" class="content-section placeholder">
+        <h2>Donate Now</h2>
+        <iframe src="/donation" width="100%" height="550px" style="border:none;"></iframe>
+    </div>
+    
+      
+      <div id="recipe-generator" class="content-section placeholder">
+        <h2>AI Recipe Generator</h2>
+        <iframe src="/recipegenerator" width="100%" height="600px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="chat-bot" class="content-section placeholder">
+        <h2>Your Rescue Guide – ResQnova !</h2>
+         <iframe src="/recipegenerator" width="100%" height="600px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="nutrition-analysis" class="content-section placeholder">
+        <h2>Nutrition Analysis</h2>
+        <iframe src="/nutrition" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="carbon-tracker" class="content-section placeholder">
+        <h2>Carbon Footprint Tracker</h2>
+        <iframe src="/foodwaste" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="food-alerts" class="content-section placeholder">
+        <h2>Emergency Food Alerts</h2>
+        <iframe src="/foodalertshow" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="awareness-tips" class="content-section placeholder">
+        <h2>Awareness & Tips</h2>
+        <iframe src="/awareness" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="food-hero" class="content-section placeholder">
+        <h2>Monthly 'Food Hero'</h2>
+        <iframe src="/monthly_hero" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="leader-board" class="content-section placeholder">
+        <h2>Leader Board</h2>
+        <iframe src="/leaderboard" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <div id="food-heatmap" class="content-section placeholder">
+        <h2>Food Shortage Heatmap</h2>
+        <iframe src="/heatmap" width="100%" height="550px" style="border:none;"></iframe>
+      </div>
+      
+      <!-- <div id="global-impact" class="content-section placeholder">
+        <h2>Global Impact Wall</h2>
+        <p>Track your contributions on a global scale and see the change you’ve made.</p>
+      </div> -->
+      
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      const menu = document.getElementById("userDropdown");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+  
+    document.addEventListener("click", function(event) {
+      const userSection = document.querySelector(".user-section");
+      const dropdown = document.getElementById("userDropdown");
+      if (!userSection.contains(event.target)) {
+        dropdown.style.display = "none";
+      }
+    });
+  </script>
+  
+  
+
+  <script>
+    const toggle = document.querySelector('.dashboard-toggle');
+    const dropdown = document.querySelector('.dropdown');
+  
+    toggle.addEventListener('click', () => {
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    });
+  </script>
+  <script>
+    lucide.createIcons();
+  </script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const donorMenuTitle = document.getElementById('donor-menu-title');
+    const defaultDashboard = document.getElementById('default-dashboard');
+    const allSections = document.querySelectorAll('.content-section');
+  
+    donorMenuTitle.addEventListener('click', () => {
+  // Hide all sections
+  allSections.forEach(section => {
+    section.style.display = 'none';
+  });
+
+  // Remove 'active' class from all links
+  featureLinks.forEach(item => item.classList.remove('active'));
+
+  // Show the default dashboard
+  defaultDashboard.style.display = 'block';
+});
+
+  
+    const featureLinks = document.querySelectorAll('.feature-toggle');
+    
+    featureLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('data-feature');
+    
+        // Hide all sections
+        allSections.forEach(section => {
+          section.style.display = 'none';
+        });
+    
+        // Remove 'active' class from all links
+        featureLinks.forEach(item => item.classList.remove('active'));
+    
+        // Add 'active' class to clicked link
+        link.classList.add('active');
+    
+        // Show target section
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.style.display = 'block';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

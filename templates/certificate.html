@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8">
+  <title>My Achievements</title>
+  <style>
+/* Shared Variables */
+:root {
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+}
+
+/* Themes */
+.human-theme {
+  --main-dark: #4e342e;
+  --main-light: #d7ccc8;
+  --accent: #a1887f;
+  --highlight: #ffcc80;
+  --background: #efebe9;
+}
+
+.animal-theme {
+  --main-dark: #983105;
+  --main-light: #ffe0b2;
+  --accent: #ff7043;
+  --highlight: #ffe0b2;
+  --background: #fff3e0;
+}
+
+.bachelor-theme {
+  --main-dark: #0d47a1;
+  --main-light: #bbdefb;
+  --accent: #64b5f6;
+  --highlight: #bbdefb;
+  --background: #e3f2fd;
+}
+
+.volunteer-theme {
+  --main-dark: #1b5e20;
+  --main-light: #c8e6c9;
+  --accent: #81c784;
+  --highlight: #c8e6c9;
+  --background: #e8f5e9;
+}
+
+.admin-theme {
+  --main-dark: #880e4f;
+  --main-light: #f8bbd0;
+  --accent: #ec407a;
+  --highlight: #f8bbd0;
+  --background: #fce4ec;
+}
+
+/* Base Styles */
+body {
+  font-family: 'Georgia', serif;
+  background-color: var(--background, #fffaf0);
+  color: var(--main-dark, #4e342e);
+  max-width: 1100px;
+  margin: auto;
+  margin-top:-3rem;
+  padding: 40px 20px;
+  animation: fadeInBody 1s ease-in-out;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 30px;
+  color: var(--main-dark);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.tab-button {
+  background-color: var(--main-light);
+  border: none;
+  padding: 12px 24px;
+  margin: 6px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--main-dark);
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px var(--shadow-light);
+}
+
+.tab-button:hover {
+  background-color: var(--highlight);
+}
+
+.tab-button.active {
+  background-color: var(--main-dark);
+  color: var(--white);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeInContent 0.6s ease-in-out;
+}
+
+@keyframes fadeInContent {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Badge Grid Layout */
+.badge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+  padding: 0 10px;
+}
+
+/* Badge Card */
+.badge-card {
+  background: linear-gradient(145deg, var(--highlight), var(--main-light));
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: center;
+  position: relative;
+  animation: fadeInUp 0.7s ease forwards;
+  opacity: 0;
+}
+
+.badge-card:nth-child(1) { animation-delay: 0.1s; }
+.badge-card:nth-child(2) { animation-delay: 0.2s; }
+.badge-card:nth-child(3) { animation-delay: 0.3s; }
+.badge-card:nth-child(4) { animation-delay: 0.4s; }
+/* Add more if needed */
+
+@keyframes fadeInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.badge-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.badge-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.badge-card:hover img {
+  transform: scale(1.1) rotate(2deg);
+}
+
+.badge-card h3 {
+  margin: 12px 0 6px;
+  font-size: 20px;
+  color: var(--main-dark);
+}
+
+.badge-card p {
+  font-size: 14px;
+  color: var(--main-dark);
+  opacity: 0.85;
+}
+
+/* Certificate List */
+.certificate-list {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+}
+
+.download-button {
+  background-color: var(--main-dark);
+  color: var(--white);
+  padding: 12px 24px;
+  text-decoration: none;
+  border-radius: 8px;
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 16px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.download-button:hover {
+  background-color: var(--accent);
+  transform: scale(1.05);
+}
+@media (max-width: 600px) {
+  .badge-card {
+    padding: 18px;
+  }
+
+  .badge-card img {
+    width: 64px;
+    height: 64px;
+  }
+
+  h1, h2 {
+    font-size: 26px;
+  }
+
+  .tab-button {
+    font-size: 14px;
+    padding: 10px 18px;
+  }
+}
+
+.badge-count {
+  font-variant-numeric: lining-nums;
+  vertical-align: baseline;
+  font-feature-settings: 'lnum' 1;
+  /* font-size: 18px; */
+}
+
+.certificate-message {
+    position: relative; 
+    padding-left: 48px; /* space for the curve */
+  margin-top: 30px;
+  padding: 20px 28px;
+  /* background-color: rgba(255, 255, 255, 0.427);  */
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid var(--primary-color);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--main-dark);
+  animation: fadeIn 1.2s ease-in-out;
+  font-family: 'Georgia', serif;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: justify;
+}
+.certificate-message::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 10px;
+
+  background: var(--main-dark);
+  border-radius: 12px 0 0 12px;
+}
+.certificate-message i {
+  animation: pulse 2.5s infinite ease-in-out;
+}
+
+  </style>
+</head>
+<body class="{{ donation_target }}-theme">
+
+  <h1>Welcome {{ full_name }}</h1>
+
+  <div class="tabs">
+    <button class="tab-button active" onclick="switchTab('badges')">Badges</button>
+    <button class="tab-button" onclick="switchTab('certificates')">Certificates</button>
+  </div>
+
+  <div id="badges" class="tab-content active">
+    <h2>
+        You have earned <span class="badge-count">{{ badges|length }}</span>
+        badge{{ 's' if badges|length != 1 else '' }}:
+      </h2>
+      
+    <div class="badge-list" style="display: flex; flex-wrap: wrap; gap: 16px;">
+      {% if badges %}
+        {% for badge in badges %}
+          <div style="flex: 1 0 200px; padding: 10px; background-color: var(--highlight); border-radius: 12px; text-align: center;">
+            <img src="{{ url_for('static', filename='images/' + badge|lower|replace(' ', '_') + '.png') }}"
+                 alt="{{ badge }}" style="max-width: 80px; margin-bottom: 8px;"
+                 onerror="this.src='{{ url_for('static', filename='images/default_badge.png') }}';">
+            <h4 style="margin: 4px 0;">{{ badge }}</h4>
+            <small style="color: var(--main-dark); font-size: 0.85em;">{{ badge_descriptions.get(badge, 'No description available') }}</small>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>You haven't earned any badges yet. Keep donating!</p>
+      {% endif %}
+    </div>
+  </div>
+  
+
+  <div id="certificates" class="tab-content">
+    <h2>Your Certificate</h2>
+  
+    <p class="badge-count" style="font-size:18px;">
+      You have made a total of <strong><span class="badge-count">{{ total_donations }}</span></strong> food donations.
+    </p>
+  
+{% if total_donations > 0 %}
+<!-- Appreciation Message -->
+<div class="certificate-message">
+  <i class="fas fa-heart"></i>
+  <span class="typing-text">
+    Each time you gave food, you gave more than a meal — you offered comfort, dignity, and love. Somewhere, a tired mother sighed in relief, a child smiled for the first time that day, or a lonely animal found warmth in your kindness. Your donation didn’t just fill empty stomachs — it filled hearts with hope. You turned leftover bites into lifelines, ordinary food into extraordinary care. You reminded the world that someone, somewhere, still cares. In a world rushing by, your act of pausing to give speaks volumes. It says, “I see you. I care. You matter.” That’s powerful. That’s beautiful. You’ve become a quiet hero in stories you’ll never hear — and that’s the magic of compassion. Because of you, hunger didn’t win today. Because of you, the world feels a little softer, a little safer. And while the world may not always say thank you, we do. From the bottom of our hearts — thank you for being the light in someone’s darkest hour.
+  </span>
+</div>
+
+<p style="font-size: 18px;margin-top:2rem;">Download your certificate below:</p>
+<a style="margin-top:-3rem;" href="{{ url_for('certificate_pdf') }}" class="download-button" target="_blank">Download Certificate</a>
+{% else %}
+<p style="font-size: 18px; color: var(--main-dark); margin-top: 2rem;">
+  Make at least one donation to unlock your certificate!
+</p>
+{% endif %}
+
+  </div>
+  
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+      document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+  </script>
+<script>
+    lucide.createIcons();
+  </script>  
+</body>
+</html>

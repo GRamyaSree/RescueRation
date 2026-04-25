@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RescueRation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --light-bg: #fffdf7;
+      --light-text: #2c2c2c;
+      --dark-bg: #1e1e1e;
+      --dark-text: #f5f5f5;
+      --primary: #8d6e63;  /* soft brown */
+      --secondary: #2a9d8f; /* teal */
+      --header-bg: #4e342e; /* dark brown */
+      --button-radius: 35px;
+      --transition-speed: 0.3s;
+      --card-shadow: rgba(0, 0, 0, 0.15);
+      --highlight-color: #FFB300; /* Gold */
+      --border-radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--light-text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background: var(--header-bg);
+      border-radius: 0 0 var(--border-radius) var(--border-radius);
+      box-shadow: 0 8px 20px var(--card-shadow);
+      transition: background 0.3s ease;
+    }
+
+    body.dark-mode header {
+      background: #3e2723; /* darker brown for dark mode */
+    }
+
+    .logo {
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: var(--highlight-color);
+      letter-spacing: 2px;
+      /* text-transform: uppercase; */
+      transition: font-size 0.3s ease, color 0.3s ease;
+    }
+
+    .logo:hover {
+      color: #FFB300;
+      transform: scale(1.1);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    nav {
+      display: flex;
+      gap: 3rem;
+      font-size: 1.2rem;
+    }
+
+    nav a {
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--button-radius);
+      text-decoration: none;
+      font-weight: 600;
+      color: #f5f5f5;
+      transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+      position: relative;
+      letter-spacing: 1px;
+    }
+    
+    nav a.active {
+  background-color: var(--primary);
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+nav a.active::after {
+  width: 100%;
+}
+
+    nav a:hover {
+      background-color: var(--primary);
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0%;
+      height: 2px;
+      background: var(--highlight-color);
+      transition: width var(--transition-speed);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .auth-buttons a {
+      padding: 0.8rem 1.6rem;
+      border-radius: var(--button-radius);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background-color: var(--primary);
+      color: #fff;
+      transition: background-color var(--transition-speed), transform var(--transition-speed);
+    }
+
+    .auth-buttons a:hover {
+      background-color: #FFB300;
+      transform: scale(1.05);
+    }
+
+    
+    .about-section {
+  padding: 5rem 2rem;
+  background: linear-gradient(to bottom, #fffdf7, #fef9f4);
+  color: var(--light-text);
+  font-family: 'Montserrat', sans-serif;
+  animation: fadeIn 1s ease-in;
+}
+
+body.dark-mode .about-section {
+  background: linear-gradient(to bottom, #1e1e1e, #2c2c2c);
+  color: var(--dark-text);
+}
+
+.about-story {
+  background: linear-gradient(145deg, #fffaf5, #f5ece5);
+  border-left: 8px solid var(--primary);
+  padding: 2.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 12px 24px var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-story:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+}
+
+.about-story h1 {
+  font-size: 3rem;
+  color: var(--header-bg);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.about-story h1::after {
+  content: '';
+  width: 80px;
+  height: 4px;
+  background-color: var(--highlight-color);
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+}
+
+.about-story p {
+  font-size: 1.15rem;
+  color: #5d4037;
+  line-height: 1.85;
+}
+
+.flashcards {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  margin-top: 2rem;
+}
+
+.card {
+  background: linear-gradient(145deg, #fffaf7, #f0e6df);
+  border: 2px solid var(--primary);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  box-shadow: 0 10px 24px var(--card-shadow);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+}
+
+.card h2 {
+  font-size: 1.8rem;
+  color: var(--header-bg);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.card h2::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 60%;
+  background-color: var(--highlight-color);
+  border-radius: 3px;
+}
+
+.card p,
+.card li {
+  font-size: 1.05rem;
+  color: #4e342e;
+  line-height: 1.7;
+}
+
+.card ul {
+  padding-left: 1.5rem;
+  list-style-type: '✔ ';
+}
+
+.card.cta {
+  background: linear-gradient(145deg, #fffaf7, #f0e6df);
+  border: 2px solid var(--primary);
+  text-align: left;
+}
+
+.card.cta h2::before {
+  background-color: var(--highlight-color);
+}
+
+.cta-button {
+  margin-top: 1.5rem;
+  padding: 0.9rem 2rem;
+  background-color: #4e342e;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: var(--button-radius);
+  transition: background 0.3s ease, transform 0.2s;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button:hover {
+  background-color: #FFB300;
+  transform: scale(1.08);
+}
+
+/* Optional fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.footer {
+  background-color: var(--header-bg);
+  color: #f5f5f5;
+  padding: 3rem 2rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  border-top-left-radius: 0rem;
+  border-top-right-radius: 0rem;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-title {
+  color: var(--highlight-color);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.footer-section h3 {
+  color: var(--highlight-color);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.footer-section ul li i {
+  margin-right: 0.6rem;
+  color: var(--highlight-color);
+}
+
+.footer-section a {
+  color: #f5f5f5;
+  text-decoration: none;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.footer-section a:hover {
+  color: var(--highlight-color);
+  transform: translateX(4px);
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 0.8rem;
+  font-size: 1.2rem;
+  color: #f5f5f5;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  text-align: center;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.social-icons a:hover {
+  background-color: var(--highlight-color);
+  transform: scale(1.15);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+.subscribe form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.subscribe input[type="email"] {
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 25px;
+  background-color: #7d5c51;
+  color: #fff;
+  font-size: 1rem;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.subscribe input::placeholder {
+  color: #ccc;
+}
+
+.subscribe button {
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 25px;
+  background-color: var(--highlight-color);
+  color: #000;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  box-shadow: 0 3px 8px rgba(255, 179, 0, 0.3);
+}
+
+.subscribe button:hover {
+  background-color: #ffb300;
+  transform: scale(1.05);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+  color: #ddd;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.2rem;
+  opacity: 0.9;
+}
+
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">RescueRation</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about" class="active">About Us</a>
+      <a href="/success-stories">Success Stories</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact-us">Contact</a>
+    </nav>
+    <div class="auth-buttons">
+      <a href="/login" class="login-btn">Login</a>
+      <a href="/signup" class="signup-btn">Sign Up</a>
+    </div>
+  </header>
+
+  <main class="about-section">
+    <section>
+      <div class="about-story">
+        <h1>Our Story</h1>
+        <p>
+          At <strong>RescueRation</strong>, we started with a simple, uncomfortable truth: every day, good food goes to waste while people and animals go hungry.
+          The idea was born after witnessing untouched platters being discarded at an event, while just a few kilometers away, shelter homes struggled to feed their residents.
+          That moment sparked a mission — to build a bridge between abundance and need.
+        </p>
+        <p>
+          We're not just a platform; we're a purpose-driven movement. RescueRation connects restaurants, caterers, wedding halls, and even households with NGOs, food banks, and animal shelters —
+          ensuring that excess food doesn't end up in landfills but in the hands (and paws) that need it most.
+        </p>
+      </div>
+
+      <div class="flashcards">
+        <div class="card">
+          <h2>&#10148; Why We Started</h2>
+          <p>Every day, edible food is thrown away while countless lives go hungry. We couldn’t stand by — so we built a bridge to rescue that food and deliver it to those who need it most.</p>
+        </div>
+        <div class="card">
+          <h2>&#10004; Our Vision</h2>
+          <p>To create a world where no good food goes to waste and every being — human or animal — is nourished with dignity and care.</p>
+        </div>
+        <div class="card">
+          <h2>&#9733; Our Values</h2>
+          <ul>
+            <li>Sustainability</li>
+            <li>Empathy & Ethics</li>
+            <li>Community Collaboration</li>
+            <li>Tech-Driven Impact</li>
+          </ul>
+        </div>
+        <div class="card cta">
+          <h2>&#10148; Join the Movement</h2>
+          <p>Be a food hero — donate, volunteer, or spread the word!</p>
+          <br></br>
+          <a href="/signup" class="cta-button">Get Involved</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section brand">
+        <h2 class="footer-title">RescueRation</h2>
+        <p>Connecting surplus food with those who need it most. Together, we can reduce food waste and fight hunger.</p>
+        <br></br>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+  
+      <div class="footer-section links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/success-stories">Success Stories</a></li>
+          <li><a href="/contact-us">Contact Us</a></li>
+          <li><a href="/login">Become a Volunteer</a></li>
+          <li><a href="/login">Donate Food</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-section contact">
+        <h3>Contact Us</h3>
+        <ul>
+          <li><i class="fas fa-home"></i> 123 Food Street, Hunger City, FC 54321</li>
+          <li><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</li>
+          <li><i class="fas fa-envelope"></i> contact@RescueRation.com</li>
+          <li><i class="fas fa-globe"></i> www.RescueRation.com</li>
+        </ul>
+      </div>
+  
+      <div class="footer-section subscribe">
+        <h3>Subscribe</h3>
+        <p>Stay updated with our latest news and offers.</p>
+        <br></br>
+        <form>
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  
+    <div class="footer-bottom">
+      &copy; 2025 RescueRation. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

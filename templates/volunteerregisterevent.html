@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Volunteer Events</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        :root {
+  --green-dark: #1b5e20;
+  --green-light: #e0f2f1;
+  --green-accent: #66bb6a;
+  --green-accent-dark: #388e3c;
+  --background: #e8f5e9;
+  --highlight: #43a047;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.08);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+  --text-muted: #4caf50;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--green-dark);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+h2 {
+  color: var(--green-dark);
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 32px;
+  text-align: center;
+  text-shadow: 0 2px 6px var(--shadow-light);
+  margin-top:-2rem;
+}
+
+.card {
+  background: linear-gradient(to right, #ffffff, #f3fdf6);
+  box-shadow: 0 6px 14px var(--shadow-light);
+  border: 1px solid var(--green-accent);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+  margin-bottom: 28px;
+  border-left: 6px solid var(--green-accent-dark);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px var(--shadow-deep);
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card-title {
+  color: var(--green-dark);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.card-text,
+.card-body p,
+.card-body strong,
+.card-body span {
+  color: var(--green-dark) !important;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.alert {
+  padding: 14px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px var(--shadow-light);
+  border-left: 6px solid;
+  font-size: 1rem;
+}
+
+.alert-success {
+  background-color: var(--green-light);
+  color: var(--green-dark);
+  border-left-color: var(--green-accent);
+}
+
+.alert-danger {
+  background-color: #ffebee;
+  color: #c62828;
+  border-left-color: #ef5350;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-block;
+  margin-right: 8px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 3px 6px var(--shadow-light);
+  letter-spacing: 0.4px;
+  border: none;
+}
+
+/* Gradient Buttons */
+.btn-success {
+  background: linear-gradient(to right, #66bb6a, #43a047);
+  color: var(--white);
+}
+
+.btn-success:hover {
+  background: linear-gradient(to right, #388e3c, #2e7d32);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px var(--green-accent-dark);
+}
+
+.btn-danger {
+  background: linear-gradient(to right, #ef5350, #e53935);
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(to right, #c62828, #b71c1c);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(230, 74, 25, 0.5);
+}
+
+.btn-secondary {
+  background: linear-gradient(to right, #bdbdbd, #9e9e9e);
+  color: var(--white);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(to right, #757575, #616161);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(97, 97, 97, 0.5);
+}
+
+#flash-messages {
+  animation: fade-in 0.5s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+  }
+
+  .card-text {
+    font-size: 1rem;
+  }
+}
+
+
+        </style>
+        
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Available Events for Volunteers</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div id="flash-messages">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% endwith %}
+    
+        {% for event in events %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ event.title }}</h5>
+                <p class="card-text"><strong>Type:</strong> {{ event.type }}
+                    {% if event.otherType %}
+                      ({{ event.otherType }})
+                    {% endif %}
+                </p>
+                <p class="card-text"><strong>Description:</strong> {{ event.description }}</p>
+                <p><strong>Date:</strong> {{ event.date }} | <strong>Time:</strong> {{ event.time }}</p>
+                
+                {% if event.duration %}
+                  <p><strong>Duration:</strong> {{ event.duration }}</p>
+                {% elif event.customDuration %}
+                  <p><strong>Custom Duration:</strong> {{ event.customDuration }}</p>
+                {% endif %}
+                
+                <p><strong>Location:</strong> {{ event.location }}</p>
+                
+                {% if event.eligibility %}
+                  <p><strong>Eligibility:</strong> {{ event.eligibility }}</p>
+                {% endif %}
+                
+                <p><strong>Contact:</strong> {{ event.contact }}</p>
+                
+                {% if event.notes %}
+                  <p><strong>Notes:</strong> {{ event.notes }}</p>
+                {% endif %}
+                
+                <p><strong>Volunteers Required:</strong> {{ event.volunteers }} |
+                   <strong>Currently Registered:</strong> {{ registered_counts[event.id] }}</p>
+                
+                {% set response = response_map.get(event.id) %}
+                {% if response == 'registered' %}
+    <button class="btn btn-success" disabled>Registered</button>
+{% elif response == 'not_interested' %}
+    <button class="btn btn-danger" disabled>Not Interested</button>
+{% elif event_status_map[event.id] %}
+    <button class="btn btn-secondary" disabled>Registrations are Closed</button>
+{% elif registered_counts[event.id] >= event.volunteers %}
+    <button class="btn btn-secondary" disabled>Registrations are Closed</button>
+{% else %}
+    <form action="{{ url_for('register_event', event_id=event.id) }}" method="post" style="display: inline;">
+        <button type="submit" class="btn btn-success">Register</button>
+    </form>
+    <form action="{{ url_for('not_interested_event', event_id=event.id) }}" method="post" style="display: inline;">
+        <button type="submit" class="btn btn-danger">Not Interested</button>
+    </form>
+{% endif %}
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const alerts = document.querySelectorAll('.alert');
+      alerts.forEach(alert => {
+        setTimeout(() => {
+          alert.style.transition = "opacity 0.5s ease";
+          alert.style.opacity = 0;
+          setTimeout(() => alert.remove(), 500);
+        }, 3000); // 3 seconds
+      });
+    });
+</script>
+</body>
+</html>

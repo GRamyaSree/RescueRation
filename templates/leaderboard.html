@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donor Leaderboard</title>
+  <style>
+    /* Shared Variables */
+    :root {
+      --white: #ffffff;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+      --shadow-deep: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Dark Brown - Human */
+    .human-theme {
+      --main-dark: #4e342e;
+      --main-light: #d7ccc8;
+      --accent: #a1887f;
+      --highlight: #ffcc80;
+      --background: #efebe9;
+    }
+
+    /* Dark Orange - Animal */
+    .animal-theme {
+      --main-dark: #bf360c;
+      --main-light: #ffe0b2;
+      --accent: #ff7043;
+      --highlight: #ffb74d;
+      --background: #fff3e0;
+    }
+
+    /* Dark Blue - Bachelor */
+    .bachelor-theme {
+      --main-dark: #0d47a1;
+      --main-light: #bbdefb;
+      --accent: #64b5f6;
+      --highlight: #4fc3f7;
+      --background: #e3f2fd;
+    }
+
+    /* Dark Green - Volunteer */
+    .volunteer-theme {
+      --main-dark: #1b5e20;
+      --main-light: #c8e6c9;
+      --accent: #81c784;
+      --highlight: #66bb6a;
+      --background: #e8f5e9;
+    }
+
+    /* Dark Pink - Admin */
+    .admin-theme {
+      --main-dark: #880e4f;
+      --main-light: #f8bbd0;
+      --accent: #ec407a;
+      --highlight: #fd699a;
+      --background: #fce4ec;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--background, #f9f9fb);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--main-dark);
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px var(--shadow-light);
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--main-dark);
+      color: var(--white);
+    }
+
+    td {
+      color: #555;
+    }
+
+    tr:nth-child(even) {
+      background-color: var(--main-light);
+    }
+
+    tr:hover {
+      background-color: var(--highlight);
+      transition: background-color 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 15px;
+        background: var(--main-light);
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0 2px 6px var(--shadow-light);
+      }
+
+      td {
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 16px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        color: #777;
+        font-weight: bold;
+        text-align: left;
+      }
+    }
+
+    .table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-light);
+  overflow: hidden;
+  table-layout: auto; /* Allows flexible column sizing */
+}
+/* Keep thead visible on mobile */
+@media (max-width: 768px) {
+  thead {
+    display: table-header-group;
+  }
+}
+
+/* Top Rank Highlight Styles */
+/* Existing styles... */
+
+.top-1, .top-2, .top-3 {
+  /* border: 3px solid gold;       */
+  animation: zoomPulse 2.5s ease-in-out infinite;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Background colors for cells */
+.top-1 td {
+  background-color: #fff9c4;
+}
+.top-2 td {
+  background-color: #e0e0e0;
+}
+.top-3 td {
+  background-color: #e6c3a5;
+}
+
+/* Disable hover background change for top 3 rows */
+.top-1:hover, .top-2:hover, .top-3:hover {
+  background-color: inherit;
+}
+
+/* Horizontal border between top 3 rows */
+.top-1, .top-2 {
+  border-bottom: 2px solid #b8860b;
+}
+.top-3 {
+  border-bottom: none;
+}
+
+/* Vertical borders between cells inside top 3 rows */
+.top-1 td, .top-2 td, .top-3 td {
+  border-right: 1px solid #b8860b;
+}
+
+.top-1 td:last-child, .top-2 td:last-child, .top-3 td:last-child {
+  border-right: none;
+}
+
+@keyframes zoomPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Prevent layout shift and clipping during animation */
+tr {
+  transition: transform 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Prevent zooming rows from overlapping or spilling content */
+td {
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.badge-icon {
+  width: 64px;
+  height: 64px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+
+  </style>
+</head>
+<body class="{{ donation_target }}-theme">
+    <div class="table-wrapper">
+    <!-- <h1>Donor Leaderboard</h1> -->
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Donor Name</th>
+          <th>Donations Made</th>
+          <th>Last Donation</th>
+          <th>Impact Score</th>
+          <th>Member Since</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for donor in leaderboard_data %}
+        <tr class="{% if donor.rank == 1 %}top-1{% elif donor.rank == 2 %}top-2{% elif donor.rank == 3 %}top-3{% endif %}">
+
+            <td>
+                {{ donor.rank }}
+                {% if donor.rank == 1 %}
+                  <img src="{{ url_for('static', filename='images/gold_leader.png') }}" alt="Gold Badge" class="badge-icon" />
+                {% elif donor.rank == 2 %}
+                  <img src="{{ url_for('static', filename='images/silver_leader.png') }}" alt="Silver Badge" class="badge-icon" />
+                {% elif donor.rank == 3 %}
+                  <img src="{{ url_for('static', filename='images/bronze_leader.png') }}" alt="Bronze Badge" class="badge-icon" />
+                {% endif %}
+              </td>
+              
+          
+          <td>{{ donor.name }}</td>
+          <td>{{ donor.donations }}</td>
+          <td>{{ donor.last_donation }}</td>
+          <td>{{ donor.impact_score }}</td>
+          <td>{{ donor.member_since }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

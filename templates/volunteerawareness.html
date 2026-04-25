@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awareness & Tips - RescueRation</title>
+  <style>
+    :root {
+  --green-dark: #1b5e20;
+  --green-light: #c8e6c9;
+  --green-accent: #81c784;
+  --background: #e8f5e9;
+  --highlight: #66bb6a;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background);
+  color: var(--green-dark);
+}
+
+header {
+  width: 100%;
+  background-color: var(--green-dark);
+  color: var(--white);
+  padding: 10px 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+main {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.card-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: var(--green-light);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px var(--shadow-light);
+  flex: 1 1 30%;
+  min-width: 300px;
+  max-width: 35%;
+  min-height: 450px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 15px;
+  margin-top: -20px;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  height: 370px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+.card h3 {
+  margin-top: 15px;
+  color: var(--green-dark);
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  text-align: justify;
+}
+
+.modal-content {
+  background-color: var(--green-light);
+  margin: 1% auto;
+  padding: 30px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 800px;
+  position: relative;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 10px var(--shadow-deep);
+}
+
+.close {
+  color: var(--green-dark);
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: var(--green-dark);
+}
+
+h3 {
+  margin-top: 25px;
+  font-size: 1.4rem;
+  color: var(--green-dark);
+}
+
+ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+ul li {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+ul ul {
+  margin-left: 20px;
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <p>Smart Food Choices Start Here — Choose a Topic to Learn More</p>
+  </header>
+
+  <main>
+    <div class="card-container">
+      <!-- Card 1 -->
+      <div class="card" onclick="openModal('modal1')">
+        <img src="../static/images/volunteercommunity.png" alt="Reduce Food Waste">
+        <h3>Empathy-Led Service</h3>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" onclick="openModal('modal2')">
+        <img src="../static/images/volunteerselfcare.png" alt="Store Food Properly">
+        <h3>Volunteer Safety & Self-Care</h3>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" onclick="openModal('modal3')">
+        <img src="../static/images/volunteereco.png" alt="Donate Food Safely">
+        <h3>Eco-Conscious Volunteering</h3>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal1')">&times;</span>
+  
+      <h2><i class="fas fa-handshake-angle"></i> Respectful Community Engagement</h2>
+      <p>
+        Respectful Community Engagement means treating the people you serve with empathy, dignity, and equality. As a food donation volunteer, your role isn’t just to give food — it’s to build trust, preserve dignity, and connect human-to-human without judgment. This involves being kind in your actions, careful with language, respectful of privacy, and aware of cultural or emotional sensitivities.
+      </p>
+  
+      <h3><i class="fas fa-hand-holding-heart"></i> Distribute Food with Kindness, Not Pity</h3>
+      <p>
+        Treat everyone with warmth and equality. You're not doing a favor—you’re helping fellow humans.
+        When engaging in food distribution, your attitude and demeanor are just as important as the food you provide. Many people receiving aid may already feel a sense of shame, guilt, or discomfort—especially in cultures where needing help is stigmatized. The way you talk, look at, or gesture to someone can uplift or diminish their sense of self-worth.
+      </p>
+      <p>
+        Avoid acting as if you are above them. You're not there to 'rescue' them — you're there to offer support. Make eye contact, greet each person with a genuine smile, and thank them for coming, just as you would in any respectful social situation. This transforms a transaction into a moment of shared humanity.
+      </p>
+      <p><strong>Example:</strong> Instead of bluntly handing someone a food packet, say:</p>
+      <blockquote>
+        “Hello, it’s nice to see you. Would you like a hot meal today?”
+      </blockquote>
+      <p>That one line can restore dignity and connection.</p>
+  
+      <h3><i class="fas fa-seedling"></i> Respect Cultural and Dietary Preferences</h3>
+      <p>
+        Be aware of and sensitive to religious, cultural, or health-based dietary needs. Food is deeply tied to culture and identity. As a food volunteer, it’s crucial to understand that not all foods are acceptable for all people.
+      </p>
+      <ul>
+        <li>Some individuals may not eat pork or beef due to religious beliefs.</li>
+        <li>Others might have allergies or medical conditions that require specific diets.</li>
+        <li>Elderly individuals or children may need softer, less spicy options.</li>
+      </ul>
+      <p>
+        Instead of assuming what people can eat, ask politely:<br>
+        <em>“Do you have any dietary restrictions or preferences?”</em>
+      </p>
+      <p>
+        If a person refuses food, don’t press them or make them feel guilty. Instead, respond supportively:<br>
+        <em>“No problem, let me see if we have something else that works for you.”</em>
+      </p>
+  
+      <h3><i class="fas fa-user-shield"></i> Ensure Order & Privacy</h3>
+      <p>
+        Maintain a calm, organized distribution process and protect personal dignity. Chaotic or unstructured food lines can create stress, embarrassment, and even conflict among recipients. People may feel like they’re in competition for food, or be afraid of being seen by others while receiving aid.
+      </p>
+      <ul>
+        <li>Use barriers, markings, or volunteers to help form lines.</li>
+        <li>Offer tokens, name lists, or staggered time slots to reduce wait times.</li>
+        <li>Provide shaded or discreet areas for those who may not want to be seen.</li>
+      </ul>
+      <p>
+        If you’re distributing food in a public place and someone appears uncomfortable, give them space and offer help quietly. Always ask before making announcements or calling names aloud.
+      </p>
+  
+      <h3><i class="fas fa-camera-slash"></i> Don’t Take Photos Without Permission</h3>
+      <p>
+        Never take or share photos of recipients without clear, informed consent. In today’s digital age, it's tempting to document good deeds on social media. However, taking photos of people while they’re receiving aid — especially food — can deeply damage their sense of dignity and privacy.
+      </p>
+      <ul>
+        <li>Explain why you're taking the photo.</li>
+        <li>Say where it will be used (e.g., social media, reports).</li>
+        <li>Make sure they know they can say “no” without any consequence.</li>
+      </ul>
+      <p>
+        Take photos of the food setup, the volunteers in action, or the environment. If someone agrees to be in a photo, ask respectfully:<br>
+        <em>“Would you be comfortable being in a photo? It’s totally okay to say no.”</em>
+      </p>
+  
+      <h3><i class="fas fa-hand-holding-droplet"></i> Be Humble and Approachable</h3>
+      <p>
+        You’re not a savior. Serve with humility, listen, and treat everyone as equals. Sometimes, volunteers (unintentionally) carry a savior complex — acting like heroes who are “fixing” problems. But true service is humble. It’s not about you; it’s about the people you’re helping.
+      </p>
+      <ul>
+        <li>Listen more than speaking.</li>
+        <li>Avoid judgmental language or behavior.</li>
+        <li>Realize that anyone could be in need — including you, someday.</li>
+      </ul>
+      <p>
+        Approach conversations with an open heart and no assumptions. If someone wants to talk about their life, let them. If they don’t, respect their silence.<br>
+        <em>“Hi, is there anything else you need today?”</em> is a far better question than <em>“How did you end up here?”</em>
+      </p>
+  
+      <p><strong>Final Reflection:</strong> Being a respectful volunteer is about more than good manners. It’s about creating a safe, human, and dignified space where people in need can receive food without losing their self-worth. When you serve with empathy, privacy, and humility, you help nourish both body and spirit.</p>
+    </div>
+  </div>
+  
+
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal2')">&times;</span>
+      <h2><i class="fas fa-shield-alt" style="color:#1b5e20;"></i> Volunteer Safety & Self-Care</h2>
+  
+      <p>
+        In the world of food donation, compassion fuels the mission — but safety and self-care sustain it. As a volunteer, your well-being is not secondary to the cause. It is essential. When you take care of your physical health, emotional resilience, and personal boundaries, you not only protect yourself but also ensure the quality, continuity, and ethical strength of your service.
+      </p>
+  
+      <p>
+        Food distribution, whether through community centers, public streets, or homes, brings you into contact with diverse people, environments, and challenges. Managing this responsibility effectively starts with understanding and prioritizing your own safety — not just in emergencies, but in everyday practice.
+      </p>
+  
+      <h3><i class="fas fa-person-walking" style="color:#1b5e20;"></i> Prioritize Physical Safety During Distribution</h3>
+      <p>
+        Food donation often involves standing for long periods, lifting heavy items, navigating unfamiliar neighborhoods, or interacting with large crowds. These physical demands, if not approached with awareness and planning, can result in fatigue, strain, or accidents.
+      </p>
+      <ul>
+        <li>Wear appropriate clothing and shoes.</li>
+        <li>Lift properly with your knees, not your back.</li>
+        <li>Stay alert in your environment.</li>
+        <li>Work in pairs or groups — never go alone.</li>
+      </ul>
+  
+      <h3><i class="fas fa-hand-holding-medical" style="color:#1b5e20;"></i> Practice Hygiene and Health Protocols</h3>
+      <p>
+        Food safety doesn’t end at the packaging level — volunteers play a critical role in preventing contamination and illness. Protecting the health of both the recipients and yourself is a shared duty.
+      </p>
+      <ul>
+        <li>Sanitize or wash hands before handling food.</li>
+        <li>Use gloves or masks when needed.</li>
+        <li>Stay home if feeling unwell.</li>
+        <li>Follow proper temperature and storage rules.</li>
+      </ul>
+  
+      <h3><i class="fas fa-user-shield" style="color:#1b5e20;"></i> Maintain Personal Boundaries and Emotional Safety</h3>
+      <p>
+        Volunteering is often emotionally rewarding, but it can also be emotionally draining. You may witness poverty, desperation, or trauma. While empathy is key, so is knowing your limits.
+      </p>
+      <ul>
+        <li>It’s okay to feel overwhelmed — acknowledge emotions.</li>
+        <li>Set conversational and emotional boundaries.</li>
+        <li>Debrief with your team when needed.</li>
+      </ul>
+  
+      <h3><i class="fas fa-battery-quarter" style="color:#1b5e20;"></i> Recognize and Prevent Burnout</h3>
+      <p>
+        Even the most passionate volunteers can face burnout — emotional exhaustion that saps your energy, motivation, and joy in service. The signs might be subtle at first: irritability, fatigue, guilt, or disconnection.
+      </p>
+      <ul>
+        <li>Pace your volunteering efforts realistically.</li>
+        <li>Rotate responsibilities to avoid fatigue.</li>
+        <li>Reflect on your impact regularly.</li>
+      </ul>
+  
+      <h3><i class="fas fa-first-aid" style="color:#1b5e20;"></i> Know Emergency Protocols and Legal Boundaries</h3>
+      <p>
+        Emergencies are rare, but preparation is vital. Whether it’s a medical issue, an altercation, or a food-related complaint, knowing how to respond can protect you and the organization.
+      </p>
+      <ul>
+        <li>Have emergency contact numbers ready.</li>
+        <li>Keep a first-aid kit on-site.</li>
+        <li>Understand incident reporting procedures.</li>
+        <li>Respect public distribution regulations and permissions.</li>
+      </ul>
+  
+      <h3><i class="fas fa-heartbeat" style="color:#1b5e20;"></i> Final Reflection</h3>
+      <p>
+        Your safety is not selfish — it’s the foundation of meaningful, respectful service. By honoring your health, emotional boundaries, and physical limits, you create a sustainable model of volunteering that respects both yourself and the community you serve.
+      </p>
+      <p>
+        When you show up as a well-cared-for, informed, and grounded individual, your service becomes deeper, more consistent, and more dignified. A safe volunteer is a stronger bridge between compassion and impact — and a powerful part of any food donation mission.
+      </p>
+    </div>
+  </div>
+  
+
+  <div id="modal3" class="modal"> 
+    <div class="modal-content"> 
+        <span class="close" onclick="closeModal('modal3')">&times;</span> 
+        <h2><i class="fas fa-leaf" style="color:#1b5e20;"></i> Environmental Responsibility on the Field</h2>
+        <p>
+            As a food donation volunteer, your primary mission is to alleviate hunger and support communities in need. But this mission must go hand-in-hand with another urgent responsibility: protecting the environment. The way we operate on the ground — from how we pack, transport, and distribute food to how we dispose of waste — directly impacts the health of our planet. Practicing environmental responsibility is not an optional extra; it is an essential aspect of ethical, sustainable volunteering.
+          </p>
+          
+          <h3><i class="fas fa-box-open" style="color:#1b5e20;"></i> Minimize Single-Use Plastics</h3>
+          <p>
+            One of the most common environmental concerns in food distribution is the excessive use of single-use plastic — such as cutlery, plates, containers, and wrapping. While these items may seem convenient, they contribute significantly to landfills and ocean pollution.
+          </p>
+          <p>
+            Instead, prioritize the use of eco-friendly alternatives: biodegradable plates, paper bags, reusable containers, or even encouraging recipients to bring their own. When reusable options aren't feasible, opt for materials made from cornstarch, sugarcane fiber, or recycled paper — all of which decompose much faster and more safely than plastic.
+          </p>
+          
+          <h3><i class="fas fa-trash-alt" style="color:#1b5e20;"></i> Proper Waste Disposal at Distribution Sites</h3>
+          <p>
+            Leaving behind litter after a distribution not only harms the environment but can also negatively impact the reputation of the food donation project. It’s crucial to ensure the spaces where you serve remain clean and respected.
+          </p>
+          <p>
+            Volunteers should:
+            <ul>
+              <li>Set up clearly marked bins for biodegradable, recyclable, and non-recyclable waste.</li>
+              <li>Ensure food packaging and leftovers are not dumped irresponsibly.</li>
+              <li>Educate fellow volunteers and recipients on how to properly dispose of materials.</li>
+              <li>Designate a small clean-up crew at the end of every session.</li>
+            </ul>
+            Clean spaces foster trust and dignity and show that the volunteer team cares about the community and its environment.
+          </p>
+          
+          <h3><i class="fas fa-truck" style="color:#1b5e20;"></i> Reduce Transportation Footprint</h3>
+          <p>
+            Food transportation — whether by cars, vans, or larger vehicles — consumes fuel and contributes to greenhouse gas emissions. While transportation is often essential, being mindful about route planning and efficiency can significantly reduce your environmental impact.
+          </p>
+          <p>
+            Volunteers can:
+            <ul>
+              <li>Carpool to distribution sites.</li>
+              <li>Consolidate deliveries to avoid unnecessary trips.</li>
+              <li>Use fuel-efficient or electric vehicles if available.</li>
+              <li>Choose nearby locations to reduce overall travel distance.</li>
+            </ul>
+            Every conscious decision reduces carbon emissions and brings the mission in alignment with sustainability.
+          </p>
+          
+          <h3><i class="fas fa-seedling" style="color:#1b5e20;"></i> Mindful Food Handling to Avoid Waste</h3>
+          <p>
+            Food waste is a paradox in food donation work — while we aim to feed the hungry, improper handling can lead to spoilage and discarded food. To minimize waste:
+            <ul>
+              <li>Keep perishable items in coolers or insulated bags until distribution.</li>
+              <li>Serve appropriate portion sizes to ensure food is consumed, not wasted.</li>
+              <li>Train volunteers on safe food storage and hygiene to maintain quality.</li>
+              <li>Redirect any excess food to other centers or shelters before it spoils.</li>
+            </ul>
+            When food is wasted, all the resources used to produce, transport, and prepare it are also wasted — including water, energy, and labor.
+          </p>
+          
+          <h3><i class="fas fa-users" style="color:#1b5e20;"></i> Inspire Eco-Conscious Behavior in the Community</h3>
+          <p>
+            Your actions as a volunteer can inspire others. Demonstrating care for the environment while helping people in need shows that the two are not mutually exclusive. When communities see volunteers sorting waste, avoiding plastic, and cleaning up, it fosters a sense of shared responsibility.
+          </p>
+          <p>
+            You can also gently raise awareness during food drives by sharing quick tips, providing signage about eco-friendly practices, and inviting locals to contribute to waste management efforts.
+          </p>
+          
+          <p>
+            Ultimately, food donation is about nourishing people — and environmental stewardship ensures that this nourishment doesn’t come at the cost of future generations. A truly compassionate volunteer feeds with both empathy and awareness — for people and for the planet.
+          </p>
+        </div> </div>          
+  
+
+  
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "block";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // Close modal when clicking outside content
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    };
+  </script>
+
+</body>
+</html>

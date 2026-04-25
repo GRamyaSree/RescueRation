@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Food Waste Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: url('https://images.unsplash.com/photo-1601315576604-7f6cc8edb5bb?auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+        background-size: cover;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        flex-direction: column;
+    }
+
+    header {
+        width: 100%;
+        padding: 20px 0;
+        background-color: rgba(255, 255, 255, 0.85);
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+        color: #4e342e;
+        font-size: 2.5rem;
+        margin: 0;
+    }
+
+    .chart-container {
+    width: 500px;
+    height: 500px;
+    margin: 40px auto;
+    margin-left: 100px; /* Adjust this value to move it left */
+    position: relative; /* Change from absolute to relative */
+    top: -50px; /* This will move it 50px up */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+
+ .popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 800px;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    overflow: hidden;
+}
+
+.popup.show {
+    display: block;
+    opacity: 1;
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.popup img {
+    width: 45%;
+    border-radius: 8px;
+    margin-right: 20px;
+}
+
+.popup-text {
+    width: 50%;
+    text-align: left;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px; /* Adjust this to move it down */
+    background-color: rgba(245, 222, 179, 0.2); /* Default background, will be overridden */
+}
+
+.popup h2 {
+    font-size: 2rem;
+    color: #4e342e;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.popup p {
+    font-size: 1rem;
+    color: #4e342e;
+    margin-bottom: 10px;
+}
+
+.popup button {
+    padding: 10px 20px;
+    background-color: #4e342e;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 1rem;
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.popup button:hover {
+    background-color: #7A3B0B;
+}
+.corner-image {
+    position: fixed;
+    bottom: 63px; /* How far from bottom of viewport */
+    left: 850px;
+    height: 300px; /* Increase this to make the image taller */
+    width: auto;   /* Maintain aspect ratio */
+    z-index: 10;
+}
+.launch-text {
+    position: fixed;
+    top: 50px;
+    left: 50px;
+    z-index: 20;
+    width: 60%;
+    padding: 2rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f5e6d4, #e4d0b3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    border: 1px solid rgba(139, 69, 19, 0.15);
+    backdrop-filter: blur(6px);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    animation: bounceIn 1.2s ease forwards;
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+@keyframes bounceIn {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    40% {
+        transform: translateY(-12px);
+    }
+    60% {
+        transform: translateY(-6px);
+    }
+}
+
+.launch-text h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #5a3924;
+    text-shadow: 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.launch-text .chat-message {
+    background: #fff8f0;
+    border-left: 6px solid #8c5b32;
+    border-radius: 18px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    max-width: 85%;
+    color: #5a3924;
+    font-weight: 500;
+    animation: slideInLeft 0.6s ease forwards;
+    opacity: 0;
+    transform: translateX(-100%);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+}
+
+.launch-text .chat-message:hover {
+    transform: translateX(0) scale(1.03);
+    box-shadow: 0 8px 25px rgba(140, 90, 50, 0.4);
+}
+
+.launch-text .chat-message::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 15px;
+    width: 10px;
+    height: 10px;
+    background-color: #d2691e;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #d2691e;
+}
+
+.launch-text .chat-message:hover::before {
+    box-shadow: 0 0 15px 4px #a0522d;
+}
+
+.launch-text .chat-message i {
+    margin-right: 10px;
+    color: #8c5b32;
+    filter: drop-shadow(0 0 2px #8c5b32);
+    transition: filter 0.3s ease;
+}
+.launch-text .chat-message:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.launch-text .chat-message:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.launch-text .chat-message:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+.launch-text .chat-message:hover i {
+    filter: drop-shadow(0 0 6px #a0522d);
+}
+
+@keyframes slideInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.launch-text button {
+    display: block;
+    margin: 2rem auto 0;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(to right, #8c5b32, #704024);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(140, 90, 50, 0.3);
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.launch-text button:hover {
+    background: linear-gradient(to right, #a0522d, #8b4513);
+    box-shadow: 0 8px 25px rgba(165, 42, 42, 0.5);
+    transform: scale(1.05);
+}
+
+
+/* Updated info-text (point list) */
+.info-text {
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.1), rgba(139, 69, 19, 0.05));
+    color: #5A2E0A;
+    padding: 18px 22px;
+    border-radius: 12px;
+    margin-top: 30px;
+    font-size: 1rem;
+    max-width: 500px;
+    line-height: 1.55;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    backdrop-filter: blur(2px);
+    transition: transform 0.3s ease;
+}
+
+.info-text p {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+}
+
+.info-text p:nth-child(1) { animation-delay: 0.2s; }
+.info-text p:nth-child(2) { animation-delay: 0.4s; }
+.info-text p:nth-child(3) { animation-delay: 0.6s; }
+.info-text p:nth-child(4) { animation-delay: 0.8s; }
+.info-text p:nth-child(5) { animation-delay: 1s; }
+
+@keyframes slideInPoint {
+    0% {
+        transform: translateX(-15px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+.info-text p:hover {
+    background: linear-gradient(135deg, rgba(210, 180, 140, 0.3), rgba(160, 82, 45, 0.1));
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.info-text p:hover i {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+.info-text i {
+    font-size: 1.3rem;
+    margin-right: 12px;
+    color: #7A3B0B;
+    min-width: 24px;
+}
+
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: transparent; /* No overlay background */
+    z-index: 50;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.chart-container-overlay {
+    width: 100%; /* Full width of the screen */
+    height: 100vh; /* Full height of the screen */
+    background: #f5f0e6; /* Soft light brown gradient */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Subtle shadow for better contrast */
+    border-radius: 0; /* No border-radius for full width */
+}
+
+
+
+.overlay.show {
+    display: flex;
+}
+
+
+.close-overlay-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 2rem;
+    color: rgb(248, 5, 5);
+    cursor: pointer;
+    z-index: 100;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.close-overlay-btn:hover {
+    color: #f90602; /* Gold on hover */
+}
+
+canvas {
+    max-width: 77%;
+    max-height: 77%;
+}
+
+    </style>
+</head>
+<body>
+     <!-- Trigger Button -->
+    <!-- Trigger Button -->
+<div class="launch-text">
+    <h1>Ever Wonder Where Most Food Is Wasted?</h1>
+    <div class="chat-message"><i class="fas fa-question-circle"></i> Is it farms, factories, supermarkets, or restaurants?</div>
+    <div class="chat-message"><i class="fas fa-chart-pie"></i> Our stats reveal the biggest contributors to food waste — visually and clearly.</div>
+    <div class="chat-message"><i class="fas fa-eye"></i> Get a fresh perspective on the real problem areas in our food system.</div>
+    <button onclick="openChartOverlay()">See the Stats</button>
+  </div>
+  
+
+    
+
+    <!-- Overlay with Chart -->
+    <!-- Overlay with Chart -->
+<div id="chartOverlay" class="overlay">
+    <div class="close-overlay-btn" onclick="closeChartOverlay()">&times;</div>
+    <div class="chart-container-overlay">
+        <canvas id="wasteChart"></canvas>
+    </div>
+</div>
+
+
+    <!-- Image -->
+    <img src="../static/images/dontwastefood.png" alt="Corner Image" class="corner-image">
+
+    <!-- Info Popup -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <img id="popupImage" src="" alt="Visual related to waste">
+            <div class="popup-text">
+                <h2 id="popupTitle"></h2>
+                <p id="popupReason"></p>
+                <p id="popupTips"></p>
+            </div>
+        </div>
+        <button onclick="closePopup()">Close</button>
+    </div>
+
+    
+
+    <script>
+        const ctx = document.getElementById('wasteChart').getContext('2d');
+
+        const data = {
+            labels: ['Farms', 'Factories', 'Supermarkets', 'Restaurants'],
+            datasets: [{
+                label: 'Global Food Waste Breakdown',
+                data: [35, 25, 20, 20], // Example data percentages for each sector
+                backgroundColor: [
+                    'rgba(107, 142, 35, 0.7)', // Farms: Muted Green (Nature)
+                    'rgba(255, 140, 0, 0.7)', // Factories: Warm Orange (Industry)
+                    'rgba(245, 222, 179, 0.7)', // Supermarkets: Soft Beige (Neutral)
+                    'rgba(204, 51, 51, 0.7)'  // Restaurants: Earthy Red (Food warmth)
+                ],
+                borderColor: [
+                    'rgba(107, 142, 35, 1)', 
+                    'rgba(255, 140, 0, 1)', 
+                    'rgba(245, 222, 179, 1)', 
+                    'rgba(204, 51, 51, 1)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        const config = {
+            type: 'pie',
+            data: data,
+            options: {
+                responsive: true,
+                onClick: function(event, elements) {
+    if (elements.length > 0) {
+        const elementIndex = elements[0].index;
+        showPopup(elementIndex); // Call the function when a section is clicked
+    }
+},
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(tooltipItem) {
+                                return tooltipItem.label + ': ' + tooltipItem.raw + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const wasteChart = new Chart(ctx, config);
+        const icons = ['fa-tractor', 'fa-industry', 'fa-store', 'fa-utensils'];
+
+        const popups = [
+    {
+        title: 'Farms',
+        reason: 'Overproduction and poor harvesting practices lead to large amounts of food being wasted at the farm stage.',
+        tips: 'Farmers can reduce waste by better forecasting production needs and using surplus food for animal feed or donations.',
+        image: '../static/images/Farm.png',
+        color: '#6B8E23' // Muted Olive Green
+    },
+    {
+        title: 'Factories',
+        reason: 'Factories often discard food due to defects, packaging errors, or excess production.',
+        tips: 'Factories can minimize waste by improving production planning and redirecting imperfect goods to other uses.',
+        image: '../static/images/Factory.png',
+        color: '#FF8C00' // Dark Orange
+    },
+    {
+        title: 'Supermarkets',
+        reason: 'Excess inventory and unsold goods, especially fresh produce, contribute significantly to waste.',
+        tips: 'Supermarkets can better manage stock through dynamic pricing and donations to reduce waste.',
+        image: '../static/images/Supermarket.png',
+        color: '#C9A66B' // Darker Tan
+    },
+    {
+        title: 'Restaurants',
+        reason: 'Overproduction during food preparation and large portion sizes result in food being thrown away.',
+        tips: 'Restaurants should plan menu portions carefully and use leftovers creatively to reduce waste.',
+        image: '../static/images/Restaurant.png',
+        color: '#CC3333' // Earthy Red
+    }
+];
+
+
+function showPopup(index) {
+    const popup = document.getElementById('popup');
+    const { title, reason, tips, image, color } = popups[index];
+
+    // Set title, reason, tips, and image
+    document.getElementById('popupTitle').innerHTML = `<i class="fas ${icons[index]}" style="margin-right: 10px; color: ${color};"></i>${title}`;
+    document.getElementById('popupReason').innerHTML = `<i class="fas fa-exclamation-circle" style="margin-right: 8px; color: ${color};"></i>${reason}`;
+    document.getElementById('popupTips').innerHTML = `<i class="fas fa-lightbulb" style="margin-right: 8px; color: ${color};"></i><strong>Tip:</strong> ${tips}`;
+
+    document.getElementById('popupImage').src = image;
+
+    // Apply section-specific colors
+    popup.style.backgroundColor = '#fff'; // Keep background white for contrast
+    document.getElementById('popupTitle').style.color = color;
+    document.getElementById('popupReason').style.color = '#333';
+    document.getElementById('popupTips').style.color = '#333';
+    popup.querySelector('button').style.backgroundColor = color;
+    popup.querySelector('button').style.boxShadow = `0 2px 10px ${color}80`;
+    popup.querySelector('button').style.color = '#fff';
+
+    // Set dynamic background color for the popup-text
+    document.querySelector('.popup-text').style.backgroundColor = `${color}30`; // Add a light shade of the section color
+
+    popup.classList.add('show');
+}
+
+function openChartOverlay() {
+    document.getElementById('chartOverlay').classList.add('show');
+}
+
+function closePopup() {
+    const popup = document.getElementById('popup');
+    popup.classList.remove('show');
+    popup.removeAttribute('style');
+}
+function closeChartOverlay() {
+    document.getElementById('chartOverlay').classList.remove('show');
+}
+
+    </script>
+
+</body>
+</html>

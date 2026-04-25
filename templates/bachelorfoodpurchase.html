@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        function alertAlreadyRequested() {
+          alert("You’ve already requested this item.");
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <meta charset="UTF-8">
+    <title>Bachelor Sale - Available Foods</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+:root {
+  --blue-dark: #0d47a1;
+  --blue-light: #bbdefb;
+  --blue-accent: #64b5f6;
+  --background: #e3f2fd;
+  --highlight: #4fc3f7;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--background);
+  padding: 20px;
+  color: var(--blue-dark);
+}
+
+h1 {
+  text-align: center;
+  color: var(--blue-dark);
+  margin-bottom: 30px;
+  margin-top: -2rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px var(--shadow-light);
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.food-card {
+  background: linear-gradient(145deg, var(--white), var(--blue-light));
+  border-radius: 16px;
+  box-shadow:
+    0 4px 8px var(--shadow-light),
+    0 8px 20px var(--shadow-deep);
+  padding: 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.food-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow:
+    0 8px 16px var(--shadow-deep),
+    0 12px 32px rgba(0, 71, 161, 0.4);
+}
+
+.food-card h2 {
+  font-size: 1.3em;
+  margin-bottom: 12px;
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+
+.food-info p {
+  margin: 6px 0;
+  font-size: 1em;
+  color: #264b85; /* slightly darker blue */
+  line-height: 1.3;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--highlight);
+  font-size: 1.1em;
+  margin-top: 12px;
+}
+
+.badge {
+  align-self: flex-start;
+  background-color: var(--blue-accent);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px var(--shadow-light);
+  user-select: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.purchase-button {
+  margin-top: auto;
+  align-self: flex-end;
+  background-color: var(--blue-dark);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 0.95em;
+  font-weight: 600;
+  box-shadow: 0 4px 10px var(--shadow-deep);
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.purchase-button:hover {
+  background-color: var(--highlight);
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.food-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+    </style>
+</head>
+<body>
+
+    <h1><i class="fas fa-utensils"></i> Bachelor Sale - Available Foods</h1>
+
+    {% if items %}
+        <div class="food-grid">
+            {% for item in items %}
+            <div class="food-card">
+                <span class="badge">{{ item.food_type }}</span>
+            
+                <div class="food-info">
+                    <p><strong>Description:</strong> {{ item.donation.description }}</p>
+                    <p><strong>Is Vegetarian:</strong> {{ item.donation.is_vegetarian }}</p>
+                    <p><strong>Quantity:</strong> {{ item.quantity }} {{ item.unit }}</p>
+                    <p><strong>Prepared On:</strong> {{ item.prep_date.strftime('%Y-%m-%d') }}</p>
+                    <p><strong>Expiry Date:</strong> {{ item.expiry_date.strftime('%Y-%m-%d') }}</p>
+                    <p><strong>Storage Conditions:</strong>
+                        {% if item.donation.refrigerated %} Refrigerated{% else %} Not Refrigerated{% endif %}
+                        {% if item.donation.needs_transport_refrigeration %}, Needs Cold Transport{% endif %}
+                    </p>
+                    <p><strong>Location:</strong> {{ item.city }}</p>
+                    <p class="price">Price: ₹{{ item.cost_price }}</p>
+                </div>
+            
+                {% set is_expired = item.expiry_datetime < now %}
+                {% set user_request = user_requests_by_item.get(item.id) %}
+                {% set is_accepted_by_current_user = user_request and user_request.status == 'accepted' and user_request.user_id == current_user_id %}
+                {% set pickup_entered = is_accepted_by_current_user and user_request.pickup_location %}
+                
+                {# 1️⃣ Purchased — if accepted by current user AND pickup entered #}
+                {% if pickup_entered %}
+                    <button class="purchase-button purchased" disabled><i class="fas fa-check-circle"></i> Purchased</button>
+                
+                {# 2️⃣ Sold Out — if someone else got accepted and not current user #}
+                {% elif item.is_sold_out and not is_accepted_by_current_user %}
+                    <button class="purchase-button sold-out" disabled><i class="fas fa-ban"></i> Sold Out</button>
+                
+                {# 3️⃣ Enter Pickup Location — accepted but no pickup and not expired #}
+                {% elif is_accepted_by_current_user %}
+                    {% if is_expired %}
+                        <button class="purchase-button expired" disabled><i class="fas fa-clock"></i> Expiry Time Out</button>
+                    {% else %}
+                    <a href="{{ url_for('bachelor_purchase_location', purchase_id=user_request.id) }}" class="purchase-button enter-pickup">
+                        <i class="fas fa-map-marker-alt"></i> Enter Pickup Location
+                    </a>
+                    
+                    {% endif %}
+                
+                {# 4️⃣ Pending request — show Requested or Expiry Time Out #}
+                {% elif user_request and user_request.status == 'pending' %}
+                    {% if is_expired %}
+                        <button class="purchase-button expired" disabled><i class="fas fa-clock"></i> Expiry Time Out</button>
+                    {% else %}
+                        <a href="{{ url_for('bachelor_purchase_location', purchase_id=user_request.id) }}" class="purchase-button requested-btn" style="color:white;">
+                            <i class="fas fa-hourglass-half"></i> Requested
+                        </a>
+                    {% endif %}
+                
+                {# 5️⃣ Rejected request #}
+                {% elif user_request and user_request.status == 'rejected' %}
+                    <button class="purchase-button rejected" disabled><i class="fas fa-times-circle"></i> Request Rejected</button>
+                
+                {# 6️⃣ No request yet — show Request or Expiry Time Out #}
+                {% else %}
+                    {% if is_expired %}
+                        <button class="purchase-button expired" disabled><i class="fas fa-clock"></i> Expiry Time Out</button>
+                    {% else %}
+                    <a href="{{ url_for('purchase_item', item_id=item.id) }}" class="purchase-button request">
+                        <i class="fas fa-shopping-cart"></i> Request
+                    </a>
+                    
+                    {% endif %}
+                {% endif %}
+                
+            </div>
+            
+                <!-- </div> close food-card -->
+            {% endfor %}
+        </div> <!-- close food-grid -->
+    {% else %}
+        <p>No foods available for sale currently.</p>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <script>
+      {% for category, message in messages %}
+        alert("{{ message }}");
+      {% endfor %}
+    </script>
+    {% endif %}
+    {% endwith %}
+
+    
+</body>
+</html>

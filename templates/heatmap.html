@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Deficiency Heatmap</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+            /* Shared Variables */
+    :root {
+      --white: #ffffff;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+      --shadow-deep: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Dark Brown - Human */
+    .human-theme {
+      --main-dark: #4e342e;
+      --main-light: #d7ccc8;
+      --accent: #a1887f;
+      --highlight: #ffcc80;
+      --background: #efebe9;
+    }
+
+    /* Dark Orange - Animal */
+    .animal-theme {
+      --main-dark: #bf360c;
+      --main-light: #ffe0b2;
+      --accent: #ff7043;
+      --highlight: #ffb74d;
+      --background: #fff3e0;
+    }
+
+    /* Dark Blue - Bachelor */
+    .bachelor-theme {
+      --main-dark: #0d47a1;
+      --main-light: #bbdefb;
+      --accent: #64b5f6;
+      --highlight: #4fc3f7;
+      --background: #e3f2fd;
+    }
+
+    /* Dark Green - Volunteer */
+    .volunteer-theme {
+      --main-dark: #1b5e20;
+      --main-light: #c8e6c9;
+      --accent: #81c784;
+      --highlight: #66bb6a;
+      --background: #e8f5e9;
+    }
+
+    /* Dark Pink - Admin */
+    .admin-theme {
+      --main-dark: #880e4f;
+      --main-light: #f8bbd0;
+      --accent: #ec407a;
+      --highlight: #fd699a;
+      --background: #fce4ec;
+    }
+
+        body {
+            margin: 0;
+            background-color: var(--background);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        #map {
+            width: 100%;
+            height: 81vh;
+        }
+        .toolbar {
+            background: linear-gradient(to right, var(--main-dark), var(--accent));
+            color: white;
+            padding: 10px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .toolbar label {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .tip {
+            background: var(--main-light);
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            margin: 5px;
+        }
+        .legend-box {
+            background: var(--main-light);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .legend-box span {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+            border-radius: 3px;
+        }
+        .legend-box .human { background: #00008B; }   /* Dark Blue for Humans */
+.legend-box .animal { background: #8B0000; }  /* Dark Red for Animals */
+    .tip {
+    background: var(--main-light);
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    margin: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bulb-icon {
+    color: var(--main-dark); /* bright yellow */
+    font-size: 16px;
+}
+
+.tip-text {
+    color: var(--main-dark); /* dark pink text */
+    font-weight: 500;
+}
+
+    </style>
+</head>
+<body class="{{ donation_target }}-theme">
+<div class="toolbar">
+   <i class="fas fa-chart-area"></i> 
+    <span style="font-size: 1.2em;">Food Deficiency Heatmap</span>
+    <label>Radius</label> <input id="radius" type="range" min="5" max="50" value="25">
+    <label>Blur</label> <input id="blur" type="range" min="1" max="50" value="15">
+    <label>Intensity</label> <input id="intensity" type="range" min="0.1" max="5" step="0.1" value="1">
+</div>
+
+<div id="map"></div>
+<div class="tip">
+    <i class="fas fa-lightbulb bulb-icon"></i> 
+    <span class="tip-text">Drag sliders to tune the heatmap. Higher intensity makes hotspots pop.</span>
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+<script>
+    const map = L.map('map').setView([17.3850, 78.4867], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    let humanHeatLayer, animalHeatLayer;
+
+    // Create Leaflet legend control
+    const legendControl = L.control({ position: "bottomright" });
+    legendControl.onAdd = function () {
+        const div = L.DomUtil.create("div", "legend-box");
+        div.id = "legendBox";
+        div.innerHTML = "<i>No data available</i>";
+        return div;
+    };
+    legendControl.addTo(map);
+
+    function loadHeatmap() {
+        const radius = parseInt(document.getElementById('radius').value);
+        const blur = parseInt(document.getElementById('blur').value);
+        const intensity = parseFloat(document.getElementById('intensity').value);
+
+        fetch('/api/food-deficiency')
+            .then(res => res.json())
+            .then(data => {
+                if (humanHeatLayer) map.removeLayer(humanHeatLayer);
+                if (animalHeatLayer) map.removeLayer(animalHeatLayer);
+
+                let legendHTML = "";
+
+                // Humans
+                if (data.humans && data.humans.length > 0) {
+                    const humanPoints = data.humans.map(d => [d.lat, d.lng, d.weight * intensity]);
+                    humanHeatLayer = L.heatLayer(humanPoints, {
+                        radius: radius,
+                        blur: blur,
+                        maxZoom: 17,
+                        gradient: {0.4: '#00008B', 0.65: '#000080', 1: '#001F54'}
+                    }).addTo(map);
+                    legendHTML += `<div><span class="human"></span> Humans</div>`;
+                }
+
+                // Animals
+                if (data.animals && data.animals.length > 0) {
+                    const animalPoints = data.animals.map(d => [d.lat, d.lng, d.weight * intensity]);
+                    animalHeatLayer = L.heatLayer(animalPoints, {
+                        radius: radius,
+                        blur: blur,
+                        maxZoom: 17,
+                        gradient: {0.4: '#8B0000', 0.65: '#800000', 1: '#660000'}
+                    }).addTo(map);
+                    legendHTML += `<div><span class="animal"></span> Animals</div>`;
+                }
+
+                // Always show legend (never disappears)
+                const legendBox = document.getElementById("legendBox");
+                legendBox.innerHTML = legendHTML || "<i>No data available</i>";
+            });
+    }
+
+    document.querySelectorAll('#radius, #blur, #intensity').forEach(slider => {
+        slider.addEventListener('input', loadHeatmap);
+    });
+
+    loadHeatmap();
+</script>
+
+</body>
+</html>

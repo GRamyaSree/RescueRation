@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin - Purchase Request Review</title>
+  <style>
+:root {
+  --pink-dark: #880e4f;
+  --pink-light: #fce4ec;
+  --pink-accent: #ec407a;
+  --pink-bright: #f06292;
+  --white: #ffffff;
+  --background: #fff0f5;
+
+  --card-bg: #fff5f9;
+  --shadow-light: rgba(136, 14, 79, 0.08);
+  --shadow-medium: rgba(136, 14, 79, 0.15);
+  --shadow-dark: rgba(136, 14, 79, 0.25);
+  --border-radius: 20px;
+  --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: #fce4ec;
+  margin: 0;
+  padding: 40px 30px;
+  color: var(--pink-dark);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px var(--shadow-medium);
+  padding: 50px 50px 60px;
+  max-width: 900px;
+  width: 100%;
+  transition: box-shadow 0.3s ease;
+}
+
+.container:hover {
+  box-shadow: 0 15px 45px var(--shadow-dark);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: var(--pink-dark);
+  letter-spacing: 1.2px;
+  margin-top: -1.5rem;
+}
+
+.request-box {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 20px var(--shadow-light);
+  padding: 30px 35px;
+  margin-bottom: 35px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1.5px solid transparent;
+}
+
+.request-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--shadow-medium);
+  border-color: var(--pink-accent);
+}
+
+h2 {
+  border-left: 5px solid var(--pink-accent);
+  padding-left: 15px;
+  margin-top: 28px;
+  margin-bottom: 18px;
+  color: var(--pink-accent);
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+li {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #5f2a4a;
+}
+
+strong {
+  color: var(--pink-dark);
+  font-weight: 700;
+}
+
+form {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-bright));
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px var(--shadow-medium);
+  transition: all 0.4s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--pink-bright), var(--pink-dark));
+  color: #fff8fb;
+  box-shadow: 0 8px 22px var(--shadow-dark);
+}
+
+button.reject {
+  background: linear-gradient(135deg, #ad1457, #e91e63);
+  box-shadow: 0 6px 14px rgba(173, 20, 87, 0.4);
+}
+
+button.reject:hover {
+  background: linear-gradient(135deg, #e91e63, #ad1457);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(233, 30, 99, 0.6);
+}
+
+.status-button {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  user-select: none;
+  cursor: default;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  color: var(--white);
+  letter-spacing: 0.06em;
+}
+
+.status-button.accepted {
+  background: linear-gradient(135deg, #43a047, #81c784);
+}
+
+.status-button.rejected {
+  background: linear-gradient(135deg, #d32f2f, #e57373);
+}
+
+.status-button.expired {
+  background: linear-gradient(135deg, #6d4c41, #a1887f);
+  color: var(--white);
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-buttons button {
+  padding: 10px 20px;
+  background-color: var(--pink-accent);
+  color: white;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.filter-buttons button:hover {
+  background-color: var(--pink-dark);
+}
+
+.card {
+  display: none;
+}
+/* 
+.empty-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #ad1457;
+  background: #fce4ec;
+  border-radius: 20px;
+  border: 2px dashed var(--pink-accent);
+  font-weight: 600;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 16px rgba(236, 64, 122, 0.08);
+  margin-top: 20px;
+} */
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 15px;
+  }
+  .container {
+    padding: 30px 25px 40px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  h2 {
+    font-size: 1.2rem;
+  }
+  button, .status-button {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+  form {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Purchase Request Review</h1>
+    <div class="filter-buttons" style="margin-bottom: 20px; text-align: center;">
+        <button onclick="filterCards('pending')">Pending</button>
+        <button onclick="filterCards('accepted')">Accepted</button>
+        <button onclick="filterCards('rejected')">Rejected</button>
+        <button onclick="filterCards('expired')">Expiry Time Out</button>
+        <button onclick="filterCards('all')">Show All</button>
+      </div>
+    <div id="no-data-message" style="text-align: center; display: none; margin: 10px 0; color: red; font-weight: bold;"></div>
+
+    {% for request in requests %}
+    {% set is_expired = request.request_status == 'pending' and request.item.expiry_date < now %}
+    {% set card_class = 'expired' if is_expired else request.request_status %}
+    <div class="request-box card {{ card_class }}">
+  
+      <h2>Food Item Details</h2>
+      <ul>
+        <li><strong>Type:</strong> {{ request.item.food_type }}</li>
+        <li><strong>Description:</strong> {{ request.detail.description }}</li>
+        <li><strong>Quantity:</strong> {{ request.item.quantity }} {{ request.item.unit }}</li>
+        <li><strong>Preparation Date:</strong> {{ request.item.prep_date }}</li>
+        <li><strong>Expiry Date:</strong> {{ request.item.expiry_date }}</li>
+        <li><strong>Cost Price:</strong> ₹{{ request.item.cost_price }}</li>
+        <li><strong>City:</strong> {{ request.item.city }}</li>
+      </ul>
+
+      <h2>Purchaser Details</h2>
+      <ul>
+        <li><strong>Name:</strong> {{ request.user.name }}</li>
+        <li><strong>Email:</strong> {{ request.user.email }}</li>
+        <li><strong>Requested At:</strong> {{ request.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</li>
+      </ul>
+
+      {% if request.request_status == 'pending' %}
+  {% if request.item.expiry_date < now %}
+    <p>
+      <strong>Status:</strong>
+      <span class="status-button rejected small">Expiry Time Out</span>
+    </p>
+  {% else %}
+    <form method="post" action="{{ url_for('admin_purchase_action', purchase_id=request.purchase_id) }}">
+      <input type="hidden" name="user_id" value="{{ request.user.id }}">
+      <input type="hidden" name="item_id" value="{{ request.item.id }}">
+      <button type="submit" name="action" value="accept">Accept</button>
+      <button type="submit" name="action" value="reject" class="reject">Reject</button>
+    </form>
+  {% endif %}
+{% else %}
+  <p>
+    <strong>Status:</strong>
+    {% if request.request_status == 'accepted' %}
+      <span class="status-button accepted small">Accepted</span>
+    {% elif request.request_status == 'rejected' %}
+      <span class="status-button rejected small">Rejected</span>
+    {% endif %}
+  </p>
+{% endif %}
+
+</div>
+
+      <!-- <hr> -->
+    {% else %}
+      <p>No purchase requests found.</p>
+    {% endfor %}
+  </div>
+  <script>
+    function filterCards(status) {
+      const cards = document.querySelectorAll('.card');
+      let visibleCount = 0;
+      const noDataMessage = document.getElementById('no-data-message');
+  
+      cards.forEach(card => {
+        if (status === 'all') {
+          card.style.display = 'block';
+          visibleCount++;
+        } else if (card.classList.contains(status)) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+  
+      // Show or hide the no-data message
+      if (visibleCount === 0) {
+        if (status === 'pending') {
+          noDataMessage.innerText = 'No pending requests found.';
+        } else if (status === 'accepted') {
+          noDataMessage.innerText = 'No accepted requests yet.';
+        } else if (status === 'rejected') {
+          noDataMessage.innerText = 'No rejected requests available.';
+        } else if (status === 'expired') {
+          noDataMessage.innerText = 'No expiry timeout requests.';
+        } else {
+          noDataMessage.innerText = 'No requests found.';
+        }
+        noDataMessage.style.display = 'block';
+      } else {
+        noDataMessage.style.display = 'none';
+      }
+    }
+  </script>
+  
+  
+  
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | RescueRation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdf7f2;
+      margin: 0;
+      padding: 0;
+      color: #4b2e24;
+    }
+
+    .login-container {
+      max-width: 480px;
+      margin: 60px auto;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      padding: 40px 32px;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 6px;
+      color: #6c4a3c;
+    }
+
+    label {
+      display: block;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #c8b8a8;
+      border-radius: 10px;
+      background-color: #fffaf5;
+      font-size: 15px;
+      color: #4b2e24;
+      transition: box-shadow 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    input[type="email"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #a97450;
+      box-shadow: 0 0 0 3px rgba(169, 116, 80, 0.2);
+    }
+
+    .submit-btn {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      background-color: #4b2e24;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #3b241b;
+      box-shadow: 0 8px 20px rgba(75, 46, 36, 0.25);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #7a5c4a;
+    }
+
+    .login-link a {
+      color: #a97450;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .login-link a:hover {
+      color: #8c5a38;
+    }
+
+    /* Fade-in animation for the whole container */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-container {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    input,
+    select {
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      transform: scale(1.02);
+    }
+
+    /* Style for Flash Messages */
+/* Style for Flash Messages */
+.alert {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.alert-success {
+  background-color: #e8f5e9;
+  border-left: 5px solid #388e3c;
+  color: #388e3c;
+}
+
+.alert-danger {
+  background-color: #fbe9e7;
+  border-left: 5px solid #d32f2f;
+  color: #d32f2f;
+}
+
+.alert-info {
+  background-color: #e3f2fd;
+  border-left: 5px solid #1976d2;
+  color: #1976d2;
+}
+
+.alert-warning {
+  background-color: #fffde7;
+  border-left: 5px solid #fbc02d;
+  color: #fbc02d;
+}
+
+/* Close button style */
+.alert .btn-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.alert .btn-close i {
+  font-size: 20px; /* Icon size */
+}
+
+.alert .btn-close:hover {
+  color: #999;
+}
+
+/* Animation for flashing */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alert-message p {
+  margin: 0;
+  padding-right: 30px; /* Space for close button */
+}
+
+
+
+    input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #c8b8a8;
+  border-radius: 10px;
+  background-color: #fffaf5;
+  font-size: 15px;
+  color: #4b2e24;
+  transition: box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+input[type="password"]:focus {
+  outline: none;
+  border-color: #a97450;
+  box-shadow: 0 0 0 3px rgba(169, 116, 80, 0.2);
+}
+  </style>
+</head>
+<body>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+  {% endwith %}
+  
+  <div class="login-container">
+    <h2>Login</h2>
+    <form method="POST" action="{{ url_for('login') }}" class="mt-4">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+      <label for="password">Enter Password</label>
+      <input type="password" id="password" name="password" placeholder="********" required />
+      <!-- <label for="role">Role</label>
+      <select id="role" name="role" required onchange="toggleDonorType()">
+        <option value="donor">Donor</option>
+        <option value="bachelor">Bachelor</option>
+        <option value="volunteer">Volunteer</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      Donor type dropdown, initially hidden
+      <div id="donorTypeContainer" style="display: none;">
+        <label for="donorType">Are you donating for:</label>
+        <select id="donorType" name="donorType">
+          <option value="human">Human</option>
+          <option value="animal">Animal</option>
+        </select>
+      </div> -->
+
+      <button class="submit-btn" type="submit">Login</button>
+    </form>
+
+    <div class="login-link">
+      Don't have an account?
+      <a href="/signup">Sign up</a>
+    </div>
+  </div>
+  
+  <script>
+    // Show the Donor Type dropdown if "Donor" role is selected
+    function toggleDonorType() {
+      var role = document.getElementById('role').value;
+      var donorTypeContainer = document.getElementById('donorTypeContainer');
+      if (role === 'donor') {
+        donorTypeContainer.style.display = 'block';
+      } else {
+        donorTypeContainer.style.display = 'none';
+      }
+    }
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const alerts = document.querySelectorAll('.simple-alert');
+    alerts.forEach(function(alert) {
+      setTimeout(function() {
+        alert.style.opacity = '0';
+        setTimeout(function() {
+          alert.remove();
+        }, 500); // match the CSS transition duration
+      }, 3000); // 3 seconds
+    });
+  });
+</script>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

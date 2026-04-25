@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awareness & Tips - RescueRation</title>
+  <style>
+:root {
+  --orange-dark: #bf360c;
+  --orange-light: #ffe0b2;
+  --orange-accent: #ff7043;
+  --background: #fff3e0;
+  --highlight: #ffb74d;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background);
+  color: var(--orange-dark);
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  width: 100%;
+  background-color: var(--orange-dark);
+  color: var(--white);
+  padding: 10px 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+main {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.card-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: var(--orange-light);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px var(--shadow-light);
+  flex: 1 1 30%;
+  min-width: 300px;
+  max-width: 35%;
+  min-height: 450px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  text-align: center;
+  padding: 15px;
+  box-sizing: border-box;
+  margin-top: -20px;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  height: 370px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+.card h3 {
+  margin-top: 15px;
+  color: var(--orange-dark);
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  text-align: justify;
+}
+
+.modal-content {
+  background-color: var(--orange-light);
+  margin: 1% auto;
+  padding: 30px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 800px;
+  position: relative;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+.close {
+  color: var(--orange-dark);
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: var(--orange-dark);
+}
+
+h3 {
+  margin-top: 25px;
+  font-size: 1.4rem;
+  color: var(--orange-dark);
+}
+
+ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+ul li {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+ul ul {
+  margin-left: 20px;
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <p>Smart Food Choices Start Here — Choose a Topic to Learn More</p>
+  </header>
+
+  <main>
+    <div class="card-container">
+      <!-- Card 1 -->
+      <div class="card" onclick="openModal('modal1')">
+        <img src="../static/images/awareness.png" alt="Reduce Food Waste">
+        <h3>Animal Welfare Basics</h3>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" onclick="openModal('modal2')">
+        <img src="../static/images/feeding.png" alt="Store Food Properly">
+        <h3>Smart Feeding</h3>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" onclick="openModal('modal3')">
+        <img src="../static/images/donation.png" alt="Donate Food Safely">
+        <h3>Food Donation Guide</h3>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal1')">&times;</span>
+  
+      <h2><i class="fas fa-paw"></i> Comprehensive Guide: Animal Welfare Through Food Donation</h2>
+  
+      <h3><i class="fas fa-globe"></i> 1. Understanding the Problem: Why Animal Food Donation Is Crucial</h3>
+      <p>Every day, thousands of animals — especially strays and abandoned pets — roam the streets in search of food. With the rise in urbanization, their natural sources of food are rapidly disappearing, leaving them to scavenge in garbage bins and dumps.</p>
+      <p>Simultaneously, tons of perfectly edible food are discarded by homes, restaurants, wedding caterers, and canteens — all of which could serve as life-saving nutrition for animals.</p>
+      <p>This dual crisis — food waste and animal hunger — can be addressed together. Food donation is not just a humanitarian act but a sustainable practice that saves lives, reduces waste, and builds empathy.</p>
+  
+      <h3><i class="fas fa-bowl-food"></i> 2. How Food Donations Improve Animal Welfare</h3>
+  
+      <h4><i class="fas fa-check-circle"></i> A. Reduces Starvation Among Strays</h4>
+      <ul>
+        <li>Most strays suffer from chronic hunger and malnutrition.</li>
+        <li>Donating leftover food ensures that these animals get regular, dependable meals.</li>
+        <li>This helps them maintain body weight, immunity, and energy, especially during extreme weather.</li>
+      </ul>
+  
+      <h4><i class="fas fa-check-circle"></i> B. Prevents the Consumption of Harmful Waste</h4>
+      <ul>
+        <li>In the absence of edible food, animals resort to plastic wrappers, bones, rotting food, or even industrial waste.</li>
+        <li>Consuming such materials often causes internal injuries, infections, or poisoning.</li>
+        <li>Clean, safe food donations can prevent this suffering.</li>
+      </ul>
+  
+      <h4><i class="fas fa-check-circle"></i> C. Relieves Animal Shelters</h4>
+      <ul>
+        <li>Most animal shelters and rescue groups operate on limited donations and are often overburdened.</li>
+        <li>Donated food can lower operational costs, allowing shelters to redirect funds toward:
+          <ul>
+            <li>Veterinary care</li>
+            <li>Sterilization programs</li>
+            <li>Rescue operations</li>
+            <li>Shelter maintenance</li>
+          </ul>
+        </li>
+      </ul>
+  
+      <h4><i class="fas fa-check-circle"></i> D. Minimizes Aggressive Behavior</h4>
+      <ul>
+        <li>Hunger often makes stray animals anxious, irritable, or aggressive, especially in competitive environments.</li>
+        <li>A fed animal is generally calm, friendlier, and less likely to pose danger to humans or other animals.</li>
+      </ul>
+  
+      <h3><i class="fas fa-chart-bar"></i> 3. Types of Food That Are Safe (and Unsafe) for Animal Donation</h3>
+      <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Safe to Donate</th>
+            <th>Avoid Donating</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Plain boiled rice</td>
+            <td>Spicy or masala-heavy foods</td>
+            <td>May cause ulcers or digestive irritation</td>
+          </tr>
+          <tr>
+            <td>Boiled chicken (no bones)</td>
+            <td>Bones (especially cooked bones)</td>
+            <td>Bones can splinter and cause choking or internal cuts</td>
+          </tr>
+          <tr>
+            <td>Scrambled/boiled eggs</td>
+            <td>Fried or greasy foods</td>
+            <td>Can lead to obesity, pancreatitis</td>
+          </tr>
+          <tr>
+            <td>Unsalted, cooked vegetables</td>
+            <td>Onions, garlic, chocolate, grapes</td>
+            <td>Toxic to dogs and cats</td>
+          </tr>
+          <tr>
+            <td>Roti/chapati (without ghee/butter)</td>
+            <td>Salty or sugary snacks</td>
+            <td>Harmful for digestion and long-term health</td>
+          </tr>
+          <tr>
+            <td>Stale but unspoiled bread</td>
+            <td>Spoiled, moldy, or expired food</td>
+            <td>Mold can cause poisoning or infections</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Important:</strong> Always ensure food is room temperature, clean, and not more than 6–12 hours old.</p>
+  
+      <h3><i class="fas fa-lightbulb"></i> 4. Best Practices for Donating Food to Animals</h3>
+      <h4><i class="fas fa-location-dot"></i> A. Label & Sort the Food</h4>
+      <ul>
+        <li>Clearly mark what type of food it is (veg/non-veg), how old it is, and if it's suitable for certain animals.</li>
+      </ul>
+  
+      <h4><i class="fas fa-truck"></i> B. Partner With Local Animal NGOs</h4>
+      <ul>
+        <li>Reach out to feeders, shelters, or activists who can distribute food where it's needed.</li>
+      </ul>
+  
+      <h4><i class="fas fa-clock"></i> C. Timely Donations</h4>
+      <ul>
+        <li>Donate right after a meal or event; fresher food is safer and more nutritious.</li>
+      </ul>
+  
+      <h4><i class="fas fa-recycle"></i> D. Reusability & Sustainability</h4>
+      <ul>
+        <li>Use recyclable, clean containers. Avoid single-use plastics or materials harmful to animals.</li>
+      </ul>
+  
+      <h3><i class="fas fa-hands-helping"></i> 5. The Role of Individuals and Businesses</h3>
+  
+      <h4><i class="fas fa-user"></i> Individuals</h4>
+      <ul>
+        <li>Save a portion of your meals daily or weekly to donate to strays.</li>
+        <li>Encourage children and family to participate and build empathy.</li>
+      </ul>
+  
+      <h4><i class="fas fa-utensils"></i> Restaurants/Cafes</h4>
+      <ul>
+        <li>Set up a donation box in your kitchen for safe food.</li>
+        <li>Use RescueRation to alert shelters about availability.</li>
+      </ul>
+  
+      <h4><i class="fas fa-building"></i> Event Organizers</h4>
+      <ul>
+        <li>Plan in advance to donate post-event leftovers through trusted partners or apps like RescueRation.</li>
+      </ul>
+  
+      <h3><i class="fas fa-leaf"></i> 6. Real Impact: Why Your Contribution Matters</h3>
+      <ul>
+        <li>One person donating can feed 2–5 animals a day.</li>
+        <li>A medium restaurant can feed 100 dogs or 20 cows daily.</li>
+        <li>Food drives from large events can support shelters for days.</li>
+      </ul>
+      <p><strong>Your small effort = thousands of lives fed and saved.</strong></p>
+  
+      <h3><i class="fas fa-heart"></i> Final Thoughts: A Movement of Compassion</h3>
+      <blockquote>“They may not speak, but they feel hunger, pain, fear, and love — just like we do.”</blockquote>
+      <p>Animals depend entirely on human kindness for their survival in urban areas. Through thoughtful food donation, you're not only reducing food waste — you're:</p>
+      <ul>
+        <li>Preventing suffering</li>
+        <li>Strengthening ecosystems</li>
+        <li>Promoting a culture of empathy and care</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal2')">&times;</span>
+  
+      <h2><i class="fas fa-dog"></i> Behavioral Tips for Urban Animal Feeding</h2>
+      <p><strong>A Guide to Responsible and Compassionate Feeding of Stray Animals</strong></p>
+      <p>
+        Urban environments are home to a large number of stray animals — dogs, cats, cows, and birds — many of whom depend on human kindness for survival.
+        Feeding them can be incredibly rewarding, but it must be done responsibly and thoughtfully to ensure it benefits the animals, the community, and the environment.
+      </p>
+      <p>This guide explores behavioral best practices for feeding strays, especially when donating food.</p>
+  
+      <h3><i class="fas fa-brain"></i> 1. Understand the Psychology of Stray Animals</h3>
+      <ul>
+        <li>Strays are cautious and territorial. Approach slowly and consistently to build trust over time.</li>
+        <li>They may associate humans with past trauma or kindness. Your tone and actions must be gentle, calm, and predictable.</li>
+        <li>Feeding creates a bond. Once you start feeding a group, they may begin to rely on you. Consistency is important.</li>
+      </ul>
+  
+      <h3><i class="fas fa-city"></i> 2. Choose Feeding Locations Wisely</h3>
+      <ul>
+        <li>Select quiet, open spaces away from roads, schools, or playgrounds to avoid accidents or fear-based aggression.</li>
+        <li>Avoid feeding in building entrances, footpaths, or near garbage bins, as this can create sanitation concerns and conflict.</li>
+        <li>Use the same spot regularly. Animals are creatures of habit and will feel safer with familiar surroundings.</li>
+      </ul>
+  
+      <h3><i class="fas fa-bowl-food"></i> 3. Feed Clean, Safe, and Appropriate Food</h3>
+      <ul>
+        <li>Only provide fresh, unspoiled food that’s safe for animal consumption. Avoid spices, salt, sugar, and bones.</li>
+        <li>Use flat containers or plates for feeding and clean up after feeding to avoid littering.</li>
+        <li>Always ensure access to clean water near feeding sites — hydration is just as important as food.</li>
+      </ul>
+  
+      <h3><i class="fas fa-people-arrows"></i> 4. Be Respectful of the Community</h3>
+      <ul>
+        <li>Inform nearby residents or building societies if you’re feeding regularly.</li>
+        <li>Keep the area clean. Use eco-friendly disposable containers or take back your own.</li>
+        <li>Avoid large feeding groups that may cause noise or mess — feed in smaller batches, spaced out.</li>
+        <li>Educate others about the importance of feeding — awareness prevents hostility.</li>
+      </ul>
+  
+      <h3><i class="fas fa-clock"></i> 5. Stick to a Schedule</h3>
+      <ul>
+        <li>Feed animals at specific times daily or weekly, so they learn when and where to expect food.</li>
+        <li>This reduces roaming and barking at odd hours and helps NGOs coordinate rescue or care.</li>
+      </ul>
+  
+      <h3><i class="fas fa-clipboard-list"></i> 6. Observe and Report</h3>
+      <ul>
+        <li>Note any animal who looks sick, injured, or pregnant and inform NGOs or platforms like RescueRation.</li>
+        <li>Keep track of new animals joining the area to manage feeding and involve help if needed.</li>
+      </ul>
+  
+      <h3><i class="fas fa-hand-holding-heart"></i> 7. Practice Good Hygiene</h3>
+      <ul>
+        <li>Use gloves when handling food and wash your hands before and after feeding.</li>
+        <li>Sanitize reusable containers daily.</li>
+        <li>Do not touch animals unless you’re sure they’re healthy and friendly.</li>
+      </ul>
+  
+      <h3><i class="fas fa-comments"></i> 8. Educate, Don’t Argue</h3>
+      <ul>
+        <li>If confronted while feeding, stay calm and explain:
+          <ul>
+            <li>You’re feeding at a clean, safe location.</li>
+            <li>The food is appropriate and doesn’t create a nuisance.</li>
+            <li>Well-fed animals are less aggressive and healthier.</li>
+          </ul>
+        </li>
+        <li>Share posters or links to Animal Welfare Board of India guidelines that protect feeding rights.</li>
+      </ul>
+  
+      <h3><i class="fas fa-syringe"></i> 9. Encourage Sterilization & Vaccination</h3>
+      <ul>
+        <li>Feeding should go hand-in-hand with birth control (ABC) and vaccines.</li>
+        <li>Talk to local NGOs about arranging spaying/neutering for the animals you feed.</li>
+        <li>This helps reduce aggression, illness, and overpopulation.</li>
+      </ul>
+  
+      <h3><i class="fas fa-network-wired"></i> 10. Create a Local Network</h3>
+      <ul>
+        <li>Join a local feeder group to distribute effort and resources more effectively.</li>
+        <li>Coordinate emergency feedings or rescues during extreme weather or events.</li>
+        <li>Use tools like RescueRation to automate pickups, issue alerts, and share knowledge.</li>
+      </ul>
+  
+      <h3><i class="fas fa-heart"></i> Final Word: Empathy in Action</h3>
+      <p>
+        Urban animal feeding is more than charity — it’s a reflection of compassion in daily life.
+        By feeding thoughtfully and responsibly, you:
+      </p>
+      <ul>
+        <li>Prevent suffering</li>
+        <li>Reduce conflict</li>
+        <li>Create safer, more balanced neighborhoods</li>
+      </ul>
+      <p><em>“Every act of kindness makes the world a gentler place — not just for animals, but for us all.”</em></p>
+    </div>
+  </div>  
+
+  <div id="modal3" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal3')">&times;</span>
+      <h2><i class="fas fa-seedling"></i> Food Donation Tips for Animals</h2>
+      <p><strong>Support animal welfare through smart, safe, and compassionate food sharing.</strong></p>
+  
+      <h3><i class="fas fa-clipboard-list"></i> 1. Plan Your Donation Thoughtfully</h3>
+      <p><strong>Why planning matters:</strong><br>
+      Without a plan, even good intentions can lead to spoiled food or improper feeding. Planning ensures that only suitable, safe, and timely food reaches animals.</p>
+      <p><strong>How to do it:</strong></p>
+      <ul>
+        <li>Keep a clean, separate container in your kitchen just for edible leftovers.</li>
+        <li>Instruct your family or kitchen staff to save plain, animal-safe food after meals.</li>
+        <li>If you run a restaurant or event, schedule donation pickups right after closing or the event ends.</li>
+        <li>Use apps like RescueRation to notify local feeders and shelters when food is available.</li>
+      </ul>
+  
+      <h3><i class="fas fa-check-circle"></i> 2. Understand What Food Is Safe</h3>
+      <p>Not all human food is safe for animals. Some ingredients are outright toxic, while others can cause digestive issues.</p>
+      <p><strong>Safe food includes:</strong></p>
+      <ul>
+        <li>Plain boiled rice without any spices or oil.</li>
+        <li>Boiled or steamed vegetables (like pumpkin, carrots, or beans) without salt.</li>
+        <li>Boiled chicken or meat without spices or bones.</li>
+        <li>Scrambled or boiled eggs.</li>
+        <li>Unsalted bread or plain rotis (no butter, ghee, or oil).</li>
+      </ul>
+      <p><strong>Food to avoid:</strong></p>
+      <ul>
+        <li>Spicy or oily dishes such as curries or fried snacks.</li>
+        <li>Cooked bones, which can splinter and cause internal injuries.</li>
+        <li>Chocolates, sweets, grapes, onions, and garlic — all toxic to many animals.</li>
+        <li>Moldy, spoiled, or expired food — if you wouldn’t eat it, they shouldn’t either.</li>
+      </ul>
+  
+      <h3><i class="fas fa-clock"></i> 3. Timing Matters</h3>
+      <p><strong>Best practice:</strong> Donate within 6–12 hours after cooking.</p>
+      <ul>
+        <li>The fresher the food, the safer and more nutritious it is.</li>
+        <li>Never store food for more than a day before donation unless it’s properly refrigerated and still safe.</li>
+        <li>Always check for sour smells, slimy texture, or discoloration before donating.</li>
+      </ul>
+  
+      <h3><i class="fas fa-box"></i> 4. Pack It Properly</h3>
+      <p>How you package food affects its hygiene and accessibility.</p>
+      <ul>
+        <li>Use clean, food-grade containers or eco-friendly disposables. Avoid thin plastic bags that animals might chew or swallow.</li>
+        <li>Label containers with contents, date/time of packing, and whether the food is vegetarian or non-vegetarian.</li>
+        <li>Don’t mix vegetarian and non-vegetarian food unless it’s for omnivores like dogs.</li>
+      </ul>
+  
+      <h3><i class="fas fa-map-marker-alt"></i> 5. Choose the Right Channel</h3>
+      <p>Instead of leaving food out randomly, donate where it’s most needed.</p>
+      <ul>
+        <li>Contact local feeders or shelter volunteers — they know which animals are hungry.</li>
+        <li>Use food donation platforms to match surplus with local animal need.</li>
+        <li>Partner with nearby shelters, NGOs, or community feeders who can collect and distribute food daily.</li>
+      </ul>
+  
+      <h3><i class="fas fa-compass"></i> 6. Donate Responsibly in the Field</h3>
+      <ul>
+        <li>Pick clean, safe, and traffic-free locations.</li>
+        <li>Avoid creating a mess. Use plates or trays and clean up afterward.</li>
+        <li>Place drinking water nearby — food without water can dehydrate animals.</li>
+        <li>Stay nearby while they eat to prevent fights between animals and to monitor their reactions to the food.</li>
+      </ul>
+  
+      <h3><i class="fas fa-handshake"></i> 7. Build a Network</h3>
+      <p>Feeding is more powerful when done as a community.</p>
+      <ul>
+        <li>Coordinate with your neighbors to form a food-sharing group.</li>
+        <li>Encourage local restaurants, canteens, or cafes to donate daily leftovers.</li>
+        <li>After events like weddings or office parties, assign someone to pack and donate safe leftovers.</li>
+      </ul>
+  
+      <h3><i class="fas fa-chart-line"></i> 8. Track and Improve</h3>
+      <p>Keep a simple note of:</p>
+      <ul>
+        <li>What kind of food you donate.</li>
+        <li>How much was used or left.</li>
+        <li>Which animals are consistently fed.</li>
+        <li>Any signs of sickness or food rejection.</li>
+      </ul>
+      <p>This helps fine-tune your donation and ensures that no food is wasted or harmful.</p>
+  
+      <h3><i class="fas fa-sync-alt"></i> 9. Make It a Routine</h3>
+      <p><strong>Consistency creates reliability for animals.</strong></p>
+      <p>Even feeding once a week makes a difference.</p>
+      <ul>
+        <li>Regular feeding prevents roaming and aggressive behavior in hungry strays.</li>
+        <li>It helps NGOs and volunteers track, treat, or sterilize animals over time.</li>
+        <li>Animals come to trust their human feeders, building community harmony.</li>
+      </ul>
+  
+      <h3><i class="fas fa-heart"></i> Final Thoughts: Food is More Than Nourishment</h3>
+      <p>When you donate food, you’re not just filling stomachs — you’re:</p>
+      <ul>
+        <li>Giving comfort to a life that has none.</li>
+        <li>Preventing hunger-related diseases or injuries.</li>
+        <li>Reducing the amount of food ending up in landfills.</li>
+        <li>Inspiring others to act with kindness and empathy.</li>
+      </ul>
+      <blockquote>
+        “Feeding even one hungry animal today creates a ripple of compassion that lasts far beyond the meal.”
+      </blockquote>
+    </div>
+  </div>
+  
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "block";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // Close modal when clicking outside content
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    };
+  </script>
+
+</body>
+</html>

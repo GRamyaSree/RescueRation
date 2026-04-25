@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Photo for User</title>
+  <style>
+    :root {
+      --pink-dark: #880e4f;
+      --pink-light: #f8bbd0;
+      --pink-accent: #ec407a;
+      --background: #fce4ec;
+      --highlight: #ff4f88;
+      --white: #ffffff;
+      --shadow-light: rgba(0, 0, 0, 0.08);
+      --shadow-deep: rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--background), #ffe3ed);
+      margin: 0;
+      padding: 60px 20px;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: var(--white);
+      padding: 40px;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 8px 20px var(--shadow-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeIn 0.8s ease-in-out;
+      margin-top:-12rem;
+    }
+
+    .container:hover {
+      transform: scale(1.01);
+      box-shadow: 0 12px 30px var(--shadow-deep);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--pink-dark);
+      font-size: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      color: var(--pink-dark);
+      margin-top: 20px;
+      margin-bottom: 6px;
+    }
+
+    select,
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--pink-light);
+      background-color: #fff8fb;
+      transition: border 0.3s ease;
+      font-size: 15px;
+    }
+
+    select:focus,
+    input[type="file"]:focus {
+      border-color: var(--pink-accent);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 30px;
+      background: linear-gradient(to right, var(--pink-accent), var(--highlight));
+      color: var(--white);
+      padding: 14px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px var(--shadow-light);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, var(--highlight), var(--pink-accent));
+      box-shadow: 0 6px 16px var(--shadow-deep);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>A Picture’s Worth a Thousand Thanks.</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <script>
+          {% for category, message in messages %}
+            alert("{{ message }}");
+          {% endfor %}
+        </script>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/admingallery" enctype="multipart/form-data">
+      <label for="user_id">Select User:</label>
+     <select name="user_id" id="user_id" required>
+  <option value="" disabled selected hidden>Select a user</option>
+  {% for user in users %}
+    <option value="{{ user.id }}">{{ user.name }} ({{ user.email }})</option>
+  {% endfor %}
+</select>
+      <label for="photo">Choose Photo:</label>
+      <input type="file" name="photo" id="photo" accept="image/*" required>
+
+      <button type="submit">Upload Photo</button>
+    </form>
+  </div>
+</body>
+</html>

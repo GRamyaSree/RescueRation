@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form Submissions</title>
+
+    <style>
+        :root {
+            --pink-dark: #7b1e57;
+            --pink-light: #fce4ec;
+            --pink-accent: #ec407a;
+            --pink-bright: #ff80ab;
+            --background: #fce4ec;
+            --highlight: #ff4f8b;
+            --white: #ffffff;
+            --shadow-light: rgba(0, 0, 0, 0.06);
+            --shadow-deep: rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            background-color: var(--background);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .table-container {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            animation: fadeIn 0.8s ease-in-out;
+            overflow-x: auto;
+            border: 2px solid var(--pink-light);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            min-width: 700px;
+        }
+
+        thead {
+            background: linear-gradient(90deg, var(--pink-dark), var(--pink-accent));
+            color: var(--white);
+            border-radius: 12px 12px 0 0;
+        }
+
+        th {
+            padding: 14px 15px;
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            background-color: var(--white);
+            box-shadow: 0 3px 6px var(--shadow-light);
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        tbody tr:hover {
+            background: var(--pink-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px var(--shadow-deep);
+        }
+
+        td {
+            padding: 12px 15px;
+            text-align: center;
+            border-top: 3px solid transparent;
+        }
+
+        .message-cell {
+            max-width: 280px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            background-color: #fff5f8;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--pink-dark);
+            border: 1px solid var(--pink-light);
+        }
+
+        .time-badge {
+            background: linear-gradient(135deg, var(--highlight), var(--pink-bright));
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            font-weight: bold;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, var(--pink-light), var(--pink-accent));
+            color: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0px 4px 6px var(--shadow-light);
+            font-size: 1.1rem;
+        }
+
+        .row-number {
+            font-weight: bold;
+            color: var(--pink-dark);
+            font-size: 1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            th, td {
+                font-size: 0.85rem;
+                padding: 10px;
+            }
+
+            .message-cell {
+                max-width: 200px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        {% if submissions %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Submitted At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for submission in submissions %}
+                        <tr>
+                            <td class="row-number">{{ loop.index }}</td>
+                            <td>{{ submission.name }}</td>
+                            <td>{{ submission.email }}</td>
+                            <td>{{ submission.subject }}</td>
+                            <td class="message-cell">{{ submission.message }}</td>
+                            <td><span class="time-badge">{{ submission.submitted_at|format_localtime }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert-info"> No contact form submissions yet.</div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

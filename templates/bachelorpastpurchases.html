@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bachelor Past Purchases</title>
+    <style>
+        :root {
+  --blue-dark: #0d47a1;
+  --blue-light: #bbdefb;
+  --blue-accent: #64b5f6;
+  --background: #e3f2fd;
+  --highlight: #4fc3f7;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--background);
+  margin: 0;
+  padding: 20px;
+  color: var(--blue-dark);
+}
+
+table {
+  width: 95%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background: var(--white);
+  box-shadow: 0 4px 12px var(--shadow-light);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--blue-light);
+  font-size: 15px;
+}
+
+th {
+  background-color: var(--blue-dark);
+  color: var(--white);
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;       /* Prevents line breaks */
+  overflow: hidden;          /* Hides overflow if content is too wide */
+  text-overflow: ellipsis;   /* Adds "..." if text overflows */
+}
+
+tr:hover {
+  background-color: var(--blue-accent);
+  color: var(--white);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.status-accepted {
+  color: green;
+  font-weight: bold;
+}
+
+.status-rejected {
+  color: red;
+  font-weight: bold;
+}
+
+.footer-note {
+  text-align: center;
+  margin-top: 40px;
+  font-style: italic;
+  color: #666;
+  font-size: 14px;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- <h2>Your Past Purchases</h2> -->
+
+<table>
+    <thead>
+        <tr>
+            <th>Food Type</th>
+            <th>Is Vegetarian</th>
+            <th>Description</th>
+            <th>Quantity</th>
+            <!-- <th>Storage Condition</th> -->
+            <th>Cost</th>
+            <th>City</th>
+            <th>Preparation Date</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+            <th>Pickup Location</th>
+            <th>Requested At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if purchases %}
+            {% for p in purchases %}
+            <tr>
+                <td>{{ p.food_type }}</td>
+                <td>{{ p.is_vegetarian }}</td>
+                <td>{{ p.description }}</td>
+                <td>{{ p.quantity }} {{ p.unit }}</td>
+                <!-- <td>{{ p.refrigirated }}</td> -->
+                <td>₹{{ p.cost_price }}</td>
+                <td>{{ p.city }}</td>
+                <td>{{ p.prep_date }}</td>
+                <td>{{ p.expiry_date }}</td>
+                <td class="status-{{ p.status }}">{{ p.status|capitalize }}</td>
+                <td>{{ p.pickup_location }}</td>
+                <td>{{ p.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="9" style="text-align: center;">No past purchases found.</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<div class="footer-note">
+    Thank you for making a difference. Every purchase supports our cause!
+</div>
+
+
+</body>
+</html>

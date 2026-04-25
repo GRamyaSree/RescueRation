@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation Records</title>
+  <style>
+   :root {
+  --pink-dark: #880e4f;
+  --pink-light: #fce4ec;
+  --pink-accent: #ec407a;
+  --background: #fff0f5;
+  --highlight: #fd699a;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fce4ec;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.button-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 12px 24px;
+  margin: 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--pink-dark), var(--highlight));
+  color: var(--white);
+  box-shadow: 0 4px 6px var(--shadow-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: var(--pink-accent);
+  box-shadow: 0 6px 12px var(--shadow-deep);
+  transform: translateY(-2px);
+}
+
+.donation-table {
+  display: none;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: var(--white);
+  box-shadow: 0 8px 16px var(--shadow-light);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.donation-table th, .donation-table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.donation-table th {
+  background-color: var(--pink-dark);
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;       /* Prevents line breaks */
+  overflow: hidden;          /* Hides overflow if content is too wide */
+  text-overflow: ellipsis;   /* Adds "..." if text overflows */
+}
+
+.donation-table tr:nth-child(even) {
+  background-color: var(--pink-light);
+}
+
+.donation-table tr:hover {
+  background-color: #ffe0eb;
+  transition: background-color 0.3s;
+}
+
+@media (max-width: 768px) {
+  .donation-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  button {
+    width: 80%;
+  }
+}
+
+.flash-popup-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+.flash-popup {
+  background-color: var(--pink-accent);
+  color: var(--white);
+  padding: 16px 24px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px var(--shadow-deep);
+  font-weight: bold;
+  position: relative;
+  min-width: 250px;
+  max-width: 300px;
+  animation: slideIn 0.4s ease-out;
+}
+
+.flash-popup.success {
+  background-color: #c2185b; /* darker pink for success */
+}
+
+.flash-popup.warning {
+  background-color: #f06292; /* lighter pink for warning */
+}
+
+.flash-popup.danger {
+  background-color: #ad1457; /* strong pink for danger */
+}
+
+.flash-popup .close-btn {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #fff;
+  background: none;
+  border: none;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center; color: var(--pink-dark);">All Donations Overview</h2>
+
+  <div class="button-container">
+    <button onclick="toggleTable('human')">Human Donations</button>
+    <button onclick="toggleTable('animal')">Animal Donations</button>
+  </div>
+
+  <!-- Human Donations Table -->
+  <!-- Human Donations Table -->
+<table id="human-table" class="donation-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Target</th>
+        <th>Food Type</th>
+        <!-- <th>Food Name</th> -->
+        <th>Description</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+        <th>Prep Date</th>
+        <th>Expiry Date</th>
+        <th>Vegetarian</th>
+        <th>Food Origin</th>
+        <th>Food Origin Other</th>
+        <th>Refrigerated</th>
+        <th>Needs Transport Refrigeration</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Contact Method</th>
+        <th>Notes</th>
+        <th>Address 1</th>
+        <th>Address 2</th>
+        <th>State</th>
+        <th>City</th>
+        <th>Zip Code</th>
+        <th>Pickup Time</th>
+        <th>Confirm Safe</th>
+        <th>Agree Terms</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for donation in human_donations %}
+      <tr>
+        <td>{{ donation.id }}</td>
+        <td>{{ donation.donation_target }}</td>
+        <td>{{ donation.food_type }}</td>
+        <!-- <td>{{ donation.food_name or 'N/A' }}</td> -->
+        <td>{{ donation.description }}</td>
+        <td>{{ donation.quantity }}</td>
+        <td>{{ donation.unit }}</td>
+        <td>{{ donation.prep_date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ donation.expiry_date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ donation.is_vegetarian }}</td>
+        <td>{{ donation.food_origin }}</td>
+        <td>{{ donation.food_origin_other or 'N/A' }}</td>
+        <td>{{ 'Yes' if donation.refrigerated else 'No' }}</td>
+        <td>{{ 'Yes' if donation.needs_transport_refrigeration else 'No' }}</td>
+        <td>{{ donation.full_name }}</td>
+        <td>{{ donation.email }}</td>
+        <td>{{ donation.phone }}</td>
+        <td>{{ donation.contact_method }}</td>
+        <td>{{ donation.notes or 'N/A' }}</td>
+        <td>{{ donation.address1 }}</td>
+        <td>{{ donation.address2 or 'N/A' }}</td>
+        <td>{{ donation.state }}</td>
+        <td>{{ donation.city }}</td>
+        <td>{{ donation.zip_code }}</td>
+        <td>{{ donation.pickup_time.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ 'Yes' if donation.confirm_safe else 'No' }}</td>
+        <td>{{ 'Yes' if donation.agree_terms else 'No' }}</td>
+        <td>{{ donation.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  
+  <!-- Admin Selects Human Donation for Bachelors -->
+<div id="bachelor-sale-form" style="display: none; margin-top: 30px; text-align: center;">
+    <h3 style="color: var(--pink-dark);">Mark Human Donation for Bachelor Sale</h3>
+    <form action="{{ url_for('mark_for_bachelor_sale') }}" method="POST" style="display: inline-block; padding: 20px; background-color: #fff0f5; border-radius: 12px; box-shadow: 0 0 10px var(--shadow-light);">
+      <label for="donation_id" style="font-weight: bold;">Donation ID:</label>
+      <input type="number" name="donation_id" required><br><br>
+  
+      <label for="cost_price" style="font-weight: bold;">Cost Price (₹):</label>
+      <input type="number" step="0.01" name="cost_price" required><br><br>
+  
+      <button type="submit" style="background-color: var(--pink-accent); color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">
+        Send
+      </button>
+    </form>
+  </div>
+  
+  <!-- Animal Donations Table -->
+<table id="animal-table" class="donation-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Target</th>
+        <th>Food Type</th>
+        <th>Food Name</th>
+        <th>Specific Animal Targeted</th>
+        <th>Specific Animal</th>
+        <th>Description</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+        <th>Prep Date</th>
+        <th>Expiry Date</th>
+        <th>Vegetarian</th>
+        <th>Food Origin</th>
+        <th>Food Origin Other</th>
+        <th>Refrigerated</th>
+        <th>Needs Transport Refrigeration</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Contact Method</th>
+        <th>Notes</th>
+        <th>Address 1</th>
+        <th>Address 2</th>
+        <th>State</th>
+        <th>City</th>
+        <th>Zip Code</th>
+        <th>Pickup Time</th>
+        <th>Confirm Safe</th>
+        <th>Agree Terms</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for donation in animal_donations %}
+      <tr>
+        <td>{{ donation.id }}</td>
+        <td>{{ donation.donation_target }}</td>
+        <td>{{ donation.food_type }}</td>
+        <td>{{ donation.food_name or 'N/A' }}</td>
+        <td>{{ 'Yes' if donation.is_specific_animal_targeted else 'No' }}</td>
+        <td>{{ donation.specific_animal or 'N/A' }}</td>
+        <td>{{ donation.description }}</td>
+        <td>{{ donation.quantity }}</td>
+        <td>{{ donation.unit }}</td>
+        <td>{{ donation.prep_date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ donation.expiry_date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ donation.is_vegetarian }}</td>
+        <td>{{ donation.food_origin }}</td>
+        <td>{{ donation.food_origin_other or 'N/A' }}</td>
+        <td>{{ 'Yes' if donation.refrigerated else 'No' }}</td>
+        <td>{{ 'Yes' if donation.needs_transport_refrigeration else 'No' }}</td>
+        <td>{{ donation.full_name }}</td>
+        <td>{{ donation.email }}</td>
+        <td>{{ donation.phone }}</td>
+        <td>{{ donation.contact_method }}</td>
+        <td>{{ donation.notes or 'N/A' }}</td>
+        <td>{{ donation.address1 }}</td>
+        <td>{{ donation.address2 or 'N/A' }}</td>
+        <td>{{ donation.state }}</td>
+        <td>{{ donation.city }}</td>
+        <td>{{ donation.zip_code }}</td>
+        <td>{{ donation.pickup_time.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ 'Yes' if donation.confirm_safe else 'No' }}</td>
+        <td>{{ 'Yes' if donation.agree_terms else 'No' }}</td>
+        <td>{{ donation.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  
+  <script>
+    // function toggleTable(type) {
+    //   document.getElementById('human-table').style.display = type === 'human' ? 'table' : 'none';
+    //   document.getElementById('animal-table').style.display = type === 'animal' ? 'table' : 'none';
+    // }
+    function toggleTable(type) {
+  document.getElementById('human-table').style.display = type === 'human' ? 'table' : 'none';
+  document.getElementById('animal-table').style.display = type === 'animal' ? 'table' : 'none';
+  document.getElementById('bachelor-sale-form').style.display = type === 'human' ? 'block' : 'none';
+}
+
+  </script>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+  <div class="flash-popup-container">
+    {% for category, message in messages %}
+      <div class="flash-popup {{ category }}">
+        <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endwith %}
+
+
+</body>
+</html>

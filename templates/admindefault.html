@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - RescueRation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+* {
+  box-sizing: border-box;
+  font-family:'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fce4ec;
+  color: #4b0b2a;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.dashboard-container {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.heading {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 35px;
+  color: #851a46;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px 25px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.heading i {
+  color: #851a46;
+  font-size: 1.8rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 22px 16px;
+  border-radius: 18px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border-top: 4px solid #f48fb1;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+  font-size: 17px;
+  color: #5a0f2f;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: bold;
+  color: #d81b60;
+}
+
+.section {
+  margin-top: 50px;
+}
+
+.section h3 {
+  font-size: 22px;
+  color: #851a46;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.chart-container {
+  max-width: 600px; /* Increase width */
+  padding: 20px 30px;
+  border-radius: 20px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.chart-container canvas {
+  max-width: 500px; /* Make canvas wider */
+  max-height: 500px; /* Make canvas taller */
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Glassmorphic Recent Activities Box */
+.recent-activities-box {
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4a4a4a;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.recent-activities-box h4 {
+  margin-top: 1.2rem;
+  margin-bottom: 0.6rem;
+  font-size: 18px;
+  color: #c2185b;
+  border-bottom: 1px solid #f8bbd0;
+  padding-bottom: 6px;
+}
+
+.recent-activities-box ul {
+  list-style-type: disc;
+  padding-left: 24px;
+}
+
+.recent-activities-box li {
+  margin-bottom: 10px;
+  color: #5e5e5e;
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 20px;
+  }
+
+  .heading {
+    font-size: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  .card p {
+    font-size: 22px;
+  }
+}
+.pie-chart-container {
+  max-width: 350px; /* Adjust width as needed */
+  padding: 20px;
+}
+
+.pie-chart-container canvas {
+  max-width: 300px !important;  /* Shrink the canvas */
+  max-height: 300px !important;
+  height: auto !important;
+  width: 100% !important;
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+<div class="heading" style="font-size: 1.4rem; display: flex; align-items: center; justify-content: center; text-align: center;">
+
+  <i class="fas fa-user-tie" style="margin-right: 10px; font-size: 1.5rem; color: #070707;"></i>
+  Welcome back, {{ admin_name }}
+</div>
+    <!-- Summary Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Total Donations</h3>
+        <p>{{ total_donations }}</p>
+      </div>
+      <div class="card">
+        <h3>Bachelor Approvals</h3>
+        <p>{{ bachelor_approvals }} Pending</p>
+      </div>
+      <div class="card">
+        <h3>Emergency Alerts</h3>
+        <p>{{ emergency_alerts }} Sent</p>
+      </div>
+      <div class="card">
+        <h3>Upcoming Events</h3>
+        <p>{{ upcoming_events }} Scheduled</p>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="section">
+  <h3>Donation Activity</h3>
+  <div class="chart-container">
+    <canvas id="donationsChart"></canvas>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Food Category Distribution</h3>
+  <div class="chart-container pie-chart-container">
+  <canvas id="categoryChart"></canvas>
+</div>
+
+</div>
+
+
+    <!-- Table Section -->
+<div class="section">
+  <h3>Recent Activities</h3>
+  <div class="recent-activities-box">
+    <h4>Recent Donations</h4>
+    <ul>
+      {% for d in recent_donations %}
+        <li>{{ d.donor_name }} donated {{ d.quantity }} {{ d.unit }} for {{ d.donation_target }} on {{ d.created_at.strftime("%Y-%m-%d") }}</li>
+      {% endfor %}
+    </ul>
+
+    <h4>Recent Alerts</h4>
+    <ul>
+      {% for a in recent_alerts %}
+        <li>{{ a.alert_type }} alert sent for {{ a.location }} on {{ a.created_at.strftime("%Y-%m-%d %H:%M") }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<br><br><br>
+  </div>
+<script>
+  const donationLabels = {{ donation_dates|tojson }};
+  const donationCounts = {{ donation_counts|tojson }};
+
+  const donationsCtx = document.getElementById('donationsChart').getContext('2d');
+  new Chart(donationsCtx, {
+    type: 'line',
+    data: {
+      labels: donationLabels,
+      datasets: [{
+        label: 'Donations Per Day',
+        data: donationCounts,
+        borderColor: '#7b1e44',
+        backgroundColor: 'rgba(123, 30, 68, 0.2)',
+        pointBackgroundColor: '#7b1e44',
+        pointBorderColor: '#fff',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: {
+            color: '#5a0f2f',
+            font: {
+              size: 14
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: '#5e5e5e', font: { size: 12 } },
+          grid: { color: 'rgba(123, 30, 68, 0.1)' }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#5e5e5e', font: { size: 12 } },
+          grid: { color: 'rgba(123, 30, 68, 0.1)' }
+        }
+      }
+    }
+  });
+
+  // Pie chart for food categories
+  const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+  new Chart(categoryCtx, {
+    type: 'pie',
+    data: {
+      labels: ['Human', 'Animal'],
+      datasets: [{
+        label: 'Food Category Distribution',
+        data: {{ category_distribution|tojson }},
+        backgroundColor: [
+          'rgba(244, 143, 177, 0.8)',
+          'rgba(129, 212, 250, 0.8)'
+        ],
+        borderColor: [
+          '#ad1457',
+          '#0288d1'
+        ],
+        borderWidth: 2,
+        hoverOffset: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#5a0f2f',
+            font: { size: 14 }
+          }
+        }
+      }
+    }
+  });
+</script>
+
+
+</body>
+</html>

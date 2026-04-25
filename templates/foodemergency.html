@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Emergency Alert</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+:root {
+  --pink-dark: #880e4f;
+  --pink-light: #f8bbd0;
+  --pink-accent: #ec407a;
+  --background: #fce4ec;
+  --highlight: #fd699a;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 620px;
+  background: var(--white);
+  margin: 50px auto;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px var(--shadow-light);
+  animation: fadeInUp 0.6s ease-out;
+  border-top: 5px solid var(--pink-accent);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--pink-dark);
+  font-size: 1.9rem;
+  font-weight: bold;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Label Styling */
+label {
+  font-weight: 600;
+  color: var(--pink-dark);
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+
+/* Input, Select, Textarea Styling */
+input, select, textarea {
+  padding: 12px 14px;
+  border: 1.5px solid var(--pink-light);
+  border-radius: 8px;
+  background: #fff7fa;
+  font-size: 15px;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--pink-accent);
+  box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.2);
+  outline: none;
+  transform: scale(1.01);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Button Styling */
+button {
+  margin-top: 15px;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--pink-accent), var(--highlight));
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(236, 64, 122, 0.3);
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--highlight), var(--pink-accent));
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(236, 64, 122, 0.4);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Placeholder Text */
+::placeholder {
+  color: #b66c87;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    margin: 20px;
+    padding: 25px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Create Emergency Alert</h2>
+    <form method="POST" action="{{ url_for('submit_emergency_alert') }}">
+
+      <label for="alert_type">Alert Type</label>
+      <select id="alert_type" name="alert_type" required>
+        <option value="">Select</option>
+        <option value="Human">Human</option>
+        <option value="Animal">Animal</option>
+      </select>
+
+      <label for="urgency">Urgency</label>
+      <select id="urgency" name="urgency" required>
+        <option value="">Select</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+
+      <label for="food_needed">Food Needed</label>
+      <input type="text" id="food_needed" name="food_needed" placeholder="e.g., Rice, Milk" required>
+
+      <label for="quantity">Quantity</label>
+      <input type="text" id="quantity" name="quantity" placeholder="e.g., 10kg, 20 packets">
+
+      <label for="location">Location</label>
+      <textarea id="location" name="location" placeholder="Enter delivery location" required></textarea>
+
+      <label for="contact_info">Contact Info</label>
+      <input type="text" id="contact_info" name="contact_info" placeholder="Phone number or email" required>
+
+      <label for="needed_by">Needed By</label>
+      <input type="datetime-local" id="needed_by" name="needed_by">
+
+      <label for="description">Additional Description</label>
+      <textarea id="description" name="description" placeholder="Any special instructions or info"></textarea>
+
+      <button type="submit">Submit Alert</button>
+    </form>
+  </div>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <script>
+      {% for category, message in messages %}
+        alert("{{ message }}");
+      {% endfor %}
+    </script>
+  {% endif %}
+{% endwith %}
+
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Nutrition & Food Insights App</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --white: #ffffff;
+    --text-dark: #2c3e50;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --border-radius: 10px;
+    --transition: all 0.3s ease;
+  }
+
+  /* --- THEMES BASED ON DONOR TYPE --- */
+  .human-theme {
+    --main-dark: #4e342e;
+    --main-light: #d7ccc8;
+    --accent: #a1887f;
+    --highlight: #ffcc80;
+    --background: #efebe9;
+  }
+
+  .animal-theme {
+    --main-dark: #983105;
+    --main-light: #ffe0b2;
+    --accent: #ff7043;
+    --highlight: #ffb74d;
+    --background: #fff3e0;
+  }
+
+  .admin-theme {
+    --main-dark: #880e4f;
+    --main-light: #f8bbd0;
+    --accent: #ec407a;
+    --highlight: #ff80ab;
+    --background: #fce4ec;
+  }
+
+  .volunteer-theme {
+    --main-dark: #1b5e20;
+    --main-light: #c8e6c9;
+    --accent: #81c784;
+    --highlight: #a5d6a7;
+    --background: #e8f5e9;
+  }
+
+  .bachelor-theme {
+    --main-dark: #0d47a1;
+    --main-light: #bbdefb;
+    --accent: #42a5f5;
+    --highlight: #90caf9;
+    --background: #e3f2fd;
+  }
+
+  /* --- LAYOUT --- */
+  body {
+    max-width: 960px;
+    margin: auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 2rem;
+    background-color: var(--background);
+    color: var(--text-dark);
+    transition: var(--transition);
+  }
+
+  h2, h3 {
+    color: var(--main-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  /* --- BUTTONS --- */
+  button {
+    margin: 0.3rem;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--accent);
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 2px 4px var(--shadow-light);
+  }
+
+  button:hover, button.active {
+    background-color: var(--main-dark);
+    box-shadow: 0 4px 10px var(--shadow-medium);
+  }
+
+  /* --- FORMS & PANELS --- */
+  form {
+    margin-top: 1.5rem;
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px var(--shadow-light);
+    border: 1px solid var(--main-light);
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 0.7rem;
+    margin: 0.5rem 0 1rem;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    border: 1px solid #ccc;
+    box-shadow: inset 0 1px 3px var(--shadow-light);
+    transition: var(--transition);
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 6px var(--highlight);
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .result-section {
+    margin-top: 1.5rem;
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 3px 10px var(--shadow-light);
+    border: 1px solid #eee;
+  }
+
+  /* --- TABLE --- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+
+  th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+  }
+
+  th {
+    background-color: var(--main-light);
+    color: var(--main-dark);
+  }
+
+  td {
+    background-color: #fdfdfd;
+  }
+
+  /* --- IMAGE STYLING --- */
+  img {
+    max-width: 80px;
+    max-height: 80px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px var(--shadow-medium);
+    object-fit: cover;
+  }
+
+  ul {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  ul li {
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  /* --- ERROR --- */
+  .error {
+    color: #c0392b;
+    background-color: #fcebea;
+    border: 1px solid #e74c3c;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: var(--border-radius);
+  }
+.label-strong {
+  color: var(--main-dark);
+  font-weight: bold;
+  font-size: 25px;
+}
+
+</style>
+
+</head>
+<body class="{{ donation_target }}-theme">
+
+    <div>
+        <strong class="label-strong">Select Feature :</strong>
+        <button id="btnNormal" onclick="showSection('normal')" class="active">Normal Nutrition Check</button>
+        <button id="btnMealPlan" onclick="showSection('meal_planner')">Meal Planner</button>
+        <button id="btnGrocery" onclick="showSection('grocery_search')">Grocery Product Search</button>
+    </div>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <!-- Normal Nutrition Check Form -->
+    <form method="POST" id="normalForm" class="{{ '' if mode == 'normal' else 'hidden' }}">
+        <input type="hidden" name="mode" value="normal" />
+        <label for="ingredients">Enter Ingredients (e.g., eggs, spinach):</label><br/>
+       <textarea id="ingredients" name="ingredients" rows="3" required placeholder="E.g., eggs, spinach">{{ request.form.ingredients or '' }}</textarea>
+        <button type="submit">Analyze</button> 
+        <button type="button" onclick="clearInput()">Clear</button>
+
+    </form>
+
+    <!-- Normal Nutrition Results -->
+    {% if normal_result %}
+    <div class="result-section" id="normalResult" style="display: {{ 'block' if mode == 'normal' else 'none' }};">
+        <h2>Nutrition Parse Results:</h2>
+        {% for item in normal_result %}
+            <h3>{{ item['name'] }}</h3>
+            {% if item.get('nutrition') %}
+            <table>
+                <thead>
+                    <tr><th>Nutrient</th><th>Amount</th><th>Unit</th></tr>
+                </thead>
+                <tbody>
+                    {% for n in item['nutrition']['nutrients'] %}
+                        <tr>
+                            <td>{{ n.name }}</td>
+                            <td>{{ n.amount }}</td>
+                            <td>{{ n.unit }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <canvas id="normalChart{{ loop.index }}"></canvas>
+         <script>
+    const labelsNormal{{ loop.index }} = {{ item['nutrition']['nutrients']|map(attribute='name')|list|tojson }};
+    const dataNormal{{ loop.index }} = {{ item['nutrition']['nutrients']|map(attribute='amount')|list|tojson }};
+    const ctxNormal{{ loop.index }} = document.getElementById('normalChart{{ loop.index }}').getContext('2d');
+    const darkColor = getComputedStyle(document.body).getPropertyValue('--main-dark').trim();
+
+    new Chart(ctxNormal{{ loop.index }}, {
+        type: 'bar',
+        data: {
+            labels: labelsNormal{{ loop.index }},
+            datasets: [{
+                label: 'Amount',
+                data: dataNormal{{ loop.index }},
+                backgroundColor: darkColor
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: {
+                duration: 1200,
+                easing: 'easeOutQuart'
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <div id="normalResult" style="display:none;"></div>
+    {% endif %}
+
+    <!-- Meal Planner Form -->
+<form method="POST" id="mealPlannerForm" class="{{ '' if mode == 'meal_planner' else 'hidden' }}">
+    <input type="hidden" name="mode" value="meal_planner" />
+    
+    <label for="calories">Daily Calorie Target:</label><br/>
+    <input id="calories" type="number" name="calories" min="1200" max="4000" value="{{ request.form.calories or 2000 }}" required><br/>
+
+    <label for="diet">Diet (optional):</label><br/>
+    <select id="diet" name="diet">
+        <option value="" {% if not request.form.diet %}selected{% endif %}>Any</option>
+        <option value="vegetarian" {% if request.form.diet == 'vegetarian' %}selected{% endif %}>Vegetarian</option>
+        <option value="vegan" {% if request.form.diet == 'vegan' %}selected{% endif %}>Vegan</option>
+        <option value="paleo" {% if request.form.diet == 'paleo' %}selected{% endif %}>Paleo</option>
+        <option value="ketogenic" {% if request.form.diet == 'ketogenic' %}selected{% endif %}>Ketogenic</option>
+        <option value="gluten free" {% if request.form.diet == 'gluten free' %}selected{% endif %}>Gluten Free</option>
+    </select><br/>
+
+    <button type="submit">Generate Meal Plan</button>
+    <button type="button" onclick="clearMealPlanner()">Clear</button>
+</form>
+
+
+    <!-- Meal Planner Results -->
+    {% if mode == 'meal_planner' and meal_plan %}
+    <div class="result-section" id="mealPlannerResult" style="display: block;">
+        <h2>Meal Plan for Today</h2>
+        {% if meal_plan %}
+            <ul>
+            {% for meal in meal_plan %}
+                <li>
+                    <strong>{{ meal.title }}</strong> - Ready in {{ meal.readyInMinutes }} mins | Servings: {{ meal.servings }}<br />
+                    <a href="{{ meal.sourceUrl }}" target="_blank" rel="noopener noreferrer">View Recipe</a>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No meal plan available.</p>
+        {% endif %}
+    </div>
+    {% else %}
+    <div id="mealPlannerResult" style="display:none;"></div>
+    {% endif %}
+
+    <!-- Grocery Product Search Form -->
+ <form method="POST" id="grocerySearchForm" class="{{ '' if mode == 'grocery_search' else 'hidden' }}">
+    <input type="hidden" name="mode" value="grocery_search" />
+
+    <label for="product_query">Search Grocery Products:</label><br/>
+    <input id="product_query" type="text" name="product_query" required placeholder="e.g., milk, cereal" value="{{ request.form.product_query }}"><br/>
+
+    <button type="submit">Search</button>
+    <button type="button" onclick="clearGrocerySearch()">Clear</button>
+</form>
+
+   <!-- Grocery Product Search Results -->
+    {% if mode == 'grocery_search' and grocery_search_results %}
+    <div class="result-section" id="grocerySearchResult" style="display: block;">
+        <h2>Grocery Products Found</h2>
+        <ul style="padding:0;">
+{% for product in grocery_search_results %}
+    <li style="margin-bottom: 1.5rem; list-style: none;">
+        <div style="display: flex; flex-direction: row; align-items: flex-start; gap: 15px;">
+            {% if product.image %}
+                <img src="{{ product.image }}" alt="Product Image" onerror="this.style.display='none';">
+
+            {% else %}
+                <div style="width:80px; height:80px; background:#eee; display:flex; align-items:center; justify-content:center; font-size:12px; color:#aaa; border-radius:6px;">
+                    No Image
+                </div>
+            {% endif %}
+
+            <div style="flex: 1;">
+                <strong style="font-size: 1.1rem;">{{ product.title }}</strong><br/>
+                {% if product.brand %}
+    <span style="color:#555;"><strong>Brand:</strong> {{ product.brand }}</span>
+{% endif %}
+
+
+                {% if product.nutrition and product.nutrition.nutrients %}
+    <div style="margin-top: 5px; font-size: 0.9rem;">
+        {% set displayed = [] %}
+        {% for n in product.nutrition.nutrients %}
+            {% if n.amount > 0 and n.name not in displayed %}
+                {% set _ = displayed.append(n.name) %}
+                <span><strong>{{ n.name }}:</strong> {{ n.amount }} {{ n.unit }}</span>
+                {% if not loop.last %}| {% endif %}
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endif %}
+
+
+                {% if product.nutrition and product.nutrition.nutrients %}
+                    <div style="margin-top: 5px; font-size: 0.85rem; color:#27ae60;">
+                        <em>Good source of nutrition!</em>
+                    </div>
+                {% else %}
+                    <div style="margin-top: 5px; font-size: 0.85rem; color:#e67e22;">
+                        <em>Nutrition information incomplete</em>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </li>
+{% endfor %}
+</ul>
+
+    </div>
+    {% else %}
+    <div id="grocerySearchResult" style="display:none;"></div>
+    {% endif %}
+
+<script>
+function showSection(section) {
+    const forms = ['normalForm', 'mealPlannerForm', 'grocerySearchForm'];
+    const results = ['normalResult', 'mealPlannerResult', 'grocerySearchResult'];
+
+    // Remove 'active' from all buttons
+    ['btnNormal', 'btnMealPlan', 'btnGrocery'].forEach(id => { 
+        const b = document.getElementById(id); 
+        if(b) b.classList.remove('active'); 
+    });
+
+    // Hide forms and results
+    forms.forEach(id => document.getElementById(id).classList.add('hidden'));
+    results.forEach(id => {
+        let el = document.getElementById(id);
+        if(el) el.style.display = 'none';
+    });
+
+    // Show selected form & results + activate button
+    if (section === 'normal') {
+        document.getElementById('normalForm').classList.remove('hidden');
+        if(document.getElementById('normalResult')) document.getElementById('normalResult').style.display = 'block';
+        document.getElementById('btnNormal').classList.add('active');
+    } else if (section === 'meal_planner') {
+        document.getElementById('mealPlannerForm').classList.remove('hidden');
+        if(document.getElementById('mealPlannerResult')) document.getElementById('mealPlannerResult').style.display = 'block';
+        document.getElementById('btnMealPlan').classList.add('active');
+    } else if (section === 'grocery_search') {
+        document.getElementById('grocerySearchForm').classList.remove('hidden');
+        if(document.getElementById('grocerySearchResult')) document.getElementById('grocerySearchResult').style.display = 'block';
+        document.getElementById('btnGrocery').classList.add('active');
+    }
+}
+
+// Initial page load
+window.onload = function() {
+    const mode = "{{ mode or 'normal' }}";
+    showSection(mode);
+};
+</script>
+<script>
+function clearInput() {
+    document.getElementById('ingredients').value = '';
+    const result = document.getElementById('normalResult');
+    if (result) result.style.display = 'none';
+}
+</script>
+<script>
+function clearMealPlanner() {
+    document.getElementById('calories').value = 2000;
+    document.getElementById('diet').value = '';
+    const result = document.getElementById('mealPlannerResult');
+    if (result) result.style.display = 'none';
+}
+</script>
+<script>
+function clearGrocerySearch() {
+    document.getElementById('product_query').value = '';
+    const result = document.getElementById('grocerySearchResult');
+    if (result) result.style.display = 'none';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - RescueRation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-4oVpy+EUzKm6M1p+Zy+vMa2gHKQYoULxJDR7qTxBNkDbdC9NlDF2cfXYAD3OQzYz1cC7s04h3eRUmUaeXG9qqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fffaf2;
+  color: #4e342e;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: -12px;
+}
+
+.contact-info, .contact-form {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.3s ease-in-out;
+  box-sizing: border-box;
+}
+
+.contact-info:hover, .contact-form:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.contact-info h2, .contact-form h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #6c4a3c;
+  font-weight: 600;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.info-icon {
+  background-color: #6c4a3c;
+  color: white;
+  border-radius: 50%;
+  padding: 10px;
+  font-size: 16px;
+  margin-right: 20px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-text {
+  font-size: 18px;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.info-text a {
+  color: #4e342e;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.info-text a:hover {
+  color: #FFB300;
+}
+
+.social-icons {
+  margin-top: 30px;
+  display: block; /* Make the social icons container block-level */
+  margin-top: 15px; /* Reduced margin for spacing consistency */
+}
+
+.social-icons a {
+  text-decoration: none;
+  margin-right: 12px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: white;
+  background: #6c4a3c;
+  border-radius: 50%;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  transition: background-color 0.3s;
+}
+
+/* Make sure "Follow Us" text is not too close to the icons */
+.social-icons strong {
+  display: block; /* Forces the text to be on a separate line */
+  margin-bottom: 15px; /* Adds some space between the title and the icons */
+}
+
+
+.social-icons a:hover {
+  background-color: #FFB300;
+}
+
+.contact-form input, .contact-form select, .contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 25px;
+  border: 1px solid #b89b87;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f1e3;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+  border-color: #a67c52;
+  outline: none;
+}
+
+.contact-form button {
+  background-color: #4e342e;
+  color: white;
+  border: none;
+  padding: 18px 30px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #FFB300;
+}
+
+.contact-form button:focus {
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  
+  .contact-info, .contact-form {
+    padding: 20px;
+  }
+
+  .contact-info h2, .contact-form h2 {
+    font-size: 24px;
+  }
+
+  .info-item {
+    margin-bottom: 18px;
+  }
+
+  .social-icons a {
+    margin-right: 12px;
+    margin-bottom: 12px;
+  }
+}
+
+:root {
+      --light-bg: #fffdf7;
+      --light-text: #2c2c2c;
+      --dark-bg: #1e1e1e;
+      --dark-text: #f5f5f5;
+      --primary: #8d6e63;  /* soft brown */
+      --secondary: #2a9d8f; /* teal */
+      --header-bg: #4e342e; /* dark brown */
+      --button-radius: 35px;
+      --transition-speed: 0.3s;
+      --card-shadow: rgba(0, 0, 0, 0.15);
+      --highlight-color: #FFB300; /* Gold */
+      --border-radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--light-text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1rem;
+      background: var(--header-bg);
+      border-radius: 0 0 var(--border-radius) var(--border-radius);
+      box-shadow: 0 8px 20px var(--card-shadow);
+      transition: background 0.3s ease;
+    }
+
+    body.dark-mode header {
+      background: #3e2723; /* darker brown for dark mode */
+    }
+
+    .logo {
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: var(--highlight-color);
+      letter-spacing: 2px;
+      /* text-transform: uppercase; */
+      transition: font-size 0.3s ease, color 0.3s ease;
+    }
+
+    .logo:hover {
+      color: #FFB300;
+      transform: scale(1.1);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    nav {
+      display: flex;
+      gap: 3rem;
+      font-size: 1.2rem;
+    }
+
+    nav a {
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--button-radius);
+      text-decoration: none;
+      font-weight: 600;
+      color: #f5f5f5;
+      transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+      position: relative;
+      letter-spacing: 1px;
+    }
+
+    nav a:hover {
+      background-color: var(--primary);
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0%;
+      height: 2px;
+      background: var(--highlight-color);
+      transition: width var(--transition-speed);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .auth-buttons a {
+      padding: 0.8rem 1.6rem;
+      border-radius: var(--button-radius);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background-color: var(--primary);
+      color: #fff;
+      transition: background-color var(--transition-speed), transform var(--transition-speed);
+    }
+
+    .auth-buttons a:hover {
+      background-color: #FFB300;
+      transform: scale(1.05);
+    }
+    nav a.active {
+  background-color: var(--primary);
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+nav a.active::after {
+  width: 100%;
+}
+
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+    <header>
+        <div class="logo">RescueRation</div>
+        <nav>
+          <a href="/">Home</a>
+          <a href="/about">About Us</a>
+          <a href="/success-stories">Success Stories</a>
+          <a href="/blog">Blog</a>
+          <a href="/contact-us" class="active">Contact</a>
+        </nav>
+        <div class="auth-buttons">
+          <a href="/login" class="login-btn">Login</a>
+          <a href="/signup" class="signup-btn">Sign Up</a>
+        </div>
+      </header>
+  <div class="container">
+    <div class="contact-info">
+      <h2>Get In Touch</h2>
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="info-text">
+          <strong>Our Location</strong><br>
+          123 Food Street, Hunger City<br>
+          FC 54321, United States
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-phone"></i></div>
+        <div class="info-text">
+          <strong>Call Us</strong><br>
+          +1 (555) 123-4567<br>
+          Monday to Friday, 9am - 5pm
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+        <div class="info-text">
+          <strong>Email Us</strong><br>
+          <a href="mailto:contact@RescueRation.com">contact@RescueRation.com</a><br>
+          <a href="mailto:support@RescueRation.com">support@RescueRation.com</a>
+        </div>
+      </div>
+      <div class="social-icons">
+        <strong>Follow Us</strong>
+        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      
+    </div>
+
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form action="/contact-us" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <select name="subject" required>
+          <option value="">Select a subject</option>
+          <option value="general">General Inquiry</option>
+          <option value="donation">Food Donation</option>
+          <option value="volunteer">Volunteer Opportunities</option>
+          <option value="partnership">Partnership Proposal</option>
+          <option value="support">Technical Support</option>
+        </select>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+  </div>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

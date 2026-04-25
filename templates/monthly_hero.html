@@ -1,0 +1,435 @@
+<!-- monthly_hero.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <meta charset="UTF-8">
+    <title>Monthly Hero</title>
+    <style>
+        /* Shared Variables */
+:root {
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+}
+
+/* Themes */
+.human-theme {
+  --main-dark: #4e342e;
+  --main-light: #d7ccc8;
+  --accent: #a1887f;
+  --highlight: #ffcc80;
+  --background: #efebe9;
+}
+
+.animal-theme {
+  --main-dark: #983105;
+  --main-light: #ffe0b2;
+  --accent: #ffb74d;
+  --highlight: #ffe0b2;
+  --background: #fff3e0;
+}
+
+.bachelor-theme {
+  --main-dark: #0d47a1;
+  --main-light: #bbdefb;
+  --accent: #64b5f6;
+  --highlight: #bbdefb;
+  --background: #e3f2fd;
+}
+
+.volunteer-theme {
+  --main-dark: #1b5e20;
+  --main-light: #c8e6c9;
+  --accent: #81c784;
+  --highlight: #c8e6c9;
+  --background: #e8f5e9;
+}
+
+.admin-theme {
+  --main-dark: #880e4f;
+  --main-light: #f8bbd0;
+  --accent: #fd71a2;
+  --highlight: #f8bbd0;
+  --background: #fce4ec;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--background);
+    color: var(--main-dark);
+    margin: 0;
+    padding: 0;
+}
+
+.calendar-container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-light);
+    margin-top:1rem;
+    margin-bottom:8rem;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.calendar .day, .calendar .date {
+    padding: 10px;
+    background-color: var(--main-light);
+    border-radius: 8px;
+    font-weight: bold;
+    color: var(--main-dark);
+}
+
+.calendar .date {
+    background-color: var(--highlight);
+    font-weight: normal;
+}
+
+.today {
+    background-color: var(--accent) !important;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.hero-button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    background-color: var(--main-dark);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: var(--accent);
+}
+
+.modal-content h2 {
+    color: var(--main-dark);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0; top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 80%; 
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 4px 12px var(--shadow-light);
+}
+/* 
+.modal-content h2 {
+    color: var(--main-dark);
+} */
+
+.close {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--accent);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.calendar-header h2 {
+  font-size: 2rem;
+  color: var(--text-color);
+  margin: 0;
+}
+
+/* Theme-aware button styling */
+.calendar-header button {
+  padding: 0.4rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--button-bg);
+  color: var(--text-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.calendar-header button:hover {
+  background-color: var(--button-hover-bg);
+}
+@media (max-width: 600px) {
+    .modal-content {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .hero-button {
+        width: 80%;
+        font-size: 14px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.4rem;
+    }
+}
+
+
+.calendar-top-design {
+    position: relative;
+    height: 40px;
+    background-color: var(--main-dark);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.2);
+    margin-top:-1.25rem;
+    width: 100%;
+    margin-left:-1.25rem;
+}
+
+.ring {
+    width: 16px;
+    height: 16px;
+    background-color: var(--white);
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.left-ring { margin-left: 0; }
+.center-ring { margin: 0 auto; }
+.right-ring { margin-right: 0; }
+/* .calendar-top-design {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+} */
+
+.hero-highlight-card {
+    background-color: var(--bg-light);
+    border-left: 6px solid var(--accent);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+    font-family: 'Segoe UI', sans-serif;
+    animation: fadeIn 1s ease;
+}
+
+.hero-highlight-card h2 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    /* color: var(--main-dark); */
+}
+
+.hero-stats {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 15px;
+}
+
+.hero-stats li {
+    margin-bottom: 5px;
+}
+
+.impact-message {
+    font-style: italic;
+    color: var(--main-dark);
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+.thank-you {
+    font-size: 1.05em;
+    color: var(--main-dark);
+    font-weight: 500;
+}
+
+/* Optional fade-in */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+    </style>
+</head>
+<body class="{{ donation_target }}-theme">
+
+    <div class="calendar-container">
+        <div class="calendar-top-design">
+            <div class="ring left-ring"></div>
+            <div class="ring center-ring"></div>
+            <div class="ring right-ring"></div>
+        </div>
+        
+        <div class="calendar-header">
+        <div style="display:flex; justify-content:center; align-items:center; gap:1rem; margin-bottom: 1rem;">
+            <button id="prevMonth">&lt; Prev</button>
+            <h1 id="monthYear">{{ month_name }} {{ year }}</h1>
+            <button id="nextMonth">Next &gt;</button>
+        </div></div>
+
+        <div class="calendar">
+            {% set weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] %}
+            {% for day in weekdays %}
+                <div class="day">{{ day }}</div>
+            {% endfor %}
+            {% set first_day = datetime(year, month, 1).weekday() %}
+{% set padding = (first_day + 1) % 7 %}
+{% for i in range(padding) %}
+    <div class="date"></div>
+{% endfor %}
+{% for i in range(1, calendar.monthrange(year, month)[1] + 1) %}
+    {% set today_class = 'today' if year == now.year and month == now.month and i == now.day else '' %}
+    <div class="date {{ today_class }}">{{ i }}</div>
+{% endfor %}
+</div>
+<button class="hero-button" onclick="document.getElementById('heroModal').style.display='block'">Click to see Monthly Hero</button>
+</div>
+        </div>
+    
+
+<div id="heroModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('heroModal').style.display='none'">&times;</span>
+        {% if hero %}
+        <div class="hero-highlight-card">
+            <h2>
+                <i class="fas fa-crown" style="color: var(--main-dark); margin-right: 10px;"></i>
+                <span style="color: var(--main-dark);">Monthly Hero: {{ hero.name }}</span>
+            </h2>
+        
+            <p class="impact-message">
+                <i class="fas fa-quote-left" style="margin-right: 8px;"></i>
+                <em>Not all heroes wear capes — some just care deeply.</em>
+            </p>
+        
+            <ul class="hero-stats">
+                <li><i class="fas fa-hand-holding-heart" style="color: var(--main-dark); margin-right: 6px;"></i><strong>Donations this month:</strong> {{ hero.donations }}</li>
+                <li><i class="fas fa-chart-line" style="color: var(--main-dark); margin-right: 6px;margin-left:-3.6rem;"></i><strong>Impact Score:</strong> {{ hero.impact_score }}</li>
+                <li><i class="fas fa-calendar-check" style="color: var(--main-dark); margin-right: 6px;"></i><strong>Member Since:</strong> {{ hero.member_since }}</li>
+            </ul>
+        
+            <p class="thank-you">
+                <i class="fas fa-hands-helping" style="margin-right: 8px;"></i>
+                Thank you, {{ hero.name }}, for making a real difference in <strong>{{ month_name }}</strong>! Your compassion inspires us all.
+            </p>
+        </div>
+        
+        {% else %}
+            <h2>No Monthly Hero Yet</h2>
+            <p>No donations recorded this month so far.</p>
+        {% endif %}
+        </div>
+    </div>
+
+
+</div>
+
+<script>
+    // JavaScript to handle Prev/Next buttons and fetch hero data dynamically
+
+    // Current displayed year and month (1-based month)
+    let currentYear = {{ year }};
+    let currentMonth = {{ month }};  // Fix here: use the month passed to the template, not now.month
+
+
+    const monthYearLabel = document.getElementById('monthYear');
+    const heroDisplay = document.getElementById('heroDisplay');
+
+    // Month names array to update month name in header
+    const monthNames = ["January", "February", "March", "April", "May", "June",
+                        "July", "August", "September", "October", "November", "December"];
+
+const donationTarget = "{{ donation_target }}";  // Get from template
+
+document.getElementById('prevMonth').addEventListener('click', () => {
+    currentMonth--;
+    if (currentMonth < 1) {
+        currentMonth = 12;
+        currentYear--;
+    }
+    window.location.href = `/monthly_hero?year=${currentYear}&month=${currentMonth}&donation_target=${donationTarget}`;
+});
+
+document.getElementById('nextMonth').addEventListener('click', () => {
+    currentMonth++;
+    if (currentMonth > 12) {
+        currentMonth = 1;
+        currentYear++;
+    }
+    window.location.href = `/monthly_hero?year=${currentYear}&month=${currentMonth}&donation_target=${donationTarget}`;
+});
+
+
+
+    function updateCalendarAndHero() {
+        // Update month-year header
+        monthYearLabel.textContent = `${monthNames[currentMonth - 1]} ${currentYear}`;
+
+        // Fetch hero info from backend API endpoint
+        fetch(`/monthly_hero_api?year=${currentYear}&month=${currentMonth}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.hero) {
+                    heroDisplay.innerHTML = `
+                        <h2>⭐ Monthly Hero: <span id="heroName">${data.hero.hero_name}</span> ⭐</h2>
+                        <p><strong>Donations this month:</strong> <span id="heroDonations">${data.hero.donations}</span></p>
+                        <p><strong>Impact Score:</strong> <span id="heroImpactScore">${data.hero.impact_score}</span></p>
+                        <p><strong>Description:</strong> ${data.hero.description || 'No description available.'}</p>
+                        <p>Thank you for making a difference in ${monthNames[currentMonth - 1]}!</p>
+                    `;
+                } else {
+                    heroDisplay.innerHTML = `
+                        <h2>No Monthly Hero Yet</h2>
+                        <p>No donations recorded this month so far.</p>
+                    `;
+                }
+            })
+            .catch(err => {
+                console.error('Error fetching monthly hero:', err);
+                heroDisplay.innerHTML = `<p style="color: red;">Error loading hero data.</p>`;
+            });
+    }
+</script>
+<script>
+    // Close modal on outside click
+    window.onclick = function(event) {
+        let modal = document.getElementById('heroModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+</body>
+
+</html>

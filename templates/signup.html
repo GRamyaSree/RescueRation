@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up | RescueRation</title>
+  <style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fdf7f2;
+  margin: 0;
+  padding: 0;
+  color: #4b2e24;
+}
+
+.login-container {
+  max-width: 480px;
+  margin: 60px auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  padding: 40px 32px;
+  box-sizing: border-box;
+}
+
+h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 6px;
+  color: #6c4a3c;
+}
+
+p.subheading {
+  text-align: center;
+  font-size: 15px;
+  color: #7a5c4a;
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  margin-top: 24px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+input[type="email"],
+input[type="text"],
+select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #c8b8a8;
+  border-radius: 10px;
+  background-color: #fffaf5;
+  font-size: 15px;
+  color: #4b2e24;
+  transition: box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+input[type="email"]:focus,
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: #a97450;
+  box-shadow: 0 0 0 3px rgba(169, 116, 80, 0.2);
+}
+
+.role-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: nowrap;
+}
+
+.role-btn {
+  flex: 1;
+  padding: 16px 12px;
+  border: 2px solid #dcd0c0;
+  border-radius: 12px;
+  background-color: #fdf7f2;
+  color: #4b2e24;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  box-sizing: border-box;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.role-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.role-btn.active {
+  font-weight: 700;
+  transform: translateY(-1px);
+}
+
+/* Active Styles */
+.role-btn.active.donor-btn {
+  background-color: #fff3e0;
+  border-color: #ff9800;
+  box-shadow: 0 0 12px rgba(255, 152, 0, 0.3);
+}
+
+.role-btn.active.bachelor-btn {
+  background-color: #e0f7fa;
+  border-color: #03a9f4;
+  box-shadow: 0 0 12px rgba(3, 169, 244, 0.3);
+}
+
+.role-btn.active.volunteer-btn {
+  background-color: #e8f5e9;
+  border-color: #4caf50;
+  box-shadow: 0 0 12px rgba(76, 175, 80, 0.3);
+}
+
+.role-btn.active.admin-btn {
+  background-color: #fce4ec;
+  border-color: #e91e63;
+  box-shadow: 0 0 12px rgba(233, 30, 99, 0.3);
+}
+
+.dropdown-group {
+  margin-top: 20px;
+}
+
+.description-box {
+  margin-top: 20px;
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 15px;
+  display: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  opacity: 0;
+  transform: translateY(10px);
+  border-left: 5px solid #ddd;
+}
+
+.description-box.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.desc-donor {
+  background-color: #fff4e6;
+  color: #5a3e28;
+  border-left-color: #ff9800;
+}
+
+.desc-bachelor {
+  background-color: #f0fbff;
+  color: #00475d;
+  border-left-color: #03a9f4;
+}
+
+.desc-volunteer {
+  background-color: #f1fff0;
+  color: #2b5d2b;
+  border-left-color: #4caf50;
+}
+
+.desc-admin {
+  background-color: #ffeaf5;
+  color: #90286c;
+  border-left-color: #e91e63;
+}
+
+ul {
+  padding-left: 20px;
+  margin: 10px 0 0;
+}
+
+ul li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.description-box strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.submit-btn {
+  margin-top: 30px;
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  background-color: #4b2e24;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #3b241b;
+  box-shadow: 0 8px 20px rgba(75, 46, 36, 0.25);
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #7a5c4a;
+}
+
+.login-link a {
+  color: #a97450;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.login-link a:hover {
+  color: #8c5a38;
+}
+
+/* Fade-in animation for the whole container */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-container {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Animate input and select appearance */
+input,
+select {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  transform: scale(1.02);
+}
+
+/* Hover and press effect for role buttons */
+.role-btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.role-btn:active {
+  transform: scale(0.96);
+}
+
+/* Add animation to description box appearance */
+.description-box.show {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Smooth transition for submit button */
+.submit-btn {
+  transition: transform 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:active {
+  transform: scale(0.96);
+}
+
+/* Add a soft glow on focus for input fields */
+input:focus,
+select:focus {
+  box-shadow: 0 0 6px rgba(169, 116, 80, 0.3);
+}
+
+/* Slight zoom-in on hover for submit button */
+.submit-btn:hover {
+  transform: scale(1.02);
+}
+
+.login-container {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Animate input and select appearance */
+input,
+select {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  transform: scale(1.02);
+}
+
+/* Hover and press effect for role buttons */
+.role-btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.role-btn:active {
+  transform: scale(0.96);
+}
+
+/* Add animation to description box appearance */
+.description-box.show {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Smooth transition for submit button */
+.submit-btn {
+  transition: transform 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:active {
+  transform: scale(0.96);
+}
+
+/* Add a soft glow on focus for input fields */
+input:focus,
+select:focus {
+  box-shadow: 0 0 6px rgba(169, 116, 80, 0.3);
+}
+
+/* Slight zoom-in on hover for submit button */
+.submit-btn:hover {
+  transform: scale(1.02);
+}
+
+/* Style for Flash Messages */
+/* Style for Flash Messages */
+.alert {
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.alert-success {
+  background-color: #e8f5e9;
+  border-left: 5px solid #388e3c;
+  color: #388e3c;
+}
+
+.alert-danger {
+  background-color: #fbe9e7;
+  border-left: 5px solid #d32f2f;
+  color: #d32f2f;
+}
+
+.alert-info {
+  background-color: #e3f2fd;
+  border-left: 5px solid #1976d2;
+  color: #1976d2;
+}
+
+.alert-warning {
+  background-color: #fffde7;
+  border-left: 5px solid #fbc02d;
+  color: #fbc02d;
+}
+
+/* Close button style */
+.alert .btn-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.alert .btn-close i {
+  font-size: 20px; /* Icon size */
+}
+
+.alert .btn-close:hover {
+  color: #999;
+}
+
+/* Animation for flashing */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alert-message p {
+  margin: 0;
+  padding-right: 30px; /* Space for close button */
+}
+
+
+input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #c8b8a8;
+  border-radius: 10px;
+  background-color: #fffaf5;
+  font-size: 15px;
+  color: #4b2e24;
+  transition: box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+input[type="password"]:focus {
+  outline: none;
+  border-color: #a97450;
+  box-shadow: 0 0 0 3px rgba(169, 116, 80, 0.2);
+}
+
+  </style>
+</head>
+<body>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+  {% endwith %}
+  <div class="login-container">
+    <h2>Create Your Account</h2>
+  <form method="POST" action="{{ url_for('signup') }}">
+  <label for="name">Full Name</label>
+  <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+  <label for="email">Email Address</label>
+  <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+  <label for="password">Create new Password</label>
+  <input type="password" id="password" name="password" placeholder="********" required />
+
+  <label>I want to join as</label>
+  <div class="role-buttons">
+      <div class="role-btn donor-btn" onclick="selectRole('donor', this)">Donor</div>
+      <div class="role-btn bachelor-btn" onclick="selectRole('bachelor', this)">Bachelor</div>
+      <div class="role-btn volunteer-btn" onclick="selectRole('volunteer', this)">Volunteer</div>
+      <!-- <div class="role-btn admin-btn" onclick="selectRole('admin', this)">Admin</div> -->
+  </div>
+
+  <!-- Hidden input field to store the selected role -->
+  <input type="hidden" id="role" name="role" required />
+
+  <div id="donorTypeContainer" class="dropdown-group" style="display: none;">
+      <label for="donorType">Are you donating for:</label>
+      <select id="donorType" name="donorType">
+          <option value="human">Human</option>
+          <option value="animal">Animal</option>
+      </select>
+  </div>
+
+  <div id="roleDescription" class="description-box"></div>
+
+  <button class="submit-btn" type="submit">Submit</button>
+</form>
+    <div class="login-link">
+      Already have an account?
+      <a href="/login">Login</a>
+    </div>
+  </div>
+
+  <script>
+    const roleDescriptions = {
+      donor: {
+        colorClass: 'desc-donor',
+        title: 'As a Donor, you can:',
+        points: [
+          "Donate surplus food for humans or animals.",
+          "Contribute from homes, restaurants, or events.",
+          "Ensure food reaches verified beneficiaries.",
+          "Receive impact updates and badges."
+        ]
+      },
+      bachelor: {
+        colorClass: 'desc-bachelor',
+        title: 'As a Bachelor, you can:',
+        points: [
+          "Get healthy subsidized meals nearby.",
+          "Support food distribution chain.",
+          "Track your usage and credits.",
+          "Perfect for students and working singles."
+        ]
+      },
+      volunteer: {
+        colorClass: 'desc-volunteer',
+        title: 'As a Volunteer, you can:',
+        points: [
+          "Pick up and deliver food to those in need.",
+          "Manage local distribution zones.",
+          "Work flexibly with recognition badges.",
+          "Be the heart of our delivery mission."
+        ]
+      },
+      admin: {
+        colorClass: 'desc-admin',
+        title: 'As an Admin, you can:',
+        points: [
+          "Oversee platform operations and logistics.",
+          "Approve users, donations, and complaints.",
+          "Generate impact reports and analytics.",
+          "Maintain safety and compliance."
+        ]
+      }
+    };
+
+    function selectRole(role, element) {
+      // Highlight selected button
+      document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+
+      // Set the hidden role input value
+      document.getElementById('role').value = role;
+
+      // Show donor type if donor
+      document.getElementById('donorTypeContainer').style.display = (role === 'donor') ? 'block' : 'none';
+
+      // Update description
+      const descBox = document.getElementById('roleDescription');
+      const { colorClass, points, title } = roleDescriptions[role];
+
+      descBox.className = `description-box ${colorClass} show`;
+      descBox.innerHTML = `<strong>${title}</strong><ul>${points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+    }
+
+  </script>
+</body>
+</html>

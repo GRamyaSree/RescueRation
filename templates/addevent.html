@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Event</title>
+  <style>
+:root {
+  --pink-dark: #880e4f;
+  --pink-light: #f8bbd0;
+  --pink-accent: #ec407a;
+  --background: #fce4ec;
+  --highlight: #fd699a;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background);
+  margin: 0;
+  padding: 40px 20px;
+  color: var(--pink-dark);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.form-container {
+  background: var(--white);
+  padding: 36px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px var(--shadow-deep);
+  max-width: 700px;
+  width: 100%;
+  transition: box-shadow 0.3s ease;
+}
+
+.form-container:hover {
+  box-shadow: 0 12px 30px var(--shadow-deep);
+}
+
+/* h2 {
+  text-align: center;
+  color: var(--pink-dark);
+  margin-bottom: 32px;
+  font-weight: 700;
+  font-size: 2.4rem;
+  text-shadow: 1px 1px 3px var(--pink-light);
+} */
+
+label {
+  display: block;
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--pink-dark);
+  letter-spacing: 0.02em;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1.8px solid var(--pink-light);
+  font-size: 1rem;
+  color: var(--pink-dark);
+  background-color: #fff;
+  box-shadow: inset 0 2px 5px var(--shadow-light);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--highlight);
+  box-shadow: 0 0 8px var(--highlight);
+  background-color: #fff8fb;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+button {
+  margin-top: 32px;
+  padding: 14px 0;
+  background: linear-gradient(135deg, var(--highlight), var(--pink-accent));
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: 700;
+  width: 100%;
+  box-shadow: 0 6px 15px var(--shadow-light);
+  transition: background 0.35s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+button:hover,
+button:focus {
+  background: linear-gradient(135deg, var(--pink-accent), var(--highlight));
+  box-shadow: 0 10px 25px var(--shadow-deep);
+  transform: scale(1.04);
+  outline: none;
+}
+
+button:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 12px var(--shadow-light);
+}
+
+.alert {
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px var(--shadow-light);
+  letter-spacing: 0.02em;
+}
+
+.alert-success {
+  background-color: #f1f8f3;
+  color: #2e7d32;
+  border: 2px solid #81c784;
+  box-shadow: 0 2px 12px rgba(129, 199, 132, 0.3);
+}
+
+.alert-danger {
+  background-color: #fce4ec;
+  color: #c62828;
+  border: 2px solid #ef9a9a;
+  box-shadow: 0 2px 12px rgba(239, 154, 154, 0.3);
+}
+
+#flash-messages {
+  animation: fade-in 0.5s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media screen and (max-width: 768px) {
+  body {
+    padding: 20px 15px;
+  }
+  
+  .form-container {
+    padding: 28px 24px;
+    border-radius: 14px;
+  }
+
+  /* h2 {
+    font-size: 2rem;
+  } */
+
+  label {
+    font-size: 1rem;
+    margin-top: 16px;
+  }
+
+  input, select, textarea {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+
+  button {
+    padding: 14px 0;
+    font-size: 1.1rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <!-- <h2>Create New Event</h2> -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div id="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+    <form id="eventForm" method="POST" action="/addevent">
+
+      <label for="title">Event Title</label>
+      <input type="text" id="title" name="title" required>
+
+      <label for="type">Event Type</label>
+      <select id="type" name="type" required onchange="toggleDuration()">
+        <option value="">--Select--</option>
+        <option value="Food Pickup">Food Pickup</option>
+        <option value="Food Distribution">Food Distribution</option>
+        <option value="Animal Feeding">Animal Feeding</option>
+        <option value="Campaigning">Campaigning</option>
+        <option value="Others">Others</option>
+      </select>
+      <div id="otherTypeSection" style="display:none;">
+        <label for="otherType">Please Specify Event Type</label>
+        <input type="text" id="otherType" name="otherType">
+      </div>
+      
+
+      <label for="description">Event Description</label>
+      <textarea id="description" name="description" required></textarea>
+
+      <label for="date">Event Date</label>
+      <input type="date" id="date" name="date" required>
+      
+
+      <label for="time">Event Time</label>
+      <input type="time" id="time" name="time" required>
+
+      <div id="durationSection" style="display:none;">
+        <label for="duration">Event Duration</label>
+        <select id="duration" name="duration">
+          <option value="">--Select--</option>
+          <option value="1 hour">1 hour</option>
+          <option value="2 hours">2 hours</option>
+          <option value="3 hours">3 hours</option>
+          <option value="Full Day">Full Day</option>
+          <option value="Other">Other</option>
+        </select>
+        <div id="customDurationSection" style="display:none; margin-top: 10px;">
+            <label for="customDuration">Please Specify Duration</label>
+            <input type="text" id="customDuration" name="customDuration">
+          </div>
+          
+      </div>
+
+      <label for="location">Event Location</label>
+      <input type="text" id="location" name="location" required>
+
+      <label for="volunteers">Volunteers Needed</label>
+      <input type="number" id="volunteers" name="volunteers" min="1" required>
+
+      <label for="eligibility">Volunteer Eligibility Criteria </label>
+      <input type="text" id="eligibility" name="eligibility" required>
+
+      <label for="contact">Event Contact Person (Name & Contact)</label>
+      <input type="text" id="contact" name="contact" required>
+
+      <label for="notes">Special Notes / Instructions</label>
+      <textarea id="notes" name="notes" required></textarea>
+
+      <button type="submit">Create Event</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleDuration() {
+      const eventType = document.getElementById("type").value;
+      const durationSection = document.getElementById("durationSection");
+      const otherTypeSection = document.getElementById("otherTypeSection");
+  
+      // Toggle duration section based on event type
+      if (eventType === "Food Pickup") {
+        durationSection.style.display = "none";
+      } else {
+        durationSection.style.display = "block";
+      }
+  
+      // Toggle 'Please Specify Event Type' if 'Others' is selected
+      if (eventType === "Others") {
+        otherTypeSection.style.display = "block";
+      } else {
+        otherTypeSection.style.display = "none";
+        document.getElementById("otherType").value = "";
+      }
+  
+      // Trigger duration check
+      toggleCustomDuration();
+    }
+  
+    function toggleCustomDuration() {
+      const duration = document.getElementById("duration").value;
+      const customDurationSection = document.getElementById("customDurationSection");
+  
+      if (duration === "Other") {
+        customDurationSection.style.display = "block";
+      } else {
+        customDurationSection.style.display = "none";
+        document.getElementById("customDuration").value = "";
+      }
+    }
+  
+    // Attach event listener to duration select
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("duration").addEventListener("change", toggleCustomDuration);
+    });
+  </script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const alerts = document.querySelectorAll('.alert');
+      alerts.forEach(alert => {
+        setTimeout(() => {
+          alert.style.transition = "opacity 0.5s ease";
+          alert.style.opacity = 0;
+          setTimeout(() => alert.remove(), 500);
+        }, 3000); // 3 seconds
+      });
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const dateInput = document.getElementById("date");
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+    });
+  
+    document.getElementById("eventForm").addEventListener("submit", function (e) {
+      const dateInput = document.getElementById("date").value;
+      const today = new Date().toISOString().split('T')[0];
+      if (dateInput < today) {
+        alert("Event date cannot be in the past!");
+        e.preventDefault();
+      }
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const dateInput = document.getElementById("date");
+      const timeInput = document.getElementById("time");
+  
+      function setMinDate() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, "0");
+        const dd = String(today.getDate()).padStart(2, "0");
+        const minDate = `${yyyy}-${mm}-${dd}`;
+        dateInput.min = minDate;
+      }
+  
+      function validateTime() {
+        const selectedDate = dateInput.value;
+        const selectedTime = timeInput.value;
+  
+        const today = new Date();
+        const selectedDateTime = new Date(`${selectedDate}T${selectedTime}`);
+  
+        if (selectedDate === today.toISOString().split("T")[0]) {
+          const now = new Date();
+          if (selectedDateTime < now) {
+            alert("Please select a time that is not in the past.");
+            timeInput.value = "";
+          }
+        }
+      }
+  
+      setMinDate();
+      dateInput.addEventListener("change", validateTime);
+      timeInput.addEventListener("change", validateTime);
+    });
+  </script>
+  
+</body>
+</html>

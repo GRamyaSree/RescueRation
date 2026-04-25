@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awareness & Tips - RescueRation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e3f2fd;
+      color: #0d47a1;
+      margin: 0;
+      padding: 0;
+    }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+header {
+  width: 100%;
+  background-color:#0d47a1;
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+}
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #bbdefb;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      flex: 1 1 30%;
+      min-width: 300px;
+      max-width: 35%;
+      min-height: 450px; /* 🔸 add this line */
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      text-align: center;
+      padding: 15px;
+      box-sizing: border-box;
+      margin-top:-20px;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+  width: 100%;         /* ✅ Fix the width to stay inside the card */
+  border-radius: 8px;
+  height: 370px;
+  object-fit: cover;
+  display: block;      /* ✅ Ensures no extra space below image */
+  margin: 0 auto;      /* ✅ Centers image horizontally if needed */
+}
+
+
+    .card h3 {
+      margin-top: 15px;
+      color: #0d47a1;
+    }
+
+    /* Modal Styles */
+    /* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  text-align: justify;
+}
+
+.modal-content {
+  background-color: #bbdefb;
+  margin: 1% auto;  /* Increase the percentage to move it up slightly */
+  padding: 30px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 800px;  /* Increased max-width for wider modals */
+  position: relative;
+  line-height: 1.6;  /* Increased line-height for better readability */
+  font-size: 1.1rem;  /* Slightly larger font for easier reading */
+}
+
+.close {
+  color: #0d47a1;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem; /* Increased font size for headings */
+  color: #0d47a1;
+}
+
+h3 {
+  margin-top: 25px;
+  font-size: 1.4rem;  /* Slightly larger headings for sections */
+  color: #0d47a1;
+}
+
+ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+ul li {
+  margin-bottom: 10px;
+  font-size: 1.1rem;  /* Slightly larger font for list items */
+}
+
+ul ul {
+  margin-left: 20px;
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 1.6rem; /* Adjust header size for smaller screens */
+  }
+
+  h3 {
+    font-size: 1.3rem; /* Adjust sub-heading size for smaller screens */
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <p>Smart Food Choices Start Here — Choose a Topic to Learn More</p>
+  </header>
+
+  <main>
+    <div class="card-container">
+      <!-- Card 1 -->
+      <div class="card" onclick="openModal('modal1')">
+        <img src="../static/images/foodmatter.png" alt="Reduce Food Waste">
+        <h3>Why Does Food Waste Matter?</h3>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" onclick="openModal('modal2')">
+        <img src="../static/images/smartfood.png" alt="Store Food Properly">
+        <h3>Smart Food Tips for Solo Living</h3>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" onclick="openModal('modal3')">
+        <img src="../static/images/foodhack.png" alt="Donate Food Safely">
+        <h3>Simple Meals & Storage Hacks</h3>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal1')">&times;</span>
+  
+      <h2><i class="fas fa-brain"></i> Why Reducing Food Waste Matters (Especially for Bachelors!)</h2>
+  
+      <p>Living alone has its perks — you’re the boss of your kitchen! <i class="fas fa-utensils"></i> No judgment if you eat cereal for dinner or cook pasta at midnight. But there’s also a flip side: you’re the only one responsible for what gets bought, cooked, and (unfortunately) wasted.</p>
+  
+      <p>You might think, “Oh, it’s just one slice of bread” or “Just a bit of rice left.”<br>
+      But guess what? Over time, that "little bit" becomes a whole lot of waste — waste that affects your wallet, the planet, and people around you.</p>
+  
+      <p>Let’s break down why food waste actually matters — and how small, smart steps can make a big impact.</p>
+  
+      <h3><i class="fas fa-globe-asia"></i> 1. Environmental Impact: You’re Wasting More Than Just Food</h3>
+  
+      <p>When food gets thrown away, it’s not just the leftovers going in the trash — it’s the energy, water, fuel, packaging, and labor that helped grow, transport, and store that food.</p>
+  
+      <p><i class="fas fa-chart-pie"></i> Did You Know?</p>
+      <ul>
+        <li>Food waste causes nearly 10% of global greenhouse gas emissions.</li>
+        <li>If it were a country, food waste would rank 3rd in pollution, after the USA and China.</li>
+        <li>In landfills, food rots and releases methane — a greenhouse gas 25x more harmful than CO₂.</li>
+      </ul>
+  
+      <p><i class="fas fa-lightbulb"></i> <strong>Bachelor Tip:</strong><br>
+      Simply by managing your portions and storing food properly, you’re helping reduce your personal carbon footprint. That’s a real environmental win <i class="fas fa-seedling"></i>.</p>
+  
+      <h3><i class="fas fa-indian-rupee-sign"></i> 2. Financial Impact: You’re Throwing Away Rupees Too</h3>
+  
+      <p>Ever bought a bag of spinach that turned into mush? Or thrown away half a packet of bread that went moldy?</p>
+      <p>Every time this happens, you’re not just wasting food — you’re literally tossing your money in the bin.</p>
+  
+      <p><i class="fas fa-money-bill-wave"></i> Let’s Talk Numbers:</p>
+      <ul>
+        <li>A single person in India wastes around ₹5,000 to ₹8,000 each year on uneaten food.</li>
+        <li>That’s:</li>
+        <ul>
+          <li><i class="fas fa-plane"></i> A short trip</li>
+          <li><i class="fas fa-utensils"></i> Dozens of dinners out</li>
+          <li><i class="fas fa-gift"></i> A cool gadget or two</li>
+          <li><i class="fas fa-wallet"></i> Money you could save!</li>
+        </ul>
+      </ul>
+  
+      <p><i class="fas fa-lightbulb"></i> <strong>Bachelor Tip:</strong><br>
+      Keep track of what’s in your fridge, use what you have before buying more, and make leftovers your best friend.<br>
+      Less waste = more savings.</p>
+  
+      <h3><i class="fas fa-heart"></i> 3. Moral Impact: While You Waste, Others Go Hungry</h3>
+  
+      <p>There’s something deeper here too. While we casually throw away edible food, millions of people in India are undernourished.</p>
+  
+      <p><i class="fas fa-exclamation-triangle"></i> The Reality:</p>
+      <ul>
+        <li>Over 194 million people in India go to bed hungry.</li>
+        <li>Much of the food that’s wasted was perfectly edible — just mismanaged, forgotten, or poorly stored.</li>
+      </ul>
+  
+      <p><i class="fas fa-lightbulb"></i> <strong>Bachelor Tip:</strong><br>
+      When you cook and eat more mindfully, you’re showing empathy and responsibility.<br>
+      Your kitchen habits reflect your values — even if no one else sees them.</p>
+  
+      <h3><i class="fas fa-puzzle-piece"></i> 4. Common Bachelor Problems — And Easy Fixes</h3>
+  
+      <p>You’re not wasting food because you’re careless. You're just living solo — and that comes with its own set of food challenges.<br>
+      Let’s look at the most common ones <i class="fas fa-arrow-down"></i></p>
+  
+      <h4><i class="fas fa-bowl-rice"></i> Problem 1: Cooking More Than You Can Eat</h4>
+      <p><strong>Why it happens:</strong> Most recipes are for families, and it’s easy to overestimate your hunger.</p>
+      <p><strong>The Fix:</strong></p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Halve the recipe.</li>
+        <li><i class="fas fa-check-circle"></i> Use a food scale or cup measure to portion rice, pasta, or dal.</li>
+        <li><i class="fas fa-check-circle"></i> Start small — you can always cook more if you're still hungry.</li>
+      </ul>
+  
+      <h4><i class="fas fa-cart-shopping"></i> Problem 2: Buying in Bulk Because It Seems Cheaper</h4>
+      <p><strong>Why it happens:</strong> Deals like "Buy 1 Get 1" are tempting. But if you don’t finish it on time, it expires.</p>
+      <p><strong>The Fix:</strong></p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Buy just enough for the week — no more.</li>
+        <li><i class="fas fa-check-circle"></i> If you do buy in bulk, share with a roommate or neighbor.</li>
+        <li><i class="fas fa-check-circle"></i> Freeze excess food in small portions to use later.</li>
+      </ul>
+  
+      <h4><i class="fas fa-snowflake"></i> Problem 3: Forgetting What’s in Your Fridge</h4>
+      <p><strong>Why it happens:</strong> That half tomato or leftover curry hides in the back, forgotten until it starts to smell.</p>
+      <p><strong>The Fix:</strong></p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Use see-through containers for leftovers.</li>
+        <li><i class="fas fa-check-circle"></i> Label everything with a date using masking tape and a marker.</li>
+        <li><i class="fas fa-check-circle"></i> Store perishables at eye-level so you don’t forget about them.</li>
+      </ul>
+  
+      <h4><i class="fas fa-trash-alt"></i> Problem 4: Tossing Without Thinking</h4>
+      <p><strong>Why it happens:</strong> We think, "It's just a little bit."</p>
+      <p><strong>The Fix:</strong></p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Before tossing, ask: “Can I freeze this?” “Can I make a new dish with it?”</li>
+        <li><i class="fas fa-check-circle"></i> Even scraps can go into a compost bin or be reused in soups and stocks.</li>
+      </ul>
+  
+      <h3><i class="fas fa-bullseye"></i> Final Thought: Small Changes = Big Impact</h3>
+  
+      <p>Living alone doesn’t mean living wastefully. In fact, you’re in the perfect position to build smart, sustainable habits — because you control your kitchen.</p>
+  
+      <p><i class="fas fa-star"></i> <strong>Remember:</strong></p>
+      <ul>
+        <li><i class="fas fa-utensils"></i> You’re not just saving food.</li>
+        <li><i class="fas fa-wallet"></i> You’re saving money</li>
+        <li><i class="fas fa-earth"></i> Helping the planet</li>
+        <li><i class="fas fa-hand-holding-heart"></i> Doing your part for a kinder world</li>
+      </ul>
+  
+      <p>So next time you look at your fridge or plate, ask yourself:</p>
+      <blockquote><em>“Am I eating smart today — or wasting without knowing it?”</em></blockquote>
+  
+      <p>You’ve got the power. Start now, one meal at a time. <i class="fas fa-bowl-food"></i> <i class="fas fa-seedling"></i></p>
+    </div>
+  </div>
+
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal2')">&times;</span>
+      
+      <h2><i class="fas fa-search"></i> Smart Food Tips for Solo Living</h2>
+      <p><strong>Making Every Bite Count — Without the Waste or Worry</strong></p>
+  
+      <p>Living alone is a unique kind of freedom. You get to decide what’s for dinner without compromise, whether it's a bowl of Maggi at midnight or a three-course meal on a random Wednesday. But with great freedom comes great responsibility — especially in the kitchen. When you’re managing your meals alone, the risk of food waste, poor planning, and last-minute hunger pangs becomes very real.</p>
+  
+      <p>But here’s the good news: with a few clever changes to the way you plan, shop, store, and cook, solo living can turn into a smooth, satisfying, and surprisingly joyful food journey. Let's walk through the smart habits that can help you <strong>save money, reduce waste, and still enjoy delicious meals — all on your own terms</strong>.</p>
+  
+      <h3><i class="fas fa-lightbulb"></i> Start With a Simple Plan — Because Random Meals = Random Waste</h3>
+      <p>When you're cooking for one, you don’t need a rigid schedule, but having a rough idea of what you'll eat during the week is a game-changer. Instead of wondering what to cook every day (and ending up ordering out), create a basic menu with 5–6 flexible meals you genuinely enjoy. These aren't hard rules — they're your personal roadmap to eating well without overbuying.</p>
+  
+      <p>Before heading out to shop, open your fridge and pantry to check what’s already there. That half-pack of mushrooms? The leftover rice? Use them as anchors in your plan. Not only will this help you avoid buying duplicates, but it also minimizes the chances of good food going bad.</p>
+  
+      <h3><i class="fas fa-shopping-cart"></i> Shop Like a Minimalist — Not a Hoarder</h3>
+      <p>Grocery shopping for one doesn’t mean stocking up like you’re feeding a family of five. The secret is to shop smaller, more often. Instead of doing a huge grocery haul once a month, try buying just what you need for the next 3–4 days. This way, your food stays fresh, your fridge doesn’t overflow, and you avoid the guilt of tossing spoiled items later.</p>
+  
+      <p>Avoid falling for bulk deals or “Buy 1 Get 1 Free” traps unless you’re confident you'll finish them in time or have a way to store the extras. Choose versatile ingredients that can star in more than one dish — like tomatoes, which can be used in curries, salads, and sandwiches. When you shop with purpose, not only do you spend less, but you also waste less.</p>
+  
+      <h3><i class="fas fa-snowflake"></i> Store Smart — Because the Fridge is Your Food’s Home</h3>
+      <p>One of the most underrated skills in solo living is mastering food storage. Often, we end up throwing out perfectly good food not because we didn’t want to eat it, but because we forgot it even existed.</p>
+  
+      <p>Start by using transparent containers so you can see exactly what's inside without opening everything. Label each item with the date it was cooked or stored. Store cooked meals at eye level in your fridge, so they’re the first things you see. Keep perishable items like fruits and veggies in crisper drawers and dairy in the middle shelf where the temperature stays steady.</p>
+  
+      <p>And don’t hesitate to use your freezer — it’s your best friend when living alone. Freeze leftover rice, chapati dough, or cooked dal in small, single-serve containers. That way, whenever hunger strikes or you're too tired to cook, you’ve got a homemade meal ready in minutes.</p>
+  
+      <h3><i class="fas fa-utensils"></i> Cook Small — But Cook Smart</h3>
+      <p>You don’t have to cook a banquet every time you step into the kitchen. Solo cooking should be about ease, speed, and flavor — not mess, stress, or piles of dirty dishes. Most recipes are designed for families, so cut them down by half or even a quarter to fit your appetite.</p>
+  
+      <p>Try to embrace one-pot or one-pan meals, which not only reduce cleanup but also combine multiple nutrients into a single, wholesome dish. Think of meals like khichdi, vegetable pulao, or stir-fried noodles — they’re fast, filling, and endlessly customizable.</p>
+  
+      <p>And remember: leftovers aren’t boring — they’re building blocks. Today’s aloo sabzi can become tomorrow’s sandwich filling. A bit of leftover dal can be turned into soup or even kneaded into paratha dough. With a little creativity, yesterday’s meal becomes today’s magic.</p>
+  
+      <h3><i class="fas fa-cogs"></i> Tiny Tweaks That Make a Big Difference</h3>
+      <p>Solo eating isn’t about doing everything perfectly — it’s about doing just enough, smartly. If you often feel too tired to cook, stock your kitchen with easy-to-make items like dosa batter, instant poha mix, or frozen rotis. These give you a quick escape from hunger without resorting to junk food.</p>
+  
+      <p>To keep veggies from spoiling, pre-chop and freeze half right after buying them. Or, get creative and pickle the ones that tend to go bad quickly. If cooking feels like a time drain, invest in a pressure cooker or an air fryer — they speed things up and simplify your meal prep.</p>
+  
+      <p>And if washing dishes is your least favorite chore, streamline your cooking process. Use the same utensil to boil and stir-fry. Rinse tools as you go, and stick to recipes that use minimal cookware.</p>
+  
+      <h3><i class="fas fa-leaf"></i> Final Thought: You’re Not Just Cooking Food — You’re Creating Freedom</h3>
+      <p>Solo living isn’t a limitation — it’s an opportunity. When you’re in charge of your meals, you have full control over your health, your time, and your expenses. It’s not about making elaborate meals or following strict diets. It’s about building a food routine that works for you, day after day.</p>
+  
+      <p>Small decisions — like planning a few meals, buying only what you’ll eat, storing food smartly, and cooking just enough — create a ripple effect. You save money. You waste less. You feel better.</p>
+  
+      <p>So next time you stand in front of your fridge or stove, remember: this is your kitchen, your rules. You don’t need an audience or applause — just the satisfaction of knowing you’ve mastered the art of solo eating, one smart habit at a time.</p>
+    
+    </div>
+  </div>
+
+  <div id="modal3" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal3')">&times;</span>
+      <h2><i class="fas fa-utensils"></i> Simple Meals & Storage Hacks</h2>
+      <p><strong>Making Meals Simple and Storage Smarter — Because Your Time and Food Are Precious</strong></p>
+      <p>Living solo or managing a fast-paced life doesn’t mean settling for boring food or throwing away half your groceries by the weekend. In fact, with a few smart tricks, you can whip up delicious meals in minutes and make your fridge work smarter — not harder. Let's dive into the world of simple meal magic and clever storage secrets that’ll save your time, money, and sanity.</p>
+      
+      <h3><i class="fas fa-hamburger"></i> Simple Meals that Don’t Sacrifice Flavor</h3>
+      <p>You don’t have to be a chef to eat well. A few staple ingredients, a dash of creativity, and you’ve got a plateful of joy. These meal ideas are quick to make, filling, and — bonus — they barely leave any dishes behind.</p>
+      
+      <ul>
+        <li><strong>One-Pan Veggie Stir-Fry:</strong> Sauté whatever vegetables you have — carrots, beans, bell peppers, even leftover cabbage — with garlic, salt, pepper, and soy sauce. Add cooked rice or noodles, stir for a few minutes, and your dinner is ready.</li>
+        <li><strong>Masala Poha or Upma:</strong> These Indian classics are perfect anytime. Quick, comforting, and pantry-friendly. Add peanuts, onions, and frozen veggies for extra flavor.</li>
+        <li><strong>Roti Wraps or Rice Bowls:</strong> Roll leftover sabzi or dal into a roti with raw onions and pickle or pour it over hot rice with ghee and papad. Easy and satisfying.</li>
+        <li><strong>Veggie Omelette:</strong> Eggs are a solo cook’s best friend. Mix with tomatoes, onions, spinach, or grated carrots. Add cheese if you like, and serve with toast or a roti.</li>
+        <li><strong>Khichdi:</strong> A pressure cooker’s gift. Combine rice, moong dal, spices, and veggies, cook quickly, and enjoy a warm, comforting meal.</li>
+        <li><strong>Dosa or Chilla Batter:</strong> Keep ready-made batter in your fridge for quick dosas, uttapams, or veggie pancakes topped with chutney or cheese.</li>
+        <li><strong>Exciting Sandwiches:</strong> Layer bread with chutney, potatoes, tomatoes, onions, and cheese, then grill or toast. Quick and delicious.</li>
+        <li><strong>Soup & Salad Combos:</strong> Make quick vegetable or lentil soups paired with fresh salads tossed in lemon juice and salt — light, nutritious, and easy.</li>
+        <li><strong>Batch Cooking:</strong> Cook double portions and freeze the extras for busy days, reducing junk food temptations and food waste.</li>
+      </ul>
+  
+      <h3><i class="fas fa-archive"></i> Storage Hacks That Keep Food Fresh (and You, Stress-Free)</h3>
+      <p>Food going bad before you eat it? You’re not alone. Most people throw away perfectly good groceries because of poor storage. These hacks help stretch your ingredients further, reduce waste, and save your money.</p>
+  
+      <ul>
+        <li><strong>“Use-First” Box:</strong> Designate a fridge section for items nearing expiry. Check it first before cooking — your “save me before I spoil” corner.</li>
+        <li><strong>Freeze in Portions:</strong> Freeze large batches in single-serve portions to avoid reheating more than you need.</li>
+        <li><strong>Label Everything:</strong> Use tape and a date marker to avoid mystery leftovers.</li>
+        <li><strong>Store Herbs Like Flowers:</strong> Place coriander or mint stems in water, cover loosely, and refrigerate to keep fresh for up to a week.</li>
+        <li><strong>Wrap Veggies in Cloth or Paper:</strong> Cotton or paper towels absorb moisture and keep greens crisp longer.</li>
+        <li><strong>Use Transparent Containers:</strong> Clear storage helps you see what’s inside, making sure nothing gets forgotten.</li>
+        <li><strong>Pre-Chop and Freeze Leftovers:</strong> Chop half-used vegetables and freeze for easy access next time.</li>
+        <li><strong>Boil, Blend, or Pickle Leftovers:</strong> Convert soft tomatoes into puree, onions into pickles, or rice into fried rice or curd rice.</li>
+        <li><strong>Buy Seasonal and Fresh:</strong> Seasonal produce stays fresh longer and tastes better. Also, store fruits and veggies separately to avoid quicker spoilage.</li>
+        <li><strong>Avoid Overwashing Produce:</strong> Wash fruits and veggies only before eating or cooking to prevent faster spoilage.</li>
+        <li><strong>Keep Bread Fresh Longer:</strong> Store bread in cloth bags or foil to avoid sogginess and freeze extras for later use.</li>
+      </ul>
+  
+      <h3><i class="fas fa-brain"></i> Final Thought: Cooking & Storage Are Skills — And You’re the Boss</h3>
+      <p>Eating well as a solo diner isn’t about gourmet meals or kitchen drama. It’s about small, thoughtful actions that help you stay in control — of your food, your time, and your energy. The trick isn’t doing more — it’s doing smarter.</p>
+      <p>Simple meals and storage hacks aren’t just tips; they’re life-changers. They help you feel less wasteful, more nourished, and totally proud of yourself every time you open the fridge.</p>
+      <p>So go ahead — plan that 10-minute meal, label that dabba, freeze that extra curry, and enjoy the calm that comes with knowing you’ve got food sorted like a pro.</p>
+      <p><strong>You’ve got this. One meal, one box, one smart step at a time.</strong></p>
+    </div>
+  </div>
+  
+
+  
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "block";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // Close modal when clicking outside content
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    };
+  </script>
+
+</body>
+</html>

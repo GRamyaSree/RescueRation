@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <title>Food Donation Form</title>
+  <style>
+h1 {
+  display: none;
+}
+
+/* Form Container */
+form {
+  max-width: 800px;
+  margin: 2rem auto;
+  background:  #ffe0b2; /* deep orange to soft orange gradient */
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(230, 81, 0, 0.3); /*softened orange shadow*/
+  font-family: "Segoe UI", sans-serif;
+  font-weight: bold;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  box-sizing: border-box;
+}
+
+/* Form Section Headings */
+.form-section h2 {
+  color: #e65100;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #f57c00; /* medium orange */
+  text-align: left;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Form Group Layout */
+.form-group {
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ef6c00; /* strong orange */
+  margin-bottom: 0.4rem;
+  margin-top: 0.8rem;
+  text-align: left;
+}
+
+/* Inputs, Selects, Textarea */
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.8rem;
+  margin-top: 0.3rem;
+  border: 2px solid #ffa726; /* bright orange border */
+  border-radius: 10px;
+  background-color: #fff3e0; /* very light orange background */
+  font-size: 1rem;
+  font-weight: 400;
+  color: #e65100;
+  box-sizing: border-box;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #e65100; /* darkest orange */
+  box-shadow: 0 0 8px rgba(230, 81, 0, 0.3);
+  outline: none;
+}
+
+/* Date-Time Input */
+input[type="datetime-local"] {
+  background-color: #ffffff;
+  color: #ef6c00;
+}
+
+input[type="datetime-local"]:focus {
+  background-color: #ffe0b2;
+  color: #e65100;
+}
+
+/* Radio & Checkbox Containers */
+.radio-group,
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: -0.2rem;
+}
+
+.radio-group label,
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e65100;
+  cursor: pointer;
+}
+
+.radio-group input[type="radio"],
+.checkbox-group input[type="checkbox"] {
+  margin-right: 0.5rem;
+  transform: scale(1.1);
+}
+
+.radio-group input[type="radio"]:hover,
+.checkbox-group input[type="checkbox"]:hover {
+  transform: scale(1.2);
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  background-color: #e65100;
+  color: #fff3e0;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(230, 81, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #ff9800;
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+/* Quantity Display */
+.quantity-display {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: -0.5rem;
+  color: #e65100;
+}
+
+/* Disabled Input Appearance */
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: #fbe9e7;
+  color: #bcaaa4; /* muted warm gray */
+}
+
+input:disabled:focus,
+select:disabled:focus,
+textarea:disabled:focus {
+  border-color: #ccc;
+  box-shadow: none;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+  form {
+    padding: 1.5rem;
+  }
+
+  .form-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .radio-group,
+  .checkbox-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+  }
+}
+
+/* Custom Select Styling */
+select {
+  background-color: #fff3e0;
+  font-weight: 400;
+}
+
+input + span,
+textarea + span {
+  display: block;
+  margin-top: -5px;
+  margin-bottom:0.4rem;
+}
+
+</style>
+
+</style>
+</head>
+<body> 
+  {% with messages = get_flashed_messages(with_categories=True) %}
+  {% if messages %}
+    <script>
+      {% for category, message in messages %}
+        alert("{{ message }}");
+      {% endfor %}
+    </script>
+  {% endif %}
+{% endwith %}
+
+  <h1>Donate Food</h1>
+  <form action="{{ url_for('submit_donation') }}" method="POST">
+    <input type="hidden" name="donation_target" value="animal">  
+
+    <!-- Food Details -->
+    <div class="form-section">
+      <h2>Food Details</h2>
+
+      <label for="food-type">Type of Food</label>
+      <select id="food-type" name="food-type" required>
+        <option value="">-- Select --</option>
+        <option value="cooked">Cooked</option>
+        <option value="uncooked">Uncooked</option>
+        <option value="packaged">Packaged</option>
+        <option value="perishable">Perishable</option>
+        <option value="non-perishable">Non-Perishable</option>
+      </select>
+      
+      <label for="foodName">Food Name:</label>
+      <input type="text" id="foodName" name="foodName" oninput="suggestAnimal()" required />
+ 
+
+<p id="animalSuggestion" style="font-weight: bold; color: #e65100; margin-top:0rem;"></p>
+<!-- Specific Animal Preference -->
+<div>
+    <label style="display: block; margin-top: -1rem; margin-bottom: -0.5rem;">
+      Do you want this food to be given to a specific animal?
+    </label><br>
+    
+    <input type="radio" id="animalYes" name="specificAnimal" value="yes" onclick="toggleAnimalName(true)" style="margin-right: 4px;">
+    <label for="animalYes" style="margin-right: 20px;">Yes</label>
+    
+    <input type="radio" id="animalNo" name="specificAnimal" value="no" onclick="toggleAnimalName(false)" checked>
+    <label for="animalNo">No</label>
+  </div>
+  
+  <br>
+  
+  <!-- Animal Name Textbox (Hidden by default) -->
+  <div id="animalNameDiv" style="display: none;">
+    <label for="animalName">Which animal should receive this food?</label><br>
+    <input type="text" id="animalName" name="animalName" placeholder="e.g., Cow, Dog, Monkey">
+  </div>
+
+      <label for="description">Food Description</label>
+      <textarea id="description" name="description" rows="3" placeholder="E.g., 10 kg rice, 5 boxes biryani" required></textarea>
+
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" name="quantity" placeholder="Enter quantity" required min="1"
+       title="Quantity must be at least 1.">
+
+      <label for="unit">Unit</label>
+<select id="unit" name="unit" required>
+  <option value="">-- Select Unit --</option>
+  <option value="kg">Kilograms</option>
+  <option value="grams">Grams</option>
+  <option value="litres">Litres</option>
+  <option value="millilitres">Millilitres</option>
+  <option value="servings">Servings</option>
+  <option value="packets">Packets</option>
+  <option value="pieces">Pieces</option>
+  <option value="bunches">Bunches</option>
+  <option value="bags">Bags</option>
+  <option value="boxes">Boxes</option>
+  <option value="trays">Trays</option>
+  <option value="containers">Containers</option>
+  <option value="cartons">Cartons</option>
+  <option value="bottles">Bottles</option>
+  <option value="cans">Cans</option>
+</select>
+
+
+      <div class="quantity-display" id="quantityDisplay"></div>
+      <br></br>
+      <div style="margin-top: -1.8rem;"></div>
+      <label for="prep-date">Preparation Date & Time</label>
+      <input type="datetime-local" id="prep-date" name="prep-date" required>
+      </div>
+
+      <label for="expiry-date">Expiry / Best Before</label>
+      <input type="datetime-local" id="expiry-date" name="expiry-date" required>
+
+      <label>Is the food vegetarian?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="veg" value="yes" required> Yes</label>
+        <label><input type="radio" name="veg" value="no"> No</label>
+        <label><input type="radio" name="veg" value="mixed"> Mixed</label>
+      </div>
+    </div>
+
+    <!-- Food Origin -->
+<div style="margin-top:1rem;">
+    <label for="foodOrigin">Which of the following best describes the source of this food?</label><br>
+    <select id="foodOrigin" name="foodOrigin" onchange="toggleOtherOrigin()" required>
+      <option value="">-- Select an option --</option>
+      <option value="Household">Household</option>
+      <option value="Restaurant">Restaurant</option>
+      <option value="Event">Event</option>
+      <option value="Store">Store</option>
+      <option value="Farm">Farm</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+  
+  <!-- Hidden textbox for 'Other' origin -->
+  <div id="otherOriginContainer" style="display: none; margin-top: 10px;">
+    <label for="otherOrigin">Please specify:</label><br>
+    <input type="text" id="otherOrigin" name="otherOrigin" placeholder="Enter food origin">
+  </div>
+  
+
+    <!-- Storage Condition -->
+    <div class="form-section">
+      <h2>Storage Condition</h2>
+
+      <label>Currently Refrigerated?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="refrigerated" value="yes" required> Yes</label>
+        <label><input type="radio" name="refrigerated" value="no"> No</label>
+      </div>
+
+      <label>Requires Refrigeration During Transport?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="transport-refrigeration" value="yes" required> Yes</label>
+        <label><input type="radio" name="transport-refrigeration" value="no"> No</label>
+      </div>
+    </div>
+ 
+    <div class="form-section">
+        <h2>Personal Information</h2>
+      
+        <label for="fullName">Full Name:</label>
+<!-- <input type="text" id="fullName" name="fullName" placeholder="Full Name (as used during login)"
+       required pattern="[A-Za-z\s]{2,}" 
+       title="Please enter a valid name using only letters and spaces.">
+<span id="fullNameError" style="color: red; font-size: 0.9em;"></span> -->
+<input type="text" id="fullName" name="fullName" value="{{ full_name }}" readonly>
+
+
+<!-- Email Address -->
+<label for="email">Email Address:</label>
+<!-- <input type="text" id="email" name="email" placeholder="your@email.com"
+       required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" 
+       title="Enter a valid email address.">
+<span id="emailError" style="color: red; font-size: 0.9em;"></span> -->
+<input type="text" id="email" name="email" value="{{ email }}" readonly>
+
+
+<!-- Phone Number -->
+<label for="phone">Phone Number:</label>
+<input type="text" id="phone" name="phone" placeholder="10-digit mobile number"
+       pattern="[0-9]{10}" required 
+       title="Enter a 10-digit phone number with only numbers.">
+<span id="phoneError" style="color: red; font-size: 0.9em;"></span>
+
+      
+        <label for="contactMethod">Preferred Contact Method:</label>
+        <select id="contactMethod" name="contactMethod">
+          <option value="phone">Phone</option>
+          <option value="email">Email</option>
+          <option value="whatsapp">WhatsApp</option>
+        </select>
+      
+        <label for="notes">Additional Notes or Instructions (Optional):</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Anything else you'd like us to know..."></textarea>
+      </div>
+      
+      
+
+    <!-- Pickup / Drop Location -->
+    <div class="form-section">
+      <h2>Pickup / Drop Location</h2>
+
+      <label for="address1">Address Line 1</label>
+      <input type="text" id="address1" name="address1" required>
+
+      <label for="address2">Address Line 2</label>
+      <input type="text" id="address2" name="address2">
+
+      <label for="state">State</label>
+<select id="state" name="state" required>
+  <option value="">-- Select State --</option>
+  <option value="Andhra Pradesh">Andhra Pradesh</option>
+  <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+  <option value="Assam">Assam</option>
+  <option value="Bihar">Bihar</option>
+  <option value="Chhattisgarh">Chhattisgarh</option>
+  <option value="Goa">Goa</option>
+  <option value="Gujarat">Gujarat</option>
+  <option value="Haryana">Haryana</option>
+  <option value="Himachal Pradesh">Himachal Pradesh</option>
+  <option value="Jharkhand">Jharkhand</option>
+  <option value="Karnataka">Karnataka</option>
+  <option value="Kerala">Kerala</option>
+  <option value="Madhya Pradesh">Madhya Pradesh</option>
+  <option value="Maharashtra">Maharashtra</option>
+  <option value="Manipur">Manipur</option>
+  <option value="Meghalaya">Meghalaya</option>
+  <option value="Mizoram">Mizoram</option>
+  <option value="Nagaland">Nagaland</option>
+  <option value="Odisha">Odisha</option>
+  <option value="Punjab">Punjab</option>
+  <option value="Rajasthan">Rajasthan</option>
+  <option value="Sikkim">Sikkim</option>
+  <option value="Tamil Nadu">Tamil Nadu</option>
+  <option value="Telangana">Telangana</option>
+  <option value="Tripura">Tripura</option>
+  <option value="Uttar Pradesh">Uttar Pradesh</option>
+  <option value="Uttarakhand">Uttarakhand</option>
+  <option value="West Bengal">West Bengal</option>
+  <option value="Delhi">Delhi</option>
+  <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+  <option value="Ladakh">Ladakh</option>
+</select>
+
+<label for="city">City</label>
+<select id="city" name="city" required>
+  <option value="">-- Select City --</option>
+</select>
+
+       <label for="zip">Pincode / ZIP Code</label>
+      <input type="text" id="zip" name="zip" required 
+       pattern="^\d{6}$"
+       title="Enter a valid 6-digit Indian PIN code.">
+<span id="zipError" style="color: red; font-size: 0.9em;"></span>
+
+
+      <label for="pickup-time">Preferred Pickup Time</label>
+      <input type="datetime-local" id="pickup-time" name="pickup-time" required>
+    </div>
+
+    <!-- Consent -->
+    <div class="form-section">
+      <h2>Consent & Terms</h2>
+      <div class="checkbox-group">
+        <label><input type="checkbox" id="confirm-safe" name="confirm-safe" required> I confirm that the food is safe to eat and not expired.</label>
+      </div>
+      <div class="checkbox-group">
+        <label><input type="checkbox" id="agree-terms" name="agree-terms" required> I agree to the terms and conditions.</label>
+      </div>
+    </div>
+    <br>
+    <div style="text-align: center;">
+      <button type="submit" class="submit-btn">Submit Donation</button>
+    </div>
+
+  </form>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const phone = document.getElementById('phone');
+      phone.addEventListener('input', () => {
+        const errorSpan = document.getElementById('phoneError');
+        const value = phone.value.trim();
+        const isValid = /^\d{10}$/.test(value);
+        errorSpan.textContent = isValid || value === '' ? '' : 'Enter a valid 10-digit phone number.';
+      });
+    });
+    </script>
+    
+  <script>
+    function toggleAnimalName(show) {
+      document.getElementById("animalNameDiv").style.display = show ? "block" : "none";
+    }
+  </script>
+  <script>
+    function toggleOtherOrigin() {
+      const originSelect = document.getElementById("foodOrigin");
+      const otherContainer = document.getElementById("otherOriginContainer");
+  
+      if (originSelect.value === "Other") {
+        otherContainer.style.display = "block";
+      } else {
+        otherContainer.style.display = "none";
+      }
+    }
+  </script>
+  
+  <script>
+    const quantityInput = document.getElementById('quantity');
+    const unitSelect = document.getElementById('unit');
+    const quantityDisplay = document.getElementById('quantityDisplay');
+
+    function updateQuantityDisplay() {
+      const quantity = quantityInput.value;
+      const unit = unitSelect.value;
+      if (quantity && unit) {
+        quantityDisplay.textContent = `You are donating: ${quantity} ${unit}`;
+      } else {
+        quantityDisplay.textContent = '';
+      }
+    }
+
+    quantityInput.addEventListener('input', updateQuantityDisplay);
+    unitSelect.addEventListener('change', updateQuantityDisplay);
+  </script>
+<script>
+        const stateCityMap = {
+  "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Kurnool", "Kadapa", "Tirupati", "Rajahmundry", "Anantapur", "Eluru", "Ongole", "Srikakulam", "Chittoor", "Machilipatnam", "Tenali", "Nandyal", "Adoni", "Bhimavaram", "Vizianagaram", "Hindupur"],
+  "Arunachal Pradesh": ["Itanagar", "Tawang", "Ziro", "Pasighat", "Bomdila", "Roing", "Naharlagun", "Aalo", "Tezu", "Daporijo", "Khonsa", "Changlang", "Yingkiong", "Seppa", "Anini", "Dirang", "Longding", "Basar", "Mechuka", "Hawai"],
+  "Assam": ["Guwahati", "Silchar", "Dibrugarh", "Jorhat", "Nagaon", "Tinsukia", "Tezpur", "Karimganj", "Goalpara", "Barpeta", "Dhubri", "Sivasagar", "Lakhimpur", "Diphu", "Hailakandi", "Bongaigaon", "Golaghat", "North Lakhimpur", "Morigaon", "Udalguri"],
+  "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Darbhanga", "Purnia", "Ara", "Begusarai", "Katihar", "Munger", "Chhapra", "Samastipur", "Sasaram", "Hajipur", "Dehri", "Siwan", "Motihari", "Bettiah", "Buxar", "Sitamarhi"],
+  "Chhattisgarh": ["Raipur", "Bilaspur", "Durg", "Bhilai", "Korba", "Raigarh", "Ambikapur", "Jagdalpur", "Rajnandgaon", "Chirmiri", "Dhamtari", "Mahasamund", "Janjgir", "Kanker", "Kawardha", "Bhatapara", "Surguja", "Bemetara", "Sakti", "Dantewada"],
+  "Goa": ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Ponda", "Bicholim", "Canacona", "Curchorem", "Sanquelim", "Valpoi", "Quepem", "Sanguem", "Mormugao", "Assagao", "Chicalim", "Mandrem", "Siolim", "Aldona", "Saligao", "Cuncolim"],
+  "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Gandhinagar", "Junagadh", "Anand", "Nadiad", "Navsari", "Bharuch", "Vapi", "Gandhidham", "Mehsana", "Morbi", "Porbandar", "Surendranagar", "Botad", "Palanpur"],
+  "Haryana": ["Gurgaon", "Faridabad", "Panipat", "Ambala", "Karnal", "Hisar", "Rohtak", "Yamunanagar", "Panchkula", "Sonipat", "Bahadurgarh", "Sirsa", "Rewari", "Kaithal", "Jind", "Bhiwani", "Palwal", "Kurukshetra", "Jhajjar", "Mahendragarh"],
+  "Himachal Pradesh": ["Shimla", "Manali", "Dharamshala", "Solan", "Mandi", "Hamirpur", "Bilaspur", "Kullu", "Chamba", "Una", "Palampur", "Nahan", "Kangra", "Keylong", "Kinnaur", "Reckong Peo", "Sundarnagar", "Paonta Sahib", "Dalhousie", "Rohru"],
+  "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro", "Deoghar", "Hazaribagh", "Giridih", "Ramgarh", "Chaibasa", "Dumka", "Palamu", "Godda", "Jamtara", "Sahibganj", "Simdega", "Lohardaga", "Latehar", "Pakur", "Khunti", "Chatra"],
+  "Karnataka": ["Bengaluru", "Mysuru", "Mangaluru", "Hubli", "Belagavi", "Davangere", "Ballari", "Vijayapura", "Shivamogga", "Tumakuru", "Raichur", "Hassan", "Bagalkot", "Bidar", "Chitradurga", "Kolar", "Udupi", "Dharwad", "Gadag", "Chikkamagaluru"],
+  "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Thrissur", "Kollam", "Alappuzha", "Kannur", "Palakkad", "Kottayam", "Malappuram", "Pathanamthitta", "Wayanad", "Idukki", "Ernakulam", "Changanassery", "Punalur", "Varkala", "Nedumangad", "Muvattupuzha", "Perinthalmanna"],
+  "Madhya Pradesh": ["Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Ratlam", "Satna", "Rewa", "Dewas", "Chhindwara", "Murwara", "Bhind", "Itarsi", "Khandwa", "Vidisha", "Shivpuri", "Hoshangabad", "Sehore", "Burhanpur"],
+  "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Aurangabad", "Solapur", "Amravati", "Kolhapur", "Nanded", "Sangli", "Akola", "Jalgaon", "Latur", "Ahmednagar", "Chandrapur", "Parbhani", "Dhule", "Panvel", "Beed"],
+  "Manipur": ["Imphal", "Thoubal", "Bishnupur", "Churachandpur", "Ukhrul", "Senapati", "Kakching", "Jiribam", "Tamenglong", "Noney", "Chandel", "Kamjong", "Moreh", "Moirang", "Wangjing", "Yairipok", "Andro", "Sugnu", "Mayang Imphal", "Lilong"],
+  "Meghalaya": ["Shillong", "Tura", "Nongstoin", "Baghmara", "Williamnagar", "Jowai", "Mawkyrwat", "Resubelpara", "Khliehriat", "Ampati", "Garobadha", "Dainadubi", "Bhoirymbong", "Nongpoh", "Mendipathar", "Rongjeng", "Sohra", "Nongalbibra", "Dalu", "Mahendraganj"],
+  "Mizoram": ["Aizawl", "Lunglei", "Champhai", "Serchhip", "Kolasib", "Lawngtlai", "Saiha", "Mamit", "Hnahthial", "Saitual", "North Vanlaiphai", "Zawlnuam", "Biate", "Vairengte", "Sairang", "Khawzawl", "Tlabung", "Bairabi", "N. Kawnpui", "Thingsulthliah"],
+  "Nagaland": ["Kohima", "Dimapur", "Mokokchung", "Tuensang", "Wokha", "Zunheboto", "Phek", "Mon", "Kiphire", "Longleng", "Peren", "Chumukedima", "Medziphema", "Jalukie", "Tseminyu", "Noklak", "Pfutsero", "Mangkolemba", "Niuland", "Shamator"],
+  "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Puri", "Sambalpur", "Balasore", "Baripada", "Berhampur", "Jharsuguda", "Angul", "Bargarh", "Jeypore", "Rayagada", "Bhadrak", "Paradeep", "Dhenkanal", "Koraput", "Kendrapara", "Kandhamal", "Nayagarh"],
+  "Punjab": ["Amritsar", "Ludhiana", "Chandigarh", "Jalandhar", "Patiala", "Bathinda", "Hoshiarpur", "Mohali", "Pathankot", "Ferozepur", "Moga", "Sangrur", "Barnala", "Faridkot", "Kapurthala", "Ropar", "Abohar", "Malerkotla", "Tarn Taran", "Khanna"],
+  "Rajasthan": ["Jaipur", "Udaipur", "Jodhpur", "Kota", "Bikaner", "Ajmer", "Alwar", "Bhilwara", "Sikar", "Tonk", "Pali", "Hanumangarh", "Chittorgarh", "Banswara", "Barmer", "Dungarpur", "Jaisalmer", "Bundi", "Nagaur", "Churu"],
+  "Sikkim": ["Gangtok", "Namchi", "Gyalshing", "Mangan", "Rangpo", "Singtam", "Jorethang", "Pelling", "Ravangla", "Chungthang", "Singtam", "Soreng", "Rhenock", "Dentam", "Yuksom", "Zaluk", "Phodong", "Pakyong", "Lachen", "Lachung"],
+  "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Erode", "Tirunelveli", "Vellore", "Thoothukudi", "Dindigul", "Thanjavur", "Nagercoil", "Cuddalore", "Karur", "Kanchipuram", "Tiruvannamalai", "Nagapattinam", "Ariyalur", "Ramanathapuram", "Pudukkottai"],
+  "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam", "Ramagundam", "Mahbubnagar", "Nalgonda", "Suryapet", "Adilabad", "Miryalaguda", "Mancherial", "Siddipet", "Jagtial", "Zaheerabad", "Kamareddy", "Bodhan", "Vikarabad", "Medak", "Bhupalpally"],
+  "Tripura": ["Agartala", "Udaipur", "Dharmanagar", "Kailasahar", "Belonia", "Ambassa", "Khowai", "Sonamura", "Teliamura", "Panisagar", "Sabroom", "Kamalpur", "Ranirbazar", "Melaghar", "Bishalgarh", "Jirania", "Amarpur", "Santirbazar", "Bagma", "Gandacherra"],
+  "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Agra", "Meerut", "Allahabad", "Bareilly", "Gorakhpur", "Aligarh", "Moradabad", "Saharanpur", "Jhansi", "Noida", "Ghaziabad", "Faizabad", "Firozabad", "Mathura", "Bijnor", "Etawah", "Sultanpur"],
+  "Uttarakhand": ["Dehradun", "Haridwar", "Roorkee", "Haldwani", "Rudrapur", "Nainital", "Almora", "Pithoragarh", "Tehri", "Kashipur", "Kotdwar", "Chamoli", "Bageshwar", "Mussoorie", "Ranikhet", "Devprayag", "Pauri", "Joshimath", "Rudraprayag", "New Tehri"],
+  "West Bengal": ["Kolkata", "Asansol", "Siliguri", "Durgapur", "Howrah", "Bardhaman", "Malda", "Kharagpur", "Darjeeling", "Jalpaiguri", "Balurghat", "Raiganj", "Cooch Behar", "Haldia", "Krishnanagar", "Serampore", "Baharampur", "Bankura", "Purulia", "Alipurduar"],
+  "Delhi": ["New Delhi", "Dwarka", "Rohini", "Saket", "Karol Bagh", "Janakpuri", "Lajpat Nagar", "Vasant Kunj", "Mayur Vihar", "Laxmi Nagar", "Rajouri Garden", "Patel Nagar", "Shahdara", "Connaught Place", "Chanakyapuri", "Narela", "Okhla", "Tughlakabad", "Palam", "Azadpur"],
+  "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag", "Baramulla", "Udhampur", "Kathua", "Kupwara", "Rajouri", "Pulwama", "Poonch", "Sopore", "Kulgam", "Doda", "Budgam", "Bandipora", "Ganderbal", "Reasi", "Handwara", "Kishtwar", "Shopian"],
+  "Ladakh": ["Leh", "Kargil", "Diskit", "Nubra", "Tangtse", "Padum", "Drass", "Turtuk", "Nyoma", "Zanskar", "Sankoo", "Chushul", "Panamik", "Rongo", "Hemis", "Lamayuru", "Basgo", "Mulbekh", "Wanla", "Rumtse"]
+};
+
+    const stateSelect = document.getElementById('state');
+    const citySelect = document.getElementById('city');
+  
+    stateSelect.addEventListener('change', function () {
+      const selectedState = this.value;
+      citySelect.innerHTML = '<option value="">-- Select City --</option>';
+  
+      if (stateCityMap[selectedState]) {
+        stateCityMap[selectedState].forEach(city => {
+          const option = document.createElement('option');
+          option.value = city;
+          option.textContent = city;
+          citySelect.appendChild(option);
+        });
+      }
+    });
+  </script>
+ <script>
+ const animalToFoodsMap = {
+  'Rabbit': [ "carrot", "lettuce", "spinach", "apple (no seeds)", "banana", "coriander", "mint", "broccoli", "cabbage", "cucumber", "pellets", "hay"],
+  'Dog': ["Mutton Biryani","Chicken biryani","milk", "meat", "chicken", "rice", "bread", "boiled egg", "roti", "chapathi", "dog food", "vegetables", "pumpkin", "sweet potato", "cooked beans", "apple (no seeds)", "banana"],
+  'Cat': ["milk","fish", "chicken", "rice", "cat food", "boiled egg", "pumpkin", "carrot", "apple (no seeds)", "oats", "peas", "yogurt"],
+  'Monkey': [ "banana", "apple", "mango", "grapes", "watermelon", "peanuts", "bread", "roti", "boiled egg", "cooked rice", "cucumber"],
+  'Pig': [  "vegetables", "fruits", "grains", "corn", "bread", "cooked rice", "boiled potatoes", "apple", "banana", "peels", "chapathi", "leftover cooked food (non-spicy)"],
+  'Cow': ["hay", "grass", "vegetable peels", "grains", "wheat bran", "cooked rice", "roti", "chapathi", "cabbage", "carrot", "banana", "oilcake", "fodder"],
+  'Bird': ["millet", "seeds", "rice", "grains", "bread crumbs", "boiled egg (small pieces)", "apple", "banana", "corn", "oats", "sunflower seeds"],
+  'Goat': ["grass", "hay", "vegetables", "banana peels", "leaves", "roti", "chapathi", "grains", "corn", "peanut shells", "cabbage"],
+  'Elephant': ['watermelon', 'sugarcane', 'jackfruit', 'banana', 'cooked rice'],
+  'Panda': ['bamboo', 'apple', 'carrot', 'sweet potato'],
+  'Horse': [ "hay", "grass", "oats", "carrot", "apple", "sugar cubes", "molasses feed", "bran mash", "dry bread", "wheat", "corn", "barley"],
+   'Duck': [  "grains", "corn", "peas", "oats", "rice", "lettuce", "vegetables", "banana", "apple (chopped)", "bread (small pieces)", "millet"]
+};
+
+function suggestAnimal() {
+  const input = document.getElementById('foodName').value.toLowerCase().trim();
+  const suggestionElement = document.getElementById('animalSuggestion');
+
+  let suitableAnimals = [];
+
+  for (const [animal, foods] of Object.entries(animalToFoodsMap)) {
+    if (foods.map(food => food.toLowerCase()).includes(input)) {
+      suitableAnimals.push(animal);
+    }
+  }
+
+  if (suitableAnimals.length > 0) {
+    suggestionElement.innerHTML = `
+      <i class="fa-solid fa-paw" style="margin-right: 8px;margin-bottom:1rem;"></i>
+      This food is suitable for: <strong>${suitableAnimals.join(', ')}</strong>
+    `;
+  } else {
+    suggestionElement.innerHTML = `
+      <i class="fa-solid fa-ban" style="color: #e65100; margin-right: 8px;margin-bottom:1rem;"></i>
+      This food is not suitable for any animal in our list.
+    `;
+  }
+}
+</script>
+
+  <script>
+  document.getElementById('expiry-date').addEventListener('change', function () {
+    const prepDate = new Date(document.getElementById('prep-date').value);
+    const expiryDate = new Date(this.value);
+    if (expiryDate <= prepDate) {
+      alert("Expiry Date must be after Preparation Date.");
+      this.value = "";
+    }
+  });
+</script>
+<script>
+  document.getElementById('zip').addEventListener('input', function () {
+    const zip = this.value;
+    const errorSpan = document.getElementById('zipError');
+    if (!/^\d{6}$/.test(zip)) {
+      errorSpan.textContent = "PIN code must be exactly 6 digits.";
+    } else {
+      errorSpan.textContent = "";
+    }
+  });
+</script>
+<script>
+  const prepInput = document.getElementById("prep-date");
+  const expiryInput = document.getElementById("expiry-date");
+  const pickupInput = document.getElementById("pickup-time");
+
+  function updatePickupLimits() {
+    const prep = prepInput.value;
+    const expiry = expiryInput.value;
+
+    if (prep) pickupInput.min = prep;
+    if (expiry) pickupInput.max = expiry;
+  }
+
+  prepInput.addEventListener("change", updatePickupLimits);
+  expiryInput.addEventListener("change", updatePickupLimits);
+</script>
+
+</body>
+</html>

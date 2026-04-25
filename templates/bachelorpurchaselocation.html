@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Pickup Location</title>
+    <style>
+      body { font-family: 'Segoe UI', sans-serif; background: #e3f2fd; padding: 2rem; color: #0d47a1; }
+      .container { max-width: 500px; margin: auto; background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);}
+      h2 { margin-bottom: 1rem; }
+      p { margin: 0.5rem 0; }
+      input[type="text"], textarea {
+        width: 100%; padding: 10px; margin-top: 0.5rem; border: 1px solid #64b5f6; border-radius: 8px; font-size: 1rem;
+      }
+      button {
+        background-color: #0d47a1; color: white; padding: 10px 18px; border: none; border-radius: 30px;
+        font-weight: 600; cursor: pointer; margin-top: 1rem;
+        transition: background-color 0.3s ease;
+      }
+      button:hover { background-color: #4fc3f7; }
+      .status { font-weight: 700; }
+      .accepted { color: green; }
+      .rejected { color: red; }
+      .pending { color: orange; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Request Status</h2>
+
+        <p><strong>Food Item:</strong> {{ request.item.food_type }} ({{ request.item.quantity }} {{ request.item.unit }})</p>
+        <p><strong>Status:</strong> 
+            <span class="status 
+                {% if request.status == 'accepted' %}accepted
+                {% elif request.status == 'rejected' %}rejected
+                {% else %}pending{% endif %}
+            ">
+                {{ request.status|capitalize }}
+            </span>
+        </p>
+
+        {% if request.status == 'accepted' %}
+            {% if request.pickup_location %}
+                <p><strong>Pickup Location:</strong> {{ request.pickup_location }}</p>
+            {% else %}
+                <form method="post">
+                    <label for="pickup_location">Enter Pickup Location:</label>
+                    <textarea id="pickup_location" name="pickup_location" rows="3" required></textarea>
+                    <button type="submit">Submit Pickup Location</button>
+                </form>
+            {% endif %}
+        {% elif request.status == 'rejected' %}
+            <p>Your request has been rejected by the admin.</p>
+        {% else %}
+            <p>Your request is pending admin approval.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('bachelorfoodpurchase') }}">Back to Available Foods</a></p>
+    </div>
+</body>
+</html>

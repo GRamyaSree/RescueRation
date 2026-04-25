@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emergency Alerts</title>
+  <style>
+    :root {
+      --white: #ffffff;
+      --shadow-light: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Themes */
+    .human-theme {
+      --main-dark: #4e342e;
+      --main-light: #d7ccc8;
+      --accent: #a1887f;
+      --highlight: #ffcc80;
+      --background: #efebe9;
+    }
+
+    .animal-theme {
+      --main-dark: #983105;
+      --main-light: #ffe0b2;
+      --accent: #ff7043;
+      --highlight: #ffe0b2;
+      --background: #fff3e0;
+    }
+
+    .volunteer-theme {
+      --main-dark: #1b5e20;
+      --main-light: #c8e6c9;
+      --accent: #81c784;
+      --highlight: #c8e6c9;
+      --background: #e8f5e9;
+    }
+
+    .bachelor-theme {
+      --main-dark: #0d47a1;
+      --main-light: #bbdefb;
+      --accent: #64b5f6;
+      --highlight: #bbdefb;
+      --background: #e3f2fd;
+    }
+
+    .admin-theme {
+      --main-dark: #880e4f;
+      --main-light: #f8bbd0;
+      --accent: #ec407a;
+      --highlight: #f8bbd0;
+      --background: #fce4ec;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--background);
+      margin: 0;
+      padding: 20px;
+      animation: fadeInBody 1s ease-in;
+    }
+
+    @keyframes fadeInBody {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--main-dark);
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .alert-box {
+      background: var(--main-light);
+      border-left: 6px solid var(--main-dark);
+      padding: 20px 25px;
+      margin: 30px auto;
+      border-radius: 12px;
+      max-width: 750px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      position: relative;
+      animation: fadeInAlert 0.7s ease-in-out both;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top:-1rem;
+      margin-bottom:3rem;
+    }
+
+    @keyframes fadeInAlert {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .alert-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .alert-box h3 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: var(--main-dark);
+    }
+
+    .alert-box p {
+      margin: 8px 0;
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .urgency-high, .urgency-medium, .urgency-low {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .urgency-high {
+      background-color: #ffebee;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+    }
+
+    .urgency-medium {
+      background-color: #fff8e1;
+      color: #f57f17;
+      border: 1px solid #ffe082;
+    }
+
+    .urgency-low {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+
+    small {
+      display: block;
+      margin-top: 12px;
+      color: #666;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .alert-box {
+        padding: 15px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="{{ donation_target }}-theme">
+
+  <!-- <h2>Emergency Alerts</h2> -->
+
+  {% for alert in alerts %}
+    <div class="alert-box">
+      <h3>{{ alert.alert_type }} Alert</h3>
+      <p><strong>Urgency:</strong>
+        <span class="urgency-{{ alert.urgency|lower }}">{{ alert.urgency }}</span></p>
+      <p><strong>Food Needed:</strong> {{ alert.food_needed }}</p>
+      <p><strong>Quantity:</strong> {{ alert.quantity or 'Not specified' }}</p>
+      <p><strong>Location:</strong> {{ alert.location }}</p>
+      <p><strong>Contact Info:</strong> {{ alert.contact_info }}</p>
+      <p><strong>Needed By:</strong>
+        {{ alert.needed_by.strftime('%Y-%m-%d %H:%M') if alert.needed_by else 'Anytime' }}</p>
+      <p><strong>Description:</strong> {{ alert.description or 'None' }}</p>
+      <small>Posted on {{ alert.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</small>
+    </div>
+  {% else %}
+    <p style="text-align:center; color: #666; margin-top: 40px;">No alerts available at the moment.</p>
+  {% endfor %}
+
+</body>
+</html>

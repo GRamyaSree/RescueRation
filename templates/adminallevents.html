@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - All Events and Responses</title>
+    <style>
+        :root {
+  --pink-dark: #880e4f;
+  --pink-light: #f8bbd0;
+  --pink-accent: #ec407a;
+  --background: #fce4ec;
+  --highlight: #fd699a;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--background);
+  margin: 20px;
+  color: var(--pink-dark);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--pink-dark);
+  font-weight: 700;
+  text-shadow: 1px 1px 2px var(--pink-light);
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 50px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-deep);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+table:hover {
+  box-shadow: 0 8px 24px var(--shadow-deep);
+}
+
+th, td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--pink-light);
+  vertical-align: top;
+  color: var(--pink-dark);
+  font-weight: 500;
+}
+
+th {
+  background-color: var(--pink-dark);
+  color: var(--white);
+  text-align: left;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+tr:hover {
+  background-color: var(--pink-light);
+  cursor: pointer;
+}
+
+.user-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  max-height: 100px;
+  overflow-y: auto;
+  color: var(--pink-dark);
+  font-weight: 600;
+}
+
+.user-list li {
+  margin-bottom: 6px;
+  padding-left: 6px;
+  border-left: 3px solid var(--pink-accent);
+  transition: background-color 0.3s ease;
+}
+
+.user-list li:hover {
+  background-color: var(--pink-light);
+  border-left-color: var(--highlight);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  border-radius: 16px;
+  color: var(--white);
+  margin-right: 6px;
+  font-weight: 600;
+  box-shadow: 0 1px 3px var(--shadow-light);
+  user-select: none;
+  transition: background-color 0.3s ease;
+}
+
+.badge-registered {
+  background-color: var(--pink-accent);
+}
+
+.badge-registered:hover {
+  background-color: var(--highlight);
+}
+
+.badge-not-interested {
+  background-color: #c2185b; /* slightly darker pink/red */
+}
+
+.badge-not-interested:hover {
+  background-color: #ad1457;
+}
+
+.badge-no-response {
+  background-color: #ad647a; /* muted pink */
+}
+
+.badge-no-response:hover {
+  background-color: #bb517d;
+}
+
+    </style>
+</head>
+<body>
+    <h1>All Events and User Responses</h1>
+    {% for ed in event_data %}
+    <table>
+        <thead>
+            <tr>
+                <th colspan="4">{{ ed.event.title }} — {{ ed.event.date.strftime('%Y-%m-%d') }}</th>
+            </tr>
+            <tr>
+                <th>Event Details</th>
+                <th>Registered Users</th>
+                <th>Not Interested</th>
+                <th>No Response</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <strong>Type:</strong> {{ ed.event.type }}<br />
+                    <strong>Location:</strong> {{ ed.event.location }}<br />
+                    <strong>Time:</strong> {{ ed.event.time.strftime('%H:%M') }}<br />
+                    <strong>Description:</strong> {{ ed.event.description }}<br />
+                    <strong>Volunteers Needed:</strong> {{ ed.event.volunteers }}<br />
+                    {% if ed.event.eligibility %}
+                        <strong>Volunteer Eligibility Criteria:</strong> {{ ed.event.eligibility }}<br />
+                    {% endif %}
+                    <strong>Event Contact Person:</strong> {{ ed.event.contact }}<br />
+                    {% if ed.event.notes %}
+                        <strong>Special Notes / Instructions:</strong> {{ ed.event.notes }}<br />
+                    {% endif %}
+                </td>
+                
+                <td>
+                    <ul class="user-list">
+                        {% for user in ed.registered_users %}
+                        <li><span class="badge badge-registered">Registered</span> {{ user.name }} ({{ user.email }})</li>
+                        {% else %}
+                        <li><em>No users registered</em></li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>
+                    <ul class="user-list">
+                        {% for user in ed.not_interested_users %}
+                        <li><span class="badge badge-not-interested">Not Interested</span> {{ user.name }} ({{ user.email }})</li>
+                        {% else %}
+                        <li><em>No users declined</em></li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>
+                    <ul class="user-list">
+                        {% for user in ed.not_responded_users %}
+                        <li><span class="badge badge-no-response">No Response</span> {{ user.name }} ({{ user.email }})</li>
+                        {% else %}
+                        <li><em>Everyone responded</em></li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    {% else %}
+    <p>No events found.</p>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awareness & Tips - RescueRation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fdf6f0;
+      color: #4b2e2e;
+      margin: 0;
+      padding: 0;
+    }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+header {
+  width: 100%;
+  background-color:#4e342e;
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+}
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #fff5e1;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      flex: 1 1 30%;
+      min-width: 300px;
+      max-width: 35%;
+      min-height: 450px; /* 🔸 add this line */
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      text-align: center;
+      padding: 15px;
+      box-sizing: border-box;
+      margin-top:-20px;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+  width: 100%;         /* ✅ Fix the width to stay inside the card */
+  border-radius: 8px;
+  height: 370px;
+  object-fit: cover;
+  display: block;      /* ✅ Ensures no extra space below image */
+  margin: 0 auto;      /* ✅ Centers image horizontally if needed */
+}
+
+
+    .card h3 {
+      margin-top: 15px;
+      color: #7a4d35;
+    }
+
+    /* Modal Styles */
+    /* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  text-align: justify;
+}
+
+.modal-content {
+  background-color: #fffaf3;
+  margin: 1% auto;  /* Increase the percentage to move it up slightly */
+  padding: 30px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 800px;  /* Increased max-width for wider modals */
+  position: relative;
+  line-height: 1.6;  /* Increased line-height for better readability */
+  font-size: 1.1rem;  /* Slightly larger font for easier reading */
+}
+
+.close {
+  color: #8b5e3c;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem; /* Increased font size for headings */
+  color: #4b2e2e;
+}
+
+h3 {
+  margin-top: 25px;
+  font-size: 1.4rem;  /* Slightly larger headings for sections */
+  color: #7a4d35;
+}
+
+ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+ul li {
+  margin-bottom: 10px;
+  font-size: 1.1rem;  /* Slightly larger font for list items */
+}
+
+ul ul {
+  margin-left: 20px;
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    width: 90%;
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 1.6rem; /* Adjust header size for smaller screens */
+  }
+
+  h3 {
+    font-size: 1.3rem; /* Adjust sub-heading size for smaller screens */
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <p>Click on a topic below to learn how to reduce food wastage and donate smartly.</p>
+  </header>
+
+  <main>
+    <div class="card-container">
+      <!-- Card 1 -->
+      <div class="card" onclick="openModal('modal1')">
+        <img src="../static/images/reducefoodwaste.png" alt="Reduce Food Waste">
+        <h3>How to Reduce Food Waste</h3>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" onclick="openModal('modal2')">
+        <img src="../static/images/foodstoragetips.png" alt="Store Food Properly">
+        <h3>Proper Food Storage Tips</h3>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" onclick="openModal('modal3')">
+        <img src="../static/images/safelyfood.png" alt="Donate Food Safely">
+        <h3>How to Donate Food Safely</h3>
+      </div>
+    </div>
+  </main>
+
+  <!--modal-1-->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal1')">&times;</span>
+      <h2><i class="fa fa-globe" ></i> Let's Beat Food Waste — The Smart Way!</h2>
+      <p>
+        Food waste isn't just about throwing food away — it's about wasting money, energy, and love!<br>
+        But guess what? We can stop it at every step — from the moment we plan a meal to the moment we toss a scrap.
+      </p>
+      <p>Here’s how:</p>
+      <ul>
+        <li><i class="fa fa-shopping-cart" ></i> Plan smart before you shop.</li>
+        <li><i class="fa fa-fridge" ></i> Store right to keep things fresh longer.</li>
+        <li><i class="fa fa-utensils" ></i> Cook creatively using leftovers.</li>
+        <li><i class="fa fa-leaf" ></i> Compost what's left to feed the Earth.</li>
+        <li><i class="fa fa-bullhorn" ></i> Support good policies that fight waste on a bigger scale.</li>
+      </ul>
+  
+      <h3><i class="fa fa-cart-plus" ></i> 1. Plan and Purchase Thoughtfully</h3>
+      <p><strong>Why it's important:</strong> Overbuying is a major reason for food spoilage. Strategic shopping ensures you only buy what you'll use.</p>
+      <ul>
+        <li><strong>Make a Weekly Meal Plan:</strong> List meals using what you already have. Stick to the plan!</li>
+        <li><strong>Smart Grocery List:</strong> Categorize by aisle to shop quickly and avoid impulse buys.</li>
+        <li><strong>Check Inventory:</strong> Look through your fridge and pantry before shopping.</li>
+        <li><strong>Buy in Moderation:</strong> Avoid bulk buying perishables unless you can use or store them.</li>
+        <li><strong>Understand Expiry Labels:</strong> “Best Before” means best quality, “Use By” means it's unsafe after the date.</li>
+      </ul>
+  
+      <h3><i class="fa fa-archive" ></i> 2. Store and Preserve Properly</h3>
+      <p><strong>Why it's important:</strong> Improper storage speeds up spoilage, especially in Indian weather.</p>
+      <ul>
+        <li><strong>Label & Date:</strong> Use tape to label items with dates.</li>
+        <li><strong>Storage Tips:</strong> 
+          <ul>
+            <li>Apples & bananas: Store separately—they release ethylene gas.</li>
+            <li>Leafy greens: Use airtight or cloth bags to reduce wilting.</li>
+            <li>Potatoes & onions: Store in dark, cool places (not in fridge).</li>
+            <li>Tomatoes: Keep at room temperature.</li>
+          </ul>
+        </li>
+        <li><strong>Airtight Containers:</strong> Keep dry foods fresh longer.</li>
+        <li><strong>Freeze Smartly:</strong> Chop and store extra veggies, and portion cooked meals to thaw as needed.</li>
+      </ul>
+  
+      <h3><i class="fa fa-cogs" ></i> 3. Prepare and Cook Efficiently</h3>
+      <p><strong>Why it's important:</strong> Waste also happens during prep or from cooking too much.</p>
+      <ul>
+        <li>Cook just enough—avoid surplus unless meal prepping.</li>
+        <li>Batch cook and freeze for busy days.</li>
+        <li>Scrap cooking:
+          <ul>
+            <li>Use peels and scraps to make broths.</li>
+            <li>Leftover rice = fried rice or cutlets.</li>
+          </ul>
+        </li>
+        <li>Dedicate a weekly "leftover day".</li>
+        <li>Use edible parts like beet greens and broccoli stems.</li>
+      </ul>
+  
+      <h3><i class="fa fa-cutlery" ></i> 4. Consume Consciously</h3>
+      <p><strong>Why it's important:</strong> A lot of waste happens on the plate due to oversized servings.</p>
+      <ul>
+        <li>Serve small portions. People can always take more.</li>
+        <li>Creative leftover ideas:
+          <ul>
+            <li>Roti → Wraps/Frankies</li>
+            <li>Cooked veggies → Sandwiches/Stuffed parathas</li>
+          </ul>
+        </li>
+        <li>Teach kids and family about mindful eating.</li>
+        <li>Learn how to judge spoilage using smell, texture, and color—not just dates.</li>
+      </ul>
+  
+      <h3><i class="fa fa-recycle" ></i> 5. Dispose Responsibly</h3>
+      <p><strong>Why it's important:</strong> Rotting food emits methane — a dangerous greenhouse gas.</p>
+      <ul>
+        <li><strong>Compost:</strong> Use a bin or balcony pot to turn food scraps into compost.</li>
+        <li><strong>Segregate Waste:</strong> Sort organic, dry, and hazardous waste properly.</li>
+        <li><strong>Feed Animals:</strong> Share safe leftovers with animals — never spoiled food.</li>
+        <li><strong>Partner with NGOs:</strong> Groups like Feeding India or Robin Hood Army distribute surplus food.</li>
+      </ul>
+  
+      <h3><i class="fa fa-handshake" ></i> 6. Support Systemic Change</h3>
+      <p><strong>Why it's important:</strong> Real impact needs both personal and community efforts.</p>
+      <ul>
+        <li>Donate excess food to food banks or shelters.</li>
+        <li>Support policies for:
+          <ul>
+            <li>Standard expiry labeling</li>
+            <li>Waste tracking in institutions</li>
+            <li>Better food recovery infrastructure</li>
+          </ul>
+        </li>
+        <li>Educate your community and children about food sustainability.</li>
+        <li>Restaurants:
+          <ul>
+            <li>Monitor food waste daily</li>
+            <li>Train staff in food efficiency</li>
+            <li>Offer smaller portions or takeaway options</li>
+          </ul>
+        </li>
+      </ul>
+  
+      <h3><i class="fa fa-chart-line" ></i> 7. Measure and Monitor Your Waste</h3>
+      <p><strong>Why it's important:</strong> You can only manage what you measure!</p>
+      <ul>
+        <li>Keep a diary of what and why food was wasted weekly.</li>
+        <li>Try apps like <em>Too Good To Go</em> or <em>Olio</em> (or Indian versions).</li>
+        <li>Set goals — e.g., reduce waste by 50% in 2 months.</li>
+      </ul>
+  
+      <h3><i class="fa fa-check-circle" ></i> Final Tips</h3>
+      <ul>
+        <li>Try traditional methods: drying, pickling, fermenting.</li>
+        <li>Create a zero-waste kitchen: minimal packaging, reusables, and whole-ingredient cooking.</li>
+        <li>Make “Clean Out the Fridge” days fun — invent meals from leftovers!</li>
+        <li>After parties or events, donate immediately or plan redistribution.</li>
+      </ul>
+    </div>
+  </div>
+  
+
+ <!-- Modal 2 -->
+<div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal2')">&times;</span>
+      <h2><i class="fas fa-snowflake" ></i> Smart Food Storage = Fresh Food + Less Waste!</h2>
+      <p>
+        Want your food to stay tasty, safe, and last longer? Just follow this golden rule:<br>
+        <i class="fas fa-hand-point-right" ></i> <strong>Keep it cool, seal it tight, and use the old before the new!</strong>
+      </p>
+      <ul>
+        <li><i class="fas fa-snowflake" ></i> Fridge: Set it at 40°F (or below)</li>
+        <li><i class="fas fa-thermometer-three-quarters" ></i> Freezer: Keep it at 0°F—perfect for long-term storage</li>
+        <li><i class="fas fa-tag" ></i> Label & Date everything so you know what to eat first</li>
+        <li><i class="fas fa-box" ></i> Use airtight containers to lock in freshness</li>
+        <li><i class="fas fa-leaf" ></i> Store smart: Fruits, veggies, dry goods, and frozen items all need different care</li>
+      </ul>
+      <p><i class="fas fa-lightbulb" ></i> The result? Less spoilage, more savings, and happy taste buds! <i class="fas fa-smile-beam" ></i></p>
+  
+      <h3><i class="fas fa-snowflake" ></i> 1. Refrigerator Rules (Keep it Cool & Organized)</h3>
+      <p><strong>Why it matters:</strong> The fridge is your first line of defense against spoilage. Keep perishable food safe and fresh with the right setup.</p>
+      <ul>
+        <li><strong>Ideal Temperature:</strong> 37–40°F (3–4°C)</li>
+        <li><strong>Organize Smartly:</strong>
+          <ul>
+            <li><i class="fas fa-signal" ></i> Top shelves: Leftovers, drinks, ready-to-eat foods</li>
+            <li><i class="fas fa-cheese" ></i> Middle shelves: Dairy—milk, yogurt, cheese</li>
+            <li><i class="fas fa-cogs" ></i> Bottom shelf: Raw meat/fish in trays to prevent leaks</li>
+            <li><i class="fas fa-crop" ></i> Crisper drawers: Adjust humidity for fruits vs. veggies</li>
+          </ul>
+        </li>
+        <li><strong>Don’t Overcrowd:</strong> Airflow is key for even cooling</li>
+        <li><strong>Clean Weekly:</strong> Prevent mold, odors, and contamination</li>
+      </ul>
+  
+      <h3><i class="fas fa-ice-cream"></i> 2. Freezer Fundamentals (Preserve for Longer)</h3>
+      <p><strong>Why it matters:</strong> Freezing keeps food safe for months—but only if done right.</p>
+      <ul>
+        <li><strong>Temperature:</strong> 0°F (-18°C)</li>
+        <li><strong>Portion Out:</strong> Freeze big meals in smaller boxes for easy thawing</li>
+        <li><strong>Use Freezer-Safe Containers:</strong> Prevent freezer burn with proper materials</li>
+        <li><strong>Label Clearly:</strong> Name + freeze date helps you avoid mystery meals</li>
+        <li><strong>FIFO Rule:</strong> Use older frozen items first</li>
+      </ul>
+  
+      <h3><i class="fas fa-box-open" ></i> 3. Pantry & Dry Goods (Protect from Heat, Light, and Bugs)</h3>
+      <p><strong>Why it matters:</strong> Heat and moisture can ruin dry staples quickly.</p>
+      <ul>
+        <li><strong>Cool, Dark, Dry:</strong> Avoid storing near stoves or windows</li>
+        <li><strong>Airtight Containers:</strong> Protect from insects and humidity</li>
+        <li><strong>Transparent Jars:</strong> Easy visibility prevents duplicates</li>
+        <li><strong>Moisture Watch:</strong> Especially for spices and snacks in monsoon</li>
+        <li><strong>Rotate Often:</strong> Use older stock first</li>
+      </ul>
+  
+      <h3><i class="fas fa-leaf" ></i> 4. Produce-Specific Hacks (Fruit & Veg Storage Made Easy)</h3>
+      <p><strong>Why it matters:</strong> Some fruits cause others to spoil faster—storage technique matters.</p>
+      <ul>
+        <li><strong>Separate Ethylene Producers:</strong> Keep apples, bananas, and tomatoes away from leafy greens</li>
+        <li><strong>Leafy Greens:</strong> Wrap in paper towel, store in zip-locks to keep crisp</li>
+        <li><strong>Roots:</strong>
+          <ul>
+            <li><i class="fas fa-garlic" ></i> Onions & garlic: Open mesh bag in pantry</li>
+            <li><i class="fas fa-potato" ></i> Potatoes: Paper bag, away from onions</li>
+          </ul>
+        </li>
+        <li><strong>Ripen Then Refrigerate:</strong> Mangoes, bananas, avocados</li>
+        <li><strong>Always Chill:</strong> Berries, grapes, cut melons</li>
+      </ul>
+  
+      <h3><i class="fas fa-tags" ></i> 5. Labeling & Rotation (Use Before You Forget)</h3>
+      <p><strong>Why it matters:</strong> You won’t eat what you forget exists!</p>
+      <ul>
+        <li><strong>Label Clearly:</strong> Use masking tape or freezer labels—name + date</li>
+        <li><strong>Color-Code:</strong> For quick ID—e.g., red = cooked, blue = raw</li>
+        <li><strong>Sticky Note/Whiteboard:</strong> Note down food to be used soon</li>
+        <li><strong>“Eat Me First” Box:</strong> Highlight what's nearing expiry</li>
+        <li><strong>FIFO System:</strong> Put newer groceries behind older ones</li>
+      </ul>
+  
+      <h3><i class="fas fa-box" ></i> 6. Airtight & Smart Packaging (Keep Air Out, Freshness In)</h3>
+      <p><strong>Why it matters:</strong> Air and pests are the enemies of freshness.</p>
+      <ul>
+        <li><strong>Vacuum Sealing:</strong> Great for meats, nuts, cut fruit, and bulk spices</li>
+        <li><strong>Reusable Jars & Bags:</strong> Better than single-use plastic</li>
+        <li><strong>Remove Extra Air:</strong> Press or suck out air before sealing zip-locks</li>
+        <li><strong>Wrap Well:</strong> Cheese in wax paper, bread in foil + freezer</li>
+        <li><strong>Snack Storage:</strong> Keep snacks in zip-locks placed inside jars to stay crunchy</li>
+      </ul>
+  
+      <h3><i class="fas fa-flag-checkered"></i> Final Note</h3>
+      <p>Proper food storage isn’t just about longer shelf life. It’s also about:</p>
+      <ul>
+        <li><i class="fas fa-check" ></i> Eating healthier</li>
+        <li><i class="fas fa-check"  ></i> Saving money</li>
+        <li><i class="fas fa-check" ></i> Reducing waste and protecting our planet <i class="fas fa-globe" ></i></li>
+      </ul>
+    </div>
+  </div>
+  
+
+  
+
+ 
+<!-- Modal 3 -->
+<div id="modal3" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal3')">&times;</span>
+      <h2><i class="fas fa-utensils"></i> Nourish with Purpose, Donate with Responsibility</h2>
+      <p>
+        <i class="fas fa-box"></i> Donating food is a beautiful way to help others—but it’s important to do it the right way. Just like we care when cooking for family, donated food must be clean, safe, and properly handled. By following a few smart steps, you can make sure your kindness truly nourishes someone without causing any harm. <i class="fas fa-sparkles"></i>
+      </p>
+  
+      <h3><i class="fas fa-carrot"></i> 1. Choose the Right Food Items</h3>
+      <ul>
+        <li><strong><i class="fas fa-check-circle"></i> Unspoiled and safe to consume:</strong> No mold, foul odor, or spoilage. Cans must be free from rust, bulges, or dents.</li>
+        <li><strong><i class="fas fa-calendar-alt"></i> Within the “use by” or “best before” date:</strong>
+          <ul>
+            <li><strong>Best Before:</strong> Still OK for donation shortly after, if stored well.</li>
+            <li><strong>Use By:</strong> Safety issue—never donate past this.</li>
+          </ul>
+        </li>
+        <li><strong><i class="fas fa-salt"></i> Sealed or properly packaged:</strong> Unopened, original packaging only. Homemade items only if from a licensed kitchen.</li>
+        <li><strong><i class="fas fa-box-open"></i> Shelf-stable or safe perishables:</strong>
+          <ul>
+            <li>Best: Non-perishables like rice, canned food, pulses</li>
+            <li>Perishables: Only if handled under strict cold/hot chain conditions</li>
+          </ul>
+        </li>
+      </ul>
+  
+      <h3><i class="fas fa-tag"></i> 2. Proper Packaging & Labeling</h3>
+      <ul>
+        <li><strong><i class="fas fa-box"></i> Food-grade containers:</strong> Clean, sealed, and approved for food storage (e.g., commercial trays, sanitized bins).</li>
+        <li><strong><i class="fas fa-tag"></i> Clear labeling:</strong> Must include:
+          <ul>
+            <li>Product name</li>
+            <li>Ingredients (highlight allergens)</li>
+            <li>Date of preparation or packing</li>
+            <li>Expiry or use-by date</li>
+            <li>Storage instructions (e.g., “Keep Refrigerated”)</li>
+          </ul>
+        </li>
+        <li><strong><i class="fas fa-pencil-alt"></i> Temporary labels (meat/eggs):</strong> Use FSIS-approved labels if the original is missing.</li>
+      </ul>
+  
+      <h3><i class="fas fa-snowflake"></i> 3. Maintain Proper Storage & Transport Conditions</h3>
+      <ul>
+        <li><strong><i class="fas fa-thermometer-half"></i> Cold chain preservation:</strong>
+          <ul>
+            <li>Cold food: ≤ 41°F (5°C)</li>
+            <li>Frozen food: ≤ 0°F (-18°C)</li>
+            <li>Hot food: ≥ 135°F (57°C)</li>
+          </ul>
+        </li>
+        <li><strong><i class="fas fa-ice-cream"></i> Transport with care:</strong> Use insulated boxes, cold packs, or refrigerated vans. Keep hot/cold items separate.</li>
+        <li><strong><i class="fas fa-clock"></i> Avoid the Danger Zone (41°F–135°F):</strong> Don’t let food stay in this zone for over 2 hours.</li>
+        <li><strong><i class="fas fa-redo"></i> Follow FIFO:</strong> Use oldest food first to avoid waste.</li>
+      </ul>
+  
+      <h3><i class="fas fa-hand-wash"></i> 4. Safe Handling at the Recipient's End</h3>
+      <ul>
+        <li><strong><i class="fas fa-ice-cream"></i> Facility check:</strong> Only donate to groups with clean storage and trained staff.</li>
+        <li><strong><i class="fas fa-gloves"></i> Train volunteers:</strong>
+          <ul>
+            <li>Wash hands</li>
+            <li>Wear gloves</li>
+            <li>Stay home if unwell</li>
+            <li>Avoid cross-contamination (e.g., raw vs. cooked)</li>
+          </ul>
+        </li>
+        <li><strong><i class="fas fa-utensils"></i> Serving guidelines:</strong>
+          <ul>
+            <li>Reheat cooked food to 165°F (74°C)</li>
+            <li>Fresh food used within 1–2 days</li>
+            <li>Don’t refreeze thawed food repeatedly</li>
+          </ul>
+        </li>
+      </ul>
+  
+      <h3><i class="fas fa-balance-scale"></i> 5. Follow Food Donation Laws & Regulations</h3>
+      <ul>
+        <li><strong><i class="fas fa-shield-alt"></i> Good Samaritan Food Donation Act (U.S.):</strong> Protects donors if donations are made in good faith to nonprofits.</li>
+        <li><strong><i class="fas fa-book"></i> Follow FDA Food Code:</strong> Covers hygiene, cooking temps, cooling, and safe storage.</li>
+        <li><strong><i class="fas fa-gavel"></i> Local/state rules:</strong> Some areas require:
+          <ul>
+            <li>Food donation permits</li>
+            <li>Kitchen inspections</li>
+            <li>Specific food types only</li>
+          </ul>
+        </li>
+      </ul>
+  
+      <h3><i class="fas fa-handshake"></i> 6. Partner with Reputable Organizations</h3>
+      <ul>
+        <li><strong><i class="fas fa-building"></i> Work with trusted food banks:</strong> Choose groups like:
+          <ul>
+            <li>Feeding America</li>
+            <li>Local licensed food pantries</li>
+          </ul>
+        </li>
+        <li><strong><i class="fas fa-user-friends"></i> Rescue groups:</strong> Gleaning teams like Rescuing Leftover Cuisine, Food Rescue US</li>
+        <li><strong><i class="fas fa-calendar-alt"></i> Coordinate timing:</strong> Let partners know what and when you're donating</li>
+      </ul>
+  
+      <h3><i class="fas fa-file-alt"></i> 7. Keep Records & Review Regularly</h3>
+      <ul>
+        <li><strong><i class="fas fa-clipboard-list"></i> Track every donation:</strong>
+          <ul>
+            <li>Item type & quantity</li>
+            <li>Source</li>
+            <li>Date</li>
+            <li>Receiving group</li>
+          </ul>
+        </li>
+        <li><strong><i class="fas fa-chart-line"></i> Conduct waste audits:</strong> See what went unused to improve future donations</li>
+        <li><strong><i class="fas fa-bullhorn"></i> Get feedback:</strong> Ask partners about food quality and usefulness. Use it to improve operations.</li>
+      </ul>
+  
+      <h3><i class="fas fa-check-circle"></i> Final Thought</h3>
+      <p>
+        Donating food is about more than good intentions—it's about safety, respect, and smart coordination. By following these detailed steps, you ensure your food nourishes people instead of creating risks.
+      </p>
+      <p><strong><i class="fas fa-heart"></i> Donate with heart. Handle with care. Share with dignity.</strong></p>
+    </div>
+  </div>
+
+  
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "block";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // Close modal when clicking outside content
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    };
+  </script>
+
+</body>
+</html>

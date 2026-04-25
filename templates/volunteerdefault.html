@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Volunteer Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+:root {
+  --green-dark: #2e7d32;
+  --green-light: #c8e6c9;
+  --green-accent: #66bb6a;
+  --background: #e8f5e9;
+  --highlight: #81c784;
+  --white: #ffffff;
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-deep: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+}
+
+.volunteer-chat-section {
+  padding: 2rem;
+  background: var(--green-light);
+  max-width: 1900px;
+  margin: 3px auto 3rem auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px var(--shadow-light);
+}
+
+.volunteer-heading {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  margin-top: -1rem;
+  text-align: center;
+  color: var(--green-dark);
+  text-shadow: 1px 1px var(--shadow-light);
+  animation: bounceIn 1.2s ease forwards;
+}
+
+@keyframes bounceIn {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-12px);
+  }
+  60% {
+    transform: translateY(-6px);
+  }
+}
+
+.chat-message {
+  background: var(--white);
+  border-left: 6px solid var(--green-accent);
+  border-radius: 18px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px var(--shadow-light);
+  max-width: 85%;
+  color: var(--green-dark);
+  font-weight: 500;
+  animation: slideInLeft 0.6s ease forwards;
+  opacity: 0;
+  transform: translateX(-100%);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.chat-message:hover {
+  transform: translateX(0) scale(1.03);
+  box-shadow: 0 8px 25px rgba(102, 187, 106, 0.6);
+}
+
+.chat-message::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 15px;
+  width: 10px;
+  height: 10px;
+  background-color: var(--highlight);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--highlight);
+  transition: box-shadow 0.3s ease;
+}
+
+.chat-message:hover::before {
+  box-shadow: 0 0 15px 4px var(--green-accent);
+}
+
+.chat-message i {
+  margin-right: 10px;
+  color: var(--green-accent);
+  filter: drop-shadow(0 0 2px var(--green-accent));
+  transition: filter 0.3s ease;
+}
+
+.chat-message:hover i {
+  filter: drop-shadow(0 0 6px var(--highlight));
+}
+
+.chat-message:nth-child(2) { animation-delay: 0.2s; }
+.chat-message:nth-child(3) { animation-delay: 0.4s; }
+.chat-message:nth-child(4) { animation-delay: 0.6s; }
+.chat-message:nth-child(5) { animation-delay: 0.8s; }
+.chat-message:nth-child(6) { animation-delay: 1s; }
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cta-button {
+  display: block;
+  margin: 2rem auto 0;
+  padding: 0.75rem 1.5rem;
+  background: var(--green-dark);
+  color: var(--white);
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 15px var(--shadow-deep);
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.cta-button:hover {
+  background: #1b5e20;
+  box-shadow: 0 8px 25px #1b5e20;
+  transform: scale(1.05);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="volunteer-chat-section">
+    <h2 class="volunteer-heading">Welcome to Your Volunteer Dashboard — Impact, Tasks & Recognition</h2>
+
+    <div class="chat-message"><i class="fas fa-heart"></i>You're a hero in our mission to fight food waste and hunger. Thank you for being part of the change!</div>
+
+<div class="chat-message"><i class="fas fa-hands-helping"></i>Explore available pickup and delivery tasks and help food reach the people and animals who need it most.</div>
+
+<div class="chat-message"><i class="fas fa-chart-pie"></i>Track your impact, view your stats, and see how your efforts are saving meals and reducing waste.</div>
+
+<div class="chat-message"><i class="fas fa-users"></i>Join or organize team volunteering drives during events and festivals — more hands mean greater impact!</div>
+
+<div class="chat-message"><i class="fas fa-lightbulb"></i>Use the tips section to learn how to safely handle food and optimize your volunteering efforts.</div>
+
+
+    <button class="cta-button">View All Tasks</button>
+  </div>
+</body>
+</html>

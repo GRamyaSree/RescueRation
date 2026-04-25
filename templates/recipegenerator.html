@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Chatbot - RescueRation</title>
+  <style>
+  :root {
+    --white: #ffffff;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-deep: rgba(0, 0, 0, 0.2);
+  }
+
+  /* Themes */
+  .human-theme {
+    --main-dark: #4e342e;
+    --main-light: #d7ccc8;
+    --accent: #a1887f;
+    --highlight: #ffcc80;
+    --background: #efebe9;
+  }
+
+  .animal-theme {
+    --main-dark: #bf360c;
+    --main-light: #ffe0b2;
+    --accent: #ff7043;
+    --highlight: #ffb74d;
+    --background: #fff3e0;
+  }
+
+  .bachelor-theme {
+    --main-dark: #0d47a1;
+    --main-light: #bbdefb;
+    --accent: #64b5f6;
+    --highlight: #4fc3f7;
+    --background: #e3f2fd;
+  }
+
+  .volunteer-theme {
+    --main-dark: #1b5e20;
+    --main-light: #c8e6c9;
+    --accent: #81c784;
+    --highlight: #66bb6a;
+    --background: #e8f5e9;
+  }
+
+  .admin-theme {
+    --main-dark: #880e4f;
+    --main-light: #f8bbd0;
+    --accent: #ec407a;
+    --highlight: #fd699a;
+    --background: #fce4ec;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .chat-container {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px var(--shadow-deep);
+    width: 90%;
+    max-width: 1400px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 4px solid var(--accent);
+    margin-top:-3.5rem;
+  }
+
+  .chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+    background-color: var(--main-light);
+  }
+
+  .user-msg,
+  .bot-msg {
+    margin: 10px 0;
+    padding: 12px 16px;
+    border-radius: 18px;
+    max-width: 70%;
+    line-height: 1.5;
+    font-size: 15px;
+    word-wrap: break-word;
+    transition: background 0.3s ease;
+    box-shadow: 0 2px 6px var(--shadow-light);
+  }
+
+  .user-msg {
+    background-color: var(--accent);
+    color: var(--white);
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .bot-msg {
+    background-color: var(--highlight);
+    color: #333;
+    align-self: flex-start;
+  }
+
+  .input-area {
+    display: flex;
+    border-top: 2px solid var(--main-dark);
+    padding: 12px;
+    background: var(--main-light);
+    gap: 10px;
+  }
+
+  .input-area input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 2px solid var(--accent);
+    border-radius: 30px;
+    outline: none;
+    background: var(--white);
+  }
+
+  .input-area button {
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    background: var(--main-dark);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .input-area button:hover {
+    background: var(--accent);
+  }
+
+  .message-row {
+    display: flex;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .message-row.left {
+    justify-content: flex-start;
+  }
+
+  .message-row.right {
+    justify-content: flex-end;
+  }
+
+  .chat-box ul {
+    margin-left: 20px;
+    padding-left: 20px;
+    list-style-type: disc;
+  }
+
+  .chat-box li {
+    margin-bottom: 6px;
+    line-height: 1.6;
+    font-size: 14.5px;
+  }
+
+  p {
+    margin: 6px 0;
+  }
+</style>
+
+  </style>
+</head>
+<body class="{{ donation_target }}-theme">
+  <div class="chat-container">
+    <div id="chat-box" class="chat-box"></div>
+    <div class="input-area">
+      <input type="text" id="user-input" placeholder="Ask me anything..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function formatReply(text) {
+  // Remove markdown (*, **, _) but keep line breaks and structure
+  let cleanText = text.replace(/\*\*(.*?)\*\*/g, '$1')
+                      .replace(/\*(.*?)\*/g, '$1')
+                      .replace(/_(.*?)_/g, '$1');
+
+  let lines = cleanText.split('\n');
+  let formatted = '';
+  let inList = false;
+
+  for (let line of lines) {
+    line = line.trim();
+    if (!line) continue;
+
+    if (/^[-*+]\s/.test(line)) {
+      if (!inList) {
+        formatted += '<ul>';
+        inList = true;
+      }
+      formatted += `<li>${line.replace(/^[-*+]\s/, '')}</li>`;
+    } else {
+      if (inList) {
+        formatted += '</ul>';
+        inList = false;
+      }
+      formatted += `<p>${line}</p>`;
+    }
+  }
+
+  if (inList) {
+    formatted += '</ul>';
+  }
+
+  return formatted;
+}
+
+
+    async function sendMessage() {
+      const inputElem = document.getElementById("user-input");
+      const input = inputElem.value.trim();
+      if (!input) return;
+
+      const chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML += `<div class="message-row left"><div class="user-msg">You: ${input}</div></div>`;
+      inputElem.value = "";
+
+      try {
+        const response = await fetch("/recipegenerator", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: input }),
+        });
+
+        const data = await response.json();
+        const formattedReply = formatReply(data.reply);
+        chatBox.innerHTML += `<div class="message-row right"><div class="bot-msg">ResQnova: ${formattedReply}</div></div>`;
+      } catch (error) {
+        chatBox.innerHTML += `<div class="bot-msg">ResQnova: Sorry, something went wrong!</div>`;
+      }
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    document.getElementById("user-input").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
